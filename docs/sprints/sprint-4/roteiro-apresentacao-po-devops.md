@@ -12,7 +12,7 @@ Use este roteiro para apresentar a proposta, abrir o Jira e fechar as decisões 
 
 Abrir o [board FT](https://feneme.atlassian.net/jira/software/projects/FT/boards/1), na FT Sprint 4.
 
-“Temos 17 candidatos e 53 SP, com Sprint, Release, responsável e estimativa. A ordem coloca Google Cloud e R10 antes das rotas. A proposta prioritária soma 43 SP; 10 SP de ajustes móveis e senha dependem da capacidade que vamos confirmar.”
+“Temos 17 itens e 53 SP, com Sprint, Release, responsável e estimativa. Todos foram assumidos pelo time. A ordem coloca Google Cloud e R10 antes das rotas, enquanto tarefas independentes avançam em paralelo. Vamos organizar a execução por blocos.”
 
 Mostrar FT-115/FT-116, depois FT-117 → FT-118/FT-121 → FT-120, com retirada do trajeto manual coordenada na FT-119. Explicar que a Sprint 3 terminou com 48 SP em Concluído no Jira; isso é referência de fluxo, não compromisso automático de capacidade nem comprovação isolada da DoD.
 
@@ -20,9 +20,9 @@ Mostrar FT-115/FT-116, depois FT-117 → FT-118/FT-121 → FT-120, com retirada 
 
 Abrir FT-117, FT-118 e FT-120 e mostrar o formato de US, os cenários Gherkin e as estimativas aprovadas no refinamento de 26/11.
 
-“Os números 5, 8 e 5 SP já têm confirmação registrada. Ainda precisamos confirmar capacidade, compromisso, configuração do Google, parâmetros das rotas e estratégia de migração. Não vou considerar essas condições encerradas apenas porque os itens estão em Pronto para a sprint.”
+“As estimativas já têm confirmação registrada e o time confirmou que consegue assumir as tarefas atribuídas. A capacidade e o compromisso com o trabalho foram registrados em 30/11. Agora conferimos os bloqueios técnicos: configuração do Google, fixtures, parâmetros das rotas e estratégia de migração.”
 
-O SM recolhe a disponibilidade de cada integrante e registra a seleção final. Manter a verificação da FT-115 visível como dependência da FT-118.
+O SM registra o alinhamento já informado e formaliza o objetivo na Planning. A organização é por blocos de trabalho, sem horários individuais presumidos. Consultar o mapa de dependências e manter a FT-115 visível como pré-requisito da integração da FT-118.
 
 ## Definition of Done
 
@@ -44,7 +44,7 @@ Abrir o [CI de referência](https://github.com/moon-byme/feneme-tech/actions/run
 
 ## Decisões de encerramento
 
-- Qual conjunto cabe na capacidade real e o que fica condicionado?
+- Como acompanhar os 17 itens assumidos nos blocos de preparação, implementação e validação?
 - Os acessos, orçamento/alertas, cotas e fixtures do Google estão disponíveis? Quem entrega a evidência e quando?
 - Mantemos os parâmetros RN-01 a RN-07 e qual será o tratamento dos trajetos antigos?
 - A professora confirmou as premissas térmicas, rotas insuficientes e itens desejáveis?
@@ -59,12 +59,16 @@ Abrir o [CI de referência](https://github.com/moon-byme/feneme-tech/actions/run
 4. Último CI, URL de homologação e health check.
 5. [Plano de PO e DevOps da R3](../../releases/release-3/plano-po-devops.md).
 
-## Mensagem para confirmar com o time
+## Comunicação do alinhamento com o time
 
-> Para fecharmos a Planning da Sprint 4, cada um pode informar sua disponibilidade de 01 a 10/12, ausências, itens que consegue assumir e bloqueios?
+> Nosso compromisso para a Sprint 4, de 01 a 10/12, são os 17 itens / 53 SP já atribuídos. A capacidade para assumir esse trabalho foi confirmada pelo time.
 >
-> Vamos revisar a proposta de 43 SP prioritários e 10 SP condicionados, confirmar o Sprint Goal e escolher o conjunto viável. Precisamos conferir Google/acessos, fixtures, regras de rotas e migração.
+> Vamos organizar a execução por blocos: preparação e itens independentes; implementação e integração; validação e fechamento. Cada um mantém suas tarefas e comunica os bloqueios conforme aparecerem.
 >
-> Manteremos a DoD vigente. Após as respostas e o alinhamento, registraremos na ata e nas issues o conjunto escolhido, as evidências da DoR e eventuais ressalvas.
+> A DoD vigente será mantida. Na Planning formalizamos o objetivo, apresentamos a DoD e conferimos as dependências técnicas restantes.
 
-A mensagem é um texto para uso pela equipe; não foi enviada automaticamente. A confirmação pode ser registrada na reunião ou em respostas identificáveis do time, com data e concordâncias, sem substituir a discussão e o fechamento da Planning.
+Para uma atualização prática de andamento, sem horários individuais:
+
+> No bloco atual, estou trabalhando em ___. Para avançar, dependo de ___. Meu próximo resultado verificável é ___. A evidência está em ___.
+
+A confirmação de capacidade e compromisso foi informada pela PO em 30/11; essa mensagem é um modelo de comunicação do alinhamento e não foi enviada automaticamente.

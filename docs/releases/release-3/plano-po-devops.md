@@ -16,7 +16,7 @@ A R3 deve permitir consultar rotas reais e comparar sua exposição prevista ao 
 | Diferencial S5 | FT-57 e FT-122 | Comparação térmica e registro da decisão do Gestor |
 | Operação S5 | FT-127 e FT-76 | Cobertura recorrente do backend, artefatos e comparação com a meta acordada |
 
-A [proposta da Planning 4](../../sprints/sprint-4/preparacao-po-devops.md) distingue 43 SP prioritários e 10 SP condicionados. Se a Sprint 4 atrasar, proteger FT-57 na Sprint 5 e discutir o replanejamento de FT-98/FT-99, conforme [Release 3 no Jira e FT-112](https://feneme.atlassian.net/browse/FT-112). Não remover trabalho do compromisso sem registrar motivo e decisão do time.
+O [registro da Planning 4](../../sprints/sprint-4/preparacao-po-devops.md) reúne os 17 itens / 53 SP atribuídos e assumidos pelo time, conforme confirmação informada pela PO em 30/11. A execução será organizada por blocos de trabalho de 01 a 10/12. Se a Sprint 4 atrasar, proteger FT-57 na Sprint 5 e discutir o replanejamento de FT-98/FT-99, conforme [Release 3 no Jira e FT-112](https://feneme.atlassian.net/browse/FT-112). Não remover trabalho do compromisso sem registrar motivo e decisão do time.
 
 ## Durante a sprint
 
@@ -39,7 +39,7 @@ Aplicar a DoD vigente, sem alteração dos critérios nesta preparação. Os res
 | Identificador ou vínculo | Situação no início da R3 | Responsável e encaminhamento |
 | --- | --- | --- |
 | FT-115 / FT-116 | Orçamento/alertas, acesso e validação local ainda com evidências pendentes; R10 residual 12 | João Paulo, responsável da conta, com acompanhamento de Lethycia; concluir pré-requisitos antes de integrar FT-118 |
-| FT-118 / FT-120 | Dependência da configuração e confirmação de parâmetros/capacidade | PO esclarece regras; time confirma compromisso na Planning |
+| FT-118 / FT-120 | Dependência da configuração, contrato de rotas e confirmação dos parâmetros | PO esclarece regras; executores integram conforme o mapa de dependências |
 | FT-119 | Decisão de migração ou arquivamento e ordem de integração pendentes | PO, implementador e QA acordam na Planning |
 | FT-125 | Fixtures e matriz precisam cobrir os fluxos novos | João Paulo, QA; preparar antes da integração |
 | Proteção da main | Leitura administrativa indisponível ao conector usado na conferência | Dona do repositório confere no painel os checks e aprovação obrigatórios |

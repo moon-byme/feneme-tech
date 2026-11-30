@@ -1,16 +1,17 @@
 {
   "observed_on": "2026-11-30",
-  "purpose": "Preparacao da Planning 4, sem registro de cerimonia ou compromisso futuro",
+  "purpose": "Preparacao da Planning 4 e capacidade/compromisso confirmados pelo time, conforme informacao da PO em 30/11/2026",
   "sprint": {
     "id": 5,
     "name": "FT Sprint 4",
     "state": "future",
     "starts_local": "2026-12-01",
     "ends_local": "2026-12-10",
-    "candidate_count": 17,
-    "candidate_points": 53,
-    "priority_points": 43,
-    "conditional_points": 10
+    "committed_count": 17,
+    "committed_points": 53,
+    "organization": "blocos de trabalho",
+    "capacity_confirmed": true,
+    "confirmation_source": "Informacao da PO nesta conversa, em 30/11/2026; time confirmou que consegue assumir as tarefas atribuidas"
   },
   "issues": [
     {
@@ -22,7 +23,7 @@
         "Release 3"
       ],
       "points": 2,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-116",
@@ -33,7 +34,7 @@
         "Release 3"
       ],
       "points": 1,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-117",
@@ -44,7 +45,7 @@
         "Release 3"
       ],
       "points": 5,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-118",
@@ -55,7 +56,7 @@
         "Release 3"
       ],
       "points": 8,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-121",
@@ -66,7 +67,7 @@
         "Release 3"
       ],
       "points": 3,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-120",
@@ -77,7 +78,7 @@
         "Release 3"
       ],
       "points": 5,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-119",
@@ -88,7 +89,7 @@
         "Release 3"
       ],
       "points": 3,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-125",
@@ -99,7 +100,7 @@
         "Release 3"
       ],
       "points": 2,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-63",
@@ -110,7 +111,7 @@
         "Release 3"
       ],
       "points": 2,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-31",
@@ -121,7 +122,7 @@
         "Release 3"
       ],
       "points": 5,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-33",
@@ -132,7 +133,7 @@
         "Release 3"
       ],
       "points": 3,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-67",
@@ -143,7 +144,7 @@
         "Release 3"
       ],
       "points": 2,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-126",
@@ -154,7 +155,7 @@
         "Release 3"
       ],
       "points": 2,
-      "proposed_selection": "prioritario"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-37",
@@ -165,7 +166,7 @@
         "Release 3"
       ],
       "points": 5,
-      "proposed_selection": "condicionado"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-68",
@@ -176,7 +177,7 @@
         "Release 3"
       ],
       "points": 2,
-      "proposed_selection": "condicionado"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-82",
@@ -187,7 +188,7 @@
         "Release 3"
       ],
       "points": 1,
-      "proposed_selection": "condicionado"
+      "assumed_by_current_assignee": true
     },
     {
       "key": "FT-96",
@@ -198,7 +199,7 @@
         "Release 3"
       ],
       "points": 2,
-      "proposed_selection": "condicionado"
+      "assumed_by_current_assignee": true
     }
   ],
   "sprint3_reference": {
@@ -398,7 +399,26 @@
     "dod_assignee": "Jose Araujo Agra Neto, SM da R3",
     "sprint_started": false,
     "estimates_changed": false,
-    "future_acceptances_recorded": false
+    "future_acceptances_recorded": false,
+    "capacity_and_commitment_recorded_on_issues": [
+      "FT-115",
+      "FT-116",
+      "FT-117",
+      "FT-118",
+      "FT-121",
+      "FT-120",
+      "FT-119",
+      "FT-125",
+      "FT-63",
+      "FT-31",
+      "FT-33",
+      "FT-67",
+      "FT-126",
+      "FT-37",
+      "FT-68",
+      "FT-82",
+      "FT-96"
+    ]
   },
   "sources": {
     "jira_board": "https://feneme.atlassian.net/jira/software/projects/FT/boards/1",
@@ -406,5 +426,23 @@
     "github_workflow": "https://github.com/moon-byme/feneme-tech/actions/runs/45910164567",
     "github_releases": "https://github.com/moon-byme/feneme-tech/releases",
     "health": "https://feneme-homologacao.onrender.com/api/health/"
+  },
+  "dependency_review": {
+    "method": "Jira descriptions, issue links and repository code inspection",
+    "items_reviewed": 17,
+    "document": "docs/sprints/sprint-4/dependencias-e-blocos.md",
+    "cross_sprint_thermal_criteria": [
+      "FT-31",
+      "FT-63"
+    ],
+    "paid_google_calls": false,
+    "functional_completion_claimed": false
+  },
+  "board_configuration_verified": {
+    "board_id": 1,
+    "estimation_field": "customfield_10016",
+    "estimation_name": "Story point estimate",
+    "last_column": "Conclu?do",
+    "done_status_id": "10000"
   }
 }

@@ -2,9 +2,9 @@
 
 **Reunião prevista:** 01/12/2026 · **Preparação:** 30/11/2026 · **Release:** R3 · **Sprint:** FT Sprint 4, 01 a 10/12/2026, conforme Jira.
 
-O objetivo da Planning é escolher um compromisso viável para iniciar as rotas automáticas do Feneme. O backlog foi ordenado por dependência e valor. A proposta leva **43 SP prioritários e 10 SP condicionados à capacidade**, dentro dos **17 itens / 53 SP candidatos** atualmente vinculados à sprint. A seleção final, a capacidade e a apresentação da DoD serão confirmadas na reunião.
+O backlog da Sprint 4 está ordenado por dependência e valor. Em 30/11/2026, a PO confirmou que o time combinou que consegue assumir todas as tarefas atribuídas: **17 itens / 53 SP**, no período de **01 a 10/12/2026**. A organização será por blocos de trabalho. O Sprint Goal e a apresentação da DoD serão formalizados na Planning.
 
-Este registro é preparação, não ata. Nenhuma presença, aprovação coletiva futura ou execução funcional foi registrada como ocorrida.
+Este registro documenta a preparação e a confirmação de capacidade informada pela PO. Não é ata da Planning de 01/12 e não registra presença ou execução funcional futura.
 
 ## Papéis da Release 3
 
@@ -22,73 +22,57 @@ A rotação consta no [README](../../../README.md#release-3) e na versão Releas
 
 A comparação de exposição térmica e o registro da rota escolhida permanecem na Sprint 5: [FT-57](https://feneme.atlassian.net/browse/FT-57) e [FT-122](https://feneme.atlassian.net/browse/FT-122). GPS, temperatura medida da carga e refrigeração continuam fora do escopo.
 
-## Backlog ordenado para discussão
+## Backlog atribuído e assumido pelo time
 
 Todos os 17 itens têm responsável, estimativa e Sprint 4. A Release da FT-37 foi corrigida para R3; agora os 17 também têm Release 3. Há **14 itens em Pronto para a sprint e 3 em andamento** (FT-115, FT-116 e FT-67), carregados da R2; seus estados de execução foram mantidos.
 
-| Ordem | Item | Entrega ou verificação | SP | Responsável atual | Proposta |
+| Ordem | Item | Entrega ou verificação | SP | Responsável atual | Compromisso |
 | --- | --- | --- | ---: | --- | --- |
-| 1 | [FT-115](https://feneme.atlassian.net/browse/FT-115) | DevOps — Configurar projeto Google Cloud: chaves, cotas, alertas e secrets | 2 | João Paulo | Prioritário |
-| 2 | [FT-116](https://feneme.atlassian.net/browse/FT-116) | R10 — Dependência, cota e custo das APIs do Google (Routes e Maps) | 1 | João Paulo | Prioritário |
-| 3 | [FT-117](https://feneme.atlassian.net/browse/FT-117) | [US-16] Informar tipo de carga e data/hora de saída da entrega | 5 | João Paulo | Prioritário |
-| 4 | [FT-118](https://feneme.atlassian.net/browse/FT-118) | [US-17] Gerar automaticamente até 3 rotas distintas entre origem e destino | 8 | Lethycia | Prioritário |
-| 5 | [FT-121](https://feneme.atlassian.net/browse/FT-121) | DA-CON-JP-02 — Isolar falhas e cota da Google Routes API | 3 | Lethycia | Prioritário |
-| 6 | [FT-120](https://feneme.atlassian.net/browse/FT-120) | [US-18] Visualizar as rotas no mapa | 5 | João Paulo | Prioritário |
-| 7 | [FT-119](https://feneme.atlassian.net/browse/FT-119) | Remover o cadastro e a comparação manual de trajetos e migrar dados existentes | 3 | José Neto | Prioritário |
-| 8 | [FT-125](https://feneme.atlassian.net/browse/FT-125) | QA — Atualizar matriz de testes e regressão para as rotas automáticas (R3) | 2 | João Paulo | Prioritário |
-| 9 | [FT-63](https://feneme.atlassian.net/browse/FT-63) | R04 — Validar regras de seleção de rotas e do cálculo térmico (RN-01 a RN-10) | 2 | Lethycia | Prioritário |
-| 10 | [FT-31](https://feneme.atlassian.net/browse/FT-31) | DA-CON-LZ-01 — Garantir resultados determinísticos na seleção de rotas e na comparação térmica | 5 | Lethycia | Prioritário |
-| 11 | [FT-33](https://feneme.atlassian.net/browse/FT-33) | DA-SEG-JA-01 — Não expor dados sensíveis em erros e logs | 3 | José Neto | Prioritário |
-| 12 | [FT-67](https://feneme.atlassian.net/browse/FT-67) | R08 — Simplificar o formulário de entrega com listas de cidades e tipo de carga | 2 | João Paulo | Prioritário |
-| 13 | [FT-126](https://feneme.atlassian.net/browse/FT-126) | SM — Analisar métricas R1/R2 e acompanhar ações de melhoria na R3 | 2 | José Neto | Prioritário |
-| 14 | [FT-37](https://feneme.atlassian.net/browse/FT-37) | DA-USA-JA-01 — Garantir acesso ao status em tela móvel | 5 | José Neto | Condicionado |
-| 15 | [FT-68](https://feneme.atlassian.net/browse/FT-68) | R09 — Adequar atualização de status a telas móveis | 2 | José Neto | Condicionado |
-| 16 | [FT-82](https://feneme.atlassian.net/browse/FT-82) | Q-14 — Uso do status em tela móvel | 1 | João Paulo | Condicionado |
-| 17 | [FT-96](https://feneme.atlassian.net/browse/FT-96) | Validar política de senhas também na criação administrativa de contas | 2 | Lethycia | Condicionado |
+| 1 | [FT-115](https://feneme.atlassian.net/browse/FT-115) | DevOps — Configurar projeto Google Cloud: chaves, cotas, alertas e secrets | 2 | João Paulo | Confirmado |
+| 2 | [FT-116](https://feneme.atlassian.net/browse/FT-116) | R10 — Dependência, cota e custo das APIs do Google (Routes e Maps) | 1 | João Paulo | Confirmado |
+| 3 | [FT-117](https://feneme.atlassian.net/browse/FT-117) | [US-16] Informar tipo de carga e data/hora de saída da entrega | 5 | João Paulo | Confirmado |
+| 4 | [FT-118](https://feneme.atlassian.net/browse/FT-118) | [US-17] Gerar automaticamente até 3 rotas distintas entre origem e destino | 8 | Lethycia | Confirmado |
+| 5 | [FT-121](https://feneme.atlassian.net/browse/FT-121) | DA-CON-JP-02 — Isolar falhas e cota da Google Routes API | 3 | Lethycia | Confirmado |
+| 6 | [FT-120](https://feneme.atlassian.net/browse/FT-120) | [US-18] Visualizar as rotas no mapa | 5 | João Paulo | Confirmado |
+| 7 | [FT-119](https://feneme.atlassian.net/browse/FT-119) | Remover o cadastro e a comparação manual de trajetos e migrar dados existentes | 3 | José Neto | Confirmado |
+| 8 | [FT-125](https://feneme.atlassian.net/browse/FT-125) | QA — Atualizar matriz de testes e regressão para as rotas automáticas (R3) | 2 | João Paulo | Confirmado |
+| 9 | [FT-63](https://feneme.atlassian.net/browse/FT-63) | R04 — Validar regras de seleção de rotas e do cálculo térmico (RN-01 a RN-10) | 2 | Lethycia | Confirmado |
+| 10 | [FT-31](https://feneme.atlassian.net/browse/FT-31) | DA-CON-LZ-01 — Garantir resultados determinísticos na seleção de rotas e na comparação térmica | 5 | Lethycia | Confirmado |
+| 11 | [FT-33](https://feneme.atlassian.net/browse/FT-33) | DA-SEG-JA-01 — Não expor dados sensíveis em erros e logs | 3 | José Neto | Confirmado |
+| 12 | [FT-67](https://feneme.atlassian.net/browse/FT-67) | R08 — Simplificar o formulário de entrega com listas de cidades e tipo de carga | 2 | João Paulo | Confirmado |
+| 13 | [FT-126](https://feneme.atlassian.net/browse/FT-126) | SM — Analisar métricas R1/R2 e acompanhar ações de melhoria na R3 | 2 | José Neto | Confirmado |
+| 14 | [FT-37](https://feneme.atlassian.net/browse/FT-37) | DA-USA-JA-01 — Garantir acesso ao status em tela móvel | 5 | José Neto | Confirmado |
+| 15 | [FT-68](https://feneme.atlassian.net/browse/FT-68) | R09 — Adequar atualização de status a telas móveis | 2 | José Neto | Confirmado |
+| 16 | [FT-82](https://feneme.atlassian.net/browse/FT-82) | Q-14 — Uso do status em tela móvel | 1 | João Paulo | Confirmado |
+| 17 | [FT-96](https://feneme.atlassian.net/browse/FT-96) | Validar política de senhas também na criação administrativa de contas | 2 | Lethycia | Confirmado |
 
-**Total prioritário:** 13 itens / 43 SP. **Condicionados:** FT-37, FT-68, FT-82 e FT-96, 4 itens / 10 SP. Os condicionados continuam no conjunto candidato do Jira; não houve remoção unilateral da sprint nem mudança das estimativas aprovadas.
-
-A proposta protege o fluxo principal das rotas. Os itens móveis e de senha mantêm sua importância, mas precisam caber na capacidade efetiva após os pré-requisitos e os carryovers.
+**Total assumido:** 17 itens / 53 SP. Responsáveis e estimativas foram mantidos.
 
 ### Capacidade
 
 | Referência | SP | Interpretação |
 | --- | ---: | --- |
 | Sprint 3 encerrada, consulta do Jira | 48 | 15 issues em Concluído; medida por status, não auditoria independente da DoD |
-| Todos os candidatos da Sprint 4 | 53 | 10,4% acima da referência da S3 |
-| Proposta prioritária para discussão | 43 | Margem de 5 SP frente à referência; não é compromisso aprovado |
+| Compromisso da Sprint 4 | 53 | Capacidade e trabalho atribuído confirmados pelo time, conforme informação da PO |
 
-A carga candidata está distribuída em Lethycia 20 SP, João Paulo 18 SP e José Neto 15 SP. No conjunto prioritário, são 18, 17 e 8 SP, respectivamente. O time deve considerar também PO/DevOps, QA e SM; Story Points não representam horas nem produtividade individual.
+### Capacidade e compromisso confirmados
 
-**Decisão a registrar na Planning:** disponibilidade de cada integrante, esforço restante dos carryovers, seleção final e eventual redução do escopo. Não aumentar estimativas de carryover nem somar duas vezes a implementação e os mesmos testes das histórias e dos drivers.
+Em 30/11/2026, a PO informou que o time combinou que consegue assumir as tarefas já atribuídas para a Sprint 4, de **01 a 10/12/2026**. O compromisso abrange **todos os 17 itens / 53 SP**, com os responsáveis e estimativas existentes.
 
+- [x] Capacidade para assumir o trabalho atribuído confirmada, conforme informação da PO.
+- [x] Compromisso com as tarefas atribuídas registrado.
+- [x] Organização por blocos de trabalho adotada.
+- [ ] Formalizar o Sprint Goal e apresentar a DoD vigente na Planning de 01/12.
 
-### Como confirmar capacidade, compromisso e DoR
+Não é necessário informar horários individuais para esse registro. Os blocos organizam a sequência de execução; cada integrante comunica bloqueios e ajusta seu trabalho com o time.
 
-Na Planning, o time fecha três decisões distintas:
+| Integrante | Trabalho atribuído e assumido | Organização |
+| --- | --- | --- |
+| Lethycia | FT-118, FT-121, FT-63, FT-31 e FT-96 — 20 SP | Blocos de preparação, implementação e validação |
+| João Paulo | FT-115, FT-116, FT-117, FT-120, FT-125, FT-67 e FT-82 — 18 SP | Blocos de preparação, implementação e validação |
+| José Neto | FT-33, FT-37, FT-68, FT-119 e FT-126 — 15 SP | Blocos de preparação, implementação e validação |
 
-1. **Capacidade:** cada integrante informa dias ou blocos disponíveis, ausências e tempo reservado a PO/DevOps, QA ou SM. Conferir também o esforço restante dos itens já em andamento. A referência de 48 SP da S3 ajuda a previsão, sem converter pontos em horas ou garantir a mesma capacidade.
-2. **Compromisso:** revisar os 43 SP prioritários e os 10 SP condicionados e escolher o conjunto que o time considera viável. Cada executor confirma os itens que consegue assumir; registrar meta, itens escolhidos e itens encaminhados para depois.
-3. **DoR:** conferir nas issues texto da US, Gherkin, estimativas e prioridade. Para as pendências técnicas, confirmar acesso e configuração Google, fixtures, regras RN-01 a RN-07 e decisão de migração. O responsável de cada condição apresenta a evidência ou mantém a pendência visível.
-
-| Integrante | Disponibilidade e ausências | Itens que consegue assumir | Dependências ou ressalvas |
-| --- | --- | --- | --- |
-| Lethycia | A informar pelo integrante | A confirmar | A registrar |
-| João Paulo | A informar pelo integrante | A confirmar | A registrar |
-| José Neto | A informar pelo integrante | A confirmar | A registrar |
-
-**Registro a preencher depois da confirmação:**
-
-- Data, participantes e canal: ...
-- Sprint Goal confirmado: ...
-- Itens selecionados e total de SP: ...
-- Itens não selecionados e destino: ...
-- Disponibilidade e trabalho assumido por integrante: ...
-- Condições da DoR conferidas, evidências e pendências: ...
-- DoD vigente apresentada e mantida: ...
-- Concordância ou ressalva de cada integrante: ...
-
-PO mantém a prioridade e esclarece regras; a equipe que executará o trabalho confirma a previsão e o plano; SM facilita e registra o acordo. Só então marcar os itens correspondentes da DoR. Os critérios de conclusão da DoD serão verificados durante a execução e na Review.
+As dependências de cada item foram conferidas no Jira e no código e estão no [mapa de dependências e blocos](dependencias-e-blocos.md). Configuração do Google, fixtures, decisões de migração e verificação dos resultados continuam com suas evidências próprias. A confirmação de capacidade não encerra esses critérios técnicos.
 
 ## Conferência da DoR
 
@@ -96,15 +80,16 @@ As três histórias funcionais [FT-117](https://feneme.atlassian.net/browse/FT-1
 
 | Item ou grupo | Condição a resolver antes do compromisso |
 | --- | --- |
-| FT-117 | Prioridade e capacidade na Planning; dependências FT-113 e FT-114 concluídas no Jira |
+| FT-117 | Prioridade, capacidade e compromisso com o trabalho atribuídos registrados; FT-113 e FT-114 concluídas |
 | FT-118 | FT-115 ainda em andamento; confirmar condições de execução e RN-01 a RN-07 com a PO da R3 |
 | FT-120 | Sequência com FT-118 e disponibilidade da configuração Google |
 | FT-119 | Acordar migração ou arquivamento dos trajetos antigos; integrar com FT-118 sem retirar o fluxo existente antes do substituto |
 | FT-125 | Confirmar fixtures sanitizadas, cobertura dos novos fluxos e critérios com QA |
 | FT-31, FT-63 e FT-121 | Separar regras da S4 e cálculos da S5; evitar duplicação de implementação, pontos e evidências |
 | FT-115 e FT-116 | Comprovar orçamento/alertas, acesso e execução local; risco residual R10 ainda 12 |
-| FT-67 | Continuar o teste de usabilidade com FT-117 e corrigir a referência textual antiga à Sprint 3 |
-| FT-37, FT-68, FT-82 e FT-96 | Validar capacidade e compromisso antes de confirmar entrada; reutilizar a medição móvel entre os itens relacionados |
+| FT-67 | Integrar o formulário da FT-117 e organizar a medição com 5 participantes |
+| FT-37, FT-68 e FT-82 | Base de status já existe; executar a medição móvel de 10 cenários após os ajustes |
+| FT-96 | Sem dependência de rotas; aplicar e testar os validadores já configurados no Django |
 
 **Pronto para a sprint não encerra automaticamente a DoR.** As condições ainda abertas nas descrições continuam abertas. A sprint não foi iniciada por esta preparação.
 
@@ -146,6 +131,6 @@ Detalhes no [plano de PO e DevOps da R3](../../releases/release-3/plano-po-devop
 
 ## Encaminhamentos após a reunião
 
-O SM registra participantes, decisões e compromisso real; confere o Sprint Goal, move apenas os itens efetivamente escolhidos e inicia a sprint quando a cerimônia terminar. PO registra regras e prioridade confirmadas. QA vincula a matriz da FT-125. DevOps acompanha as primeiras integrações e a homologação. Os itens não selecionados devem ser replanejados pelo time com motivo e destino.
+O SM registra a confirmação de capacidade e compromisso já informada, os participantes e as decisões efetivas da Planning; formaliza o Sprint Goal e inicia a sprint pelo fluxo previsto. PO registra decisões de regra; QA vincula a matriz da FT-125; DevOps acompanha integrações e homologação. Acompanhar os 17 itens assumidos por blocos de execução e registrar bloqueios e mudanças reais no Jira.
 
 Fontes consultadas: [FT board](https://feneme.atlassian.net/jira/software/projects/FT/boards/1), FT-50, FT-112, FT-124, descrições da Sprint 4 e metadados GitHub, com recorte em 30/11/2026. O [snapshot](evidencias-planejamento.json) permite conferir contagens, estimativas e recorte do CI.
