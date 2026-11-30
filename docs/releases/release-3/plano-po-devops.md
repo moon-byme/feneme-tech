@@ -39,10 +39,10 @@ Aplicar a DoD vigente, sem alteração dos critérios nesta preparação. Os res
 | Identificador ou vínculo | Situação no início da R3 | Responsável e encaminhamento |
 | --- | --- | --- |
 | FT-115 / FT-116 | Orçamento/alertas, acesso e validação local ainda com evidências pendentes; R10 residual 12 | João Paulo, responsável da conta, com acompanhamento de Lethycia; concluir pré-requisitos antes de integrar FT-118 |
-| FT-118 / FT-120 | Dependência da configuração, contrato de rotas e confirmação dos parâmetros | PO esclarece regras; executores integram conforme o mapa de dependências |
-| FT-119 | Decisão de migração ou arquivamento e ordem de integração pendentes | PO, implementador e QA acordam na Planning |
+| FT-118 / FT-120 | Dependência da configuração e contrato de rotas; parâmetros confirmados pelo PO em 30/11 | PO esclarece regras; executores integram conforme o mapa de dependências |
+| FT-119 | PO definiu preservar/arquivar dados; sequência técnica ainda precisa de conferência | José e QA conferem migração e entrada coordenada do substituto |
 | FT-125 | Fixtures e matriz precisam cobrir os fluxos novos | João Paulo, QA; preparar antes da integração |
-| Proteção da main | Leitura administrativa indisponível ao conector usado na conferência | Dona do repositório confere no painel os checks e aprovação obrigatórios |
+| Proteção da main | Proteção revalidada por API em 30/11 | Uma aprovação obrigatória, checks backend/frontend/E2E e regras para administradores; manter durante as integrações |
 
 Essas pendências devem ser acompanhadas na FT-124/FT-126. Esta lista não afirma que as planilhas externas já foram preenchidas.
 

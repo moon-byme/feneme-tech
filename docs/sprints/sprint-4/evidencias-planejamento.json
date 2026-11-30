@@ -390,7 +390,21 @@
         "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45639919854"
       }
     ],
-    "branch_protection_verification": "connector_403_not_revalidated"
+    "branch_protection_verification": {
+      "state": "verified_via_existing_git_auth",
+      "observed_on": "2026-11-30",
+      "required_approvals": 1,
+      "dismiss_stale_reviews": true,
+      "strict_checks": true,
+      "checks": [
+        "Backend - Django checks and tests",
+        "Frontend - build and tests",
+        "E2E - Cucumber/Cypress (@smoke)"
+      ],
+      "enforce_admins": true,
+      "allow_force_pushes": false,
+      "allow_deletions": false
+    }
   },
   "changes_applied": {
     "release_corrected": [
@@ -442,7 +456,27 @@
     "board_id": 1,
     "estimation_field": "customfield_10016",
     "estimation_name": "Story point estimate",
-    "last_column": "Conclu?do",
+    "last_column": "Concluído",
     "done_status_id": "10000"
+  },
+  "preparation_decisions": {
+    "document": "docs/sprints/sprint-4/decisoes-po-pre-planning.md",
+    "po_rules_confirmed": [
+      "RN-01",
+      "RN-02",
+      "RN-03",
+      "RN-04",
+      "RN-05",
+      "RN-06",
+      "RN-07"
+    ],
+    "legacy_policy": "archive_and_preserve",
+    "password_requirement_reviewed": true,
+    "sprint_goal_prepared_in_jira": true,
+    "sprint_state": "future",
+    "full_cross_sprint_criteria_preserved": true,
+    "qa_review_claimed": false,
+    "google_console_access_claimed": false,
+    "independent_pr_approval_claimed": false
   }
 }

@@ -20,7 +20,7 @@ Mostrar FT-115/FT-116, depois FT-117 → FT-118/FT-121 → FT-120, com retirada 
 
 Abrir FT-117, FT-118 e FT-120 e mostrar o formato de US, os cenários Gherkin e as estimativas aprovadas no refinamento de 26/11.
 
-“As estimativas já têm confirmação registrada e o time confirmou que consegue assumir as tarefas atribuídas. A capacidade e o compromisso com o trabalho foram registrados em 30/11. Agora conferimos os bloqueios técnicos: configuração do Google, fixtures, parâmetros das rotas e estratégia de migração.”
+“As estimativas já têm confirmação registrada e o time confirmou que consegue assumir as tarefas atribuídas. A capacidade e o compromisso com o trabalho foram registrados em 30/11. As regras das rotas e a diretriz de arquivamento já estão documentadas pela PO. Agora conferimos evidência de orçamento Google, fixtures e sequência técnica da substituição.”
 
 O SM registra o alinhamento já informado e formaliza o objetivo na Planning. A organização é por blocos de trabalho, sem horários individuais presumidos. Consultar o mapa de dependências e manter a FT-115 visível como pré-requisito da integração da FT-118.
 
@@ -46,10 +46,12 @@ Abrir o [CI de referência](https://github.com/moon-byme/feneme-tech/actions/run
 
 - Como acompanhar os 17 itens assumidos nos blocos de preparação, implementação e validação?
 - Os acessos, orçamento/alertas, cotas e fixtures do Google estão disponíveis? Quem entrega a evidência e quando?
-- Mantemos os parâmetros RN-01 a RN-07 e qual será o tratamento dos trajetos antigos?
+- Apresentar os parâmetros RN-01 a RN-07 confirmados e a diretriz de preservar/arquivar os trajetos antigos; conferir a sequência com executor e QA.
 - A professora confirmou as premissas térmicas, rotas insuficientes e itens desejáveis?
 
 “Vamos registrar o objetivo e o compromisso final na ata e no Jira. As funcionalidades só receberão aceite quando QA e evidências estiverem disponíveis. As release notes vão comunicar apenas o que foi entregue, com as limitações que permanecerem.”
+
+Consultar também as [pendências por integrante](pendencias-apresentacao.md) e as [decisões do PO](decisoes-po-pre-planning.md).
 
 ## Materiais a deixar abertos
 

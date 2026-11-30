@@ -74,18 +74,22 @@ Não é necessário informar horários individuais para esse registro. Os blocos
 
 As dependências de cada item foram conferidas no Jira e no código e estão no [mapa de dependências e blocos](dependencias-e-blocos.md). Configuração do Google, fixtures, decisões de migração e verificação dos resultados continuam com suas evidências próprias. A confirmação de capacidade não encerra esses critérios técnicos.
 
+## Pendências para a apresentação
+
+Consultar o [checklist por integrante](pendencias-apresentacao.md) e as [decisões do PO](decisoes-po-pre-planning.md), registradas em 30/11. Regras de rotas, requisito de senhas e diretriz de preservação do legado já foram definidos. Evidências de Google, preparação de QA, revisão independente e formalizações da cerimônia continuam com os responsáveis indicados.
+
 ## Conferência da DoR
 
 As três histórias funcionais [FT-117](https://feneme.atlassian.net/browse/FT-117), [FT-118](https://feneme.atlassian.net/browse/FT-118) e [FT-120](https://feneme.atlassian.net/browse/FT-120) já têm formato de US, cenários Gherkin e estimativas de **5, 8 e 5 SP**, com confirmação coletiva de refinamento registrada em 26/11/2026.
 
-| Item ou grupo | Condição a resolver antes do compromisso |
+| Item ou grupo | Situação da preparação e próxima evidência |
 | --- | --- |
 | FT-117 | Prioridade, capacidade e compromisso com o trabalho atribuídos registrados; FT-113 e FT-114 concluídas |
-| FT-118 | FT-115 ainda em andamento; confirmar condições de execução e RN-01 a RN-07 com a PO da R3 |
+| FT-118 | RN-01 a RN-07 confirmados pelo PO em 30/11; integração real aguarda condições da FT-115 |
 | FT-120 | Sequência com FT-118 e disponibilidade da configuração Google |
-| FT-119 | Acordar migração ou arquivamento dos trajetos antigos; integrar com FT-118 sem retirar o fluxo existente antes do substituto |
-| FT-125 | Confirmar fixtures sanitizadas, cobertura dos novos fluxos e critérios com QA |
-| FT-31, FT-63 e FT-121 | Separar regras da S4 e cálculos da S5; evitar duplicação de implementação, pontos e evidências |
+| FT-119 | PO definiu arquivar/preservar os dados; executor e QA conferem a sequência de substituição sem interromper o fluxo |
+| FT-125 | PO conferiu escopo/critérios; QA prepara a matriz oficial e confirma fixtures sanitizadas |
+| FT-31, FT-63 e FT-121 | Etapas registradas: seleção na S4 e térmica na S5; FT-31/FT-63 só encerram integralmente com todos os critérios |
 | FT-115 e FT-116 | Comprovar orçamento/alertas, acesso e execução local; risco residual R10 ainda 12 |
 | FT-67 | Integrar o formulário da FT-117 e organizar a medição com 5 participantes |
 | FT-37, FT-68 e FT-82 | Base de status já existe; executar a medição móvel de 10 cenários após os ajustes |
@@ -116,7 +120,7 @@ A apresentação, o entendimento e a aceitação do time continuam pendentes da 
 
 1. **Google antes da integração:** concluir evidências da FT-115; FT-116 mantém o risco residual até a comprovação. Alerta de orçamento não deve ser tratado como garantia de bloqueio de cobrança.
 2. **Ordem técnica:** FT-117 → FT-118/FT-121 → FT-120, com FT-119 coordenada à entrada do substituto. QA pode preparar a matriz e as fixtures desde o início.
-3. **Regras:** manter como proposta os valores RN-01 a RN-07 documentados na [FT-112](https://feneme.atlassian.net/browse/FT-112), registrando qualquer decisão diferente antes de implementar.
+3. **Regras:** parâmetros RN-01 a RN-07 confirmados pelo PO em 30/11, conforme [FT-112](https://feneme.atlassian.net/browse/FT-112), registrando qualquer decisão diferente antes de implementar.
 4. **Quatro pontos para a professora:** (1) abstração da refrigeração e catálogo com limite ≥20 °C; (2) menos de três rotas quando não houver alternativas reais; (3) indicação de menor exposição com decisão final do Gestor; (4) itens deslocados para desejável. Esses encaminhamentos constam na FT-112 e não foram assinalados como aceitos.
 
 ## Situação de DevOps para a reunião
@@ -125,7 +129,7 @@ A apresentação, o entendimento e a aceitação do time continuam pendentes da 
 - O [último CI da main consultado](https://github.com/moon-byme/feneme-tech/actions/runs/45910164567) terminou com backend, frontend, E2E, segurança e deploy aprovados.
 - Em 30/11, o health check respondeu HTTP 200, status e banco OK, no commit a3ceec34250b0c72ab5bbbb95456b74f01a6ce7d, igual à main. Houve timeout na primeira tentativa e sucesso na segunda; abrir a homologação antes da apresentação.
 - A evolução de cobertura já está na [FT-127](https://feneme.atlassian.net/browse/FT-127), Sprint 5 / R3. Ferramenta, universo e meta precisam de acordo com QA/PO antes de criar bloqueio por percentual.
-- A leitura da proteção da main pela integração retornou 403. Conferir no painel administrativo se a aprovação e os checks obrigatórios continuam ativos; não declarar essa configuração revalidada.
+- Proteção da main revalidada por API com autenticação Git existente: uma aprovação obrigatória, checks de backend/frontend/E2E, branch atualizada e regras também para administradores. Force push e exclusão desabilitados.
 
 Detalhes no [plano de PO e DevOps da R3](../../releases/release-3/plano-po-devops.md) e na [linha de base de DevOps](../../releases/release-3/linha-base-devops.md).
 
