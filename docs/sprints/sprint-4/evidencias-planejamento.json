@@ -7,8 +7,8 @@
     "state": "future",
     "starts_local": "2026-12-01",
     "ends_local": "2026-12-10",
-    "committed_count": 17,
-    "committed_points": 53,
+    "committed_count": 15,
+    "committed_points": 46,
     "organization": "blocos de trabalho",
     "capacity_confirmed": true,
     "confirmation_source": "Informacao da PO nesta conversa, em 30/11/2026; time confirmou que consegue assumir as tarefas atribuidas"
@@ -100,28 +100,6 @@
         "Release 3"
       ],
       "points": 2,
-      "assumed_by_current_assignee": true
-    },
-    {
-      "key": "FT-63",
-      "summary": "R04 — Validar regras de seleção de rotas e do cálculo térmico (RN-01 a RN-10)",
-      "status": "Pronto para a sprint.",
-      "assignee": "LETHYCIA ZENAIDE QUEIROZ MELO",
-      "release": [
-        "Release 3"
-      ],
-      "points": 2,
-      "assumed_by_current_assignee": true
-    },
-    {
-      "key": "FT-31",
-      "summary": "DA-CON-LZ-01 — Garantir resultados determinísticos na seleção de rotas e na comparação térmica",
-      "status": "Pronto para a sprint.",
-      "assignee": "LETHYCIA ZENAIDE QUEIROZ MELO",
-      "release": [
-        "Release 3"
-      ],
-      "points": 5,
       "assumed_by_current_assignee": true
     },
     {
@@ -423,8 +401,6 @@
       "FT-120",
       "FT-119",
       "FT-125",
-      "FT-63",
-      "FT-31",
       "FT-33",
       "FT-67",
       "FT-126",
@@ -443,14 +419,11 @@
   },
   "dependency_review": {
     "method": "Jira descriptions, issue links and repository code inspection",
-    "items_reviewed": 17,
+    "items_reviewed": 15,
     "document": "docs/sprints/sprint-4/dependencias-e-blocos.md",
-    "cross_sprint_thermal_criteria": [
-      "FT-31",
-      "FT-63"
-    ],
     "paid_google_calls": false,
-    "functional_completion_claimed": false
+    "functional_completion_claimed": false,
+    "external_sprint_blockers_in_scope": []
   },
   "board_configuration_verified": {
     "board_id": 1,
@@ -474,7 +447,6 @@
     "password_requirement_reviewed": true,
     "sprint_goal_prepared_in_jira": true,
     "sprint_state": "future",
-    "full_cross_sprint_criteria_preserved": true,
     "qa_review_claimed": false,
     "google_console_access_claimed": false,
     "independent_pr_approval_claimed": false

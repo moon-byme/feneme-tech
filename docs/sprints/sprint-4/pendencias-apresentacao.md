@@ -6,7 +6,7 @@
 
 | Exigência para a Planning | Situação conferida | Ação restante |
 | --- | --- | --- |
-| Backlog da sprint no Jira | 17 itens / 53 SP, priorizados por dependência e valor | Abrir Sprint 4 no board |
+| Backlog da sprint no Jira | 15 itens / 46 SP, priorizados por dependência e valor | Abrir Sprint 4 no board |
 | US no padrão, Gherkin e estimativas | FT-117, FT-118 e FT-120 têm US, critérios e estimativas aprovadas | QA conferir rastreabilidade; esclarecer dependências abertas |
 | Pronto para a sprint, Sprint, Release e responsável | 17 com campos completos; 14 Pronto e três carryovers Em andamento | Manter o estado real dos trabalhos já iniciados |
 | Capacidade, compromisso e disponibilidade | Grupo já confirmou que assume o trabalho atribuído | Registrar esse alinhamento na ata, sem nova coleta de horas |
@@ -24,7 +24,6 @@ Não declarar a DoR completa enquanto seus checkpoints específicos continuam ab
 - Diretriz de preservar/arquivar o legado registrada na FT-119.
 - Requisito e critérios da FT-96 revisados pelo PO.
 - Escopo de testes conferido na FT-125, com insumos de casos de fronteira.
-- Tratamento explícito da parte S4 e da parte térmica S5 de FT-31/FT-63, sem encerramento antecipado.
 - Objetivo preparado atualizado no Jira, preservando datas e estado futuro.
 - Backlog, dependências, compromisso do grupo, blocos, papéis, CI, homologação e roteiro documentados.
 - Proteção da main revalidada: uma aprovação e checks obrigatórios; regras também para administradores.
@@ -40,7 +39,7 @@ Fontes e detalhes: [decisões do PO](decisoes-po-pre-planning.md), [preparação
 4. Acompanhar a evidência de orçamento de João e a própria execução local quando existir integração. Acesso de leitura já foi relatado no Jira; execução funcional futura não foi declarada feita.
 5. Obter revisão independente da PR 64 antes do merge, pelos integrantes autorizados.
 
-**Durante a sprint:** FT-118, FT-121, FT-31, FT-63 e FT-96 (20 SP). A implementação dessas tarefas continua planejada nos blocos.
+**Durante a sprint:** FT-118, FT-121 e FT-96 (13 SP). A implementação dessas tarefas continua planejada nos blocos.
 
 ## João Paulo — QA e responsável pela conta Google
 
@@ -86,7 +85,7 @@ Preparar o material de QA para a Planning, deixando a execução dos testes para
 ### 1. Reunião e DoD — FT-124
 
 1. Deixar board, Sprint 4, DoD oficial e roteiro abertos antes de apresentar.
-2. Preparar a ata com data, participantes a registrar, objetivo, 17 itens/53 SP, responsabilidades, blocos e dependências.
+2. Preparar a ata com data, participantes a registrar, objetivo, 15 itens/46 SP, responsabilidades, blocos e dependências.
 3. Registrar que o grupo já informou capacidade e compromisso; cada integrante comunica o resultado do bloco, dependência e próximo passo. Não exigir agenda por hora nem nova confirmação de disponibilidade.
 4. Apresentar a DoD vigente e registrar na reunião entendimento, dúvidas e concordância efetiva. A apresentação não pode ser assinalada como já feita na véspera.
 5. Lançar impedimentos reais no acompanhamento da DoD/FT-124 com impacto, responsável, prazo/encaminhamento e evidência. A planilha externa ainda depende desse preenchimento pelo SM.
@@ -95,8 +94,7 @@ Preparar o material de QA para a Planning, deixando a execução dos testes para
 ### 2. Dependências e escopo que atravessa sprints
 
 - Confirmar com QA a sequência técnica da FT-119: arquivamento preserva dados e retirada do fluxo manual entra com substituto utilizável. A diretriz da PO já está definida.
-- Explicitar FT-31/FT-63: critérios integrais incluem S5. Registrar acompanhamento por etapa ou uma divisão aprovada e reestimada pelo grupo antes do início. Sem esse acordo, a conclusão parcial não encerra as issues nem seus sete pontos.
-- Conferir baseline de 17 itens/53 SP antes de iniciar. Qualquer divisão/reestimativa real precisa de novo registro; não mexer nos números apenas para melhorar o gráfico.
+- Conferir baseline de 15 itens/46 SP antes de iniciar. Qualquer divisão/reestimativa real precisa de novo registro; não mexer nos números apenas para melhorar o gráfico.
 - Confirmar no Jira o resultado real das condições da DoR; status Pronto sozinho não substitui a conferência.
 
 ### 3. Métricas e revisão — FT-126 / PR 64
@@ -111,7 +109,7 @@ Preparar o material de QA para a Planning, deixando a execução dos testes para
 
 Mensagem pronta para o grupo, não enviada automaticamente:
 
-> Para a Sprint 4, de 01 a 10/12, já assumimos os 17 itens / 53 SP atribuídos. Vamos trabalhar por blocos de preparação, implementação/integração e validação.
+> Para a Sprint 4, de 01 a 10/12, já assumimos os 15 itens / 46 SP atribuídos. Vamos trabalhar por blocos de preparação, implementação/integração e validação.
 >
 > Para amanhã, João traz evidência do orçamento Google, matriz/fixtures e roteiros de QA; José prepara ata, apresentação da DoD e acompanhamento dos bloqueios; Lethycia apresenta backlog, objetivo, regras e situação de DevOps com o material já preparado.
 >

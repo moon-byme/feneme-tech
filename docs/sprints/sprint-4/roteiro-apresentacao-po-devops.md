@@ -12,7 +12,7 @@ Use este roteiro para apresentar a proposta, abrir o Jira e fechar as decisões 
 
 Abrir o [board FT](https://feneme.atlassian.net/jira/software/projects/FT/boards/1), na FT Sprint 4.
 
-“Temos 17 itens e 53 SP, com Sprint, Release, responsável e estimativa. Todos foram assumidos pelo time. A ordem coloca Google Cloud e R10 antes das rotas, enquanto tarefas independentes avançam em paralelo. Vamos organizar a execução por blocos.”
+“Temos 15 itens e 46 SP, com Sprint, Release, responsável e estimativa. Todos foram assumidos pelo time. A ordem coloca Google Cloud e R10 antes das rotas, enquanto tarefas independentes avançam em paralelo. Vamos organizar a execução por blocos.”
 
 Mostrar FT-115/FT-116, depois FT-117 → FT-118/FT-121 → FT-120, com retirada do trajeto manual coordenada na FT-119. Explicar que a Sprint 3 terminou com 48 SP em Concluído no Jira; isso é referência de fluxo, não compromisso automático de capacidade nem comprovação isolada da DoD.
 
@@ -44,7 +44,7 @@ Abrir o [CI de referência](https://github.com/moon-byme/feneme-tech/actions/run
 
 ## Decisões de encerramento
 
-- Como acompanhar os 17 itens assumidos nos blocos de preparação, implementação e validação?
+- Como acompanhar os 15 itens assumidos nos blocos de preparação, implementação e validação?
 - Os acessos, orçamento/alertas, cotas e fixtures do Google estão disponíveis? Quem entrega a evidência e quando?
 - Apresentar os parâmetros RN-01 a RN-07 confirmados e a diretriz de preservar/arquivar os trajetos antigos; conferir a sequência com executor e QA.
 - A professora confirmou as premissas térmicas, rotas insuficientes e itens desejáveis?
@@ -63,7 +63,7 @@ Consultar também as [pendências por integrante](pendencias-apresentacao.md) e 
 
 ## Comunicação do alinhamento com o time
 
-> Nosso compromisso para a Sprint 4, de 01 a 10/12, são os 17 itens / 53 SP já atribuídos. A capacidade para assumir esse trabalho foi confirmada pelo time.
+> Nosso compromisso para a Sprint 4, de 01 a 10/12, são os 15 itens / 46 SP já atribuídos. A capacidade para assumir esse trabalho foi confirmada pelo time.
 >
 > Vamos organizar a execução por blocos: preparação e itens independentes; implementação e integração; validação e fechamento. Cada um mantém suas tarefas e comunica os bloqueios conforme aparecerem.
 >

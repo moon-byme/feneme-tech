@@ -11,12 +11,13 @@ A R3 deve permitir consultar rotas reais e comparar sua exposição prevista ao 
 | Pré-requisitos S4 | FT-115 e FT-116 | Acesso seguro ao Google, orçamento/cotas e tratamento do R10 antes da integração |
 | Fluxo principal S4 | FT-117, FT-118, FT-120 | Cadastro com carga/saída, rotas reais e mapa |
 | Substituição coordenada | FT-119 | Remover o fluxo manual junto da entrada do substituto, preservando dados conforme decisão de migração |
-| Qualidade S4 | FT-121, FT-31, FT-63, FT-33, FT-67, FT-125 | Confiabilidade, regras, segurança, usabilidade e preparação dos testes |
+| Qualidade S4 | FT-121, FT-33, FT-67, FT-125 | Confiabilidade, regras, segurança, usabilidade e preparação dos testes |
 | Acompanhamento S4 | FT-126 e FT-124 | Métricas, impedimentos e DoD com SM |
 | Diferencial S5 | FT-57 e FT-122 | Comparação térmica e registro da decisão do Gestor |
+| Verificação S5 | FT-31 e FT-63 | Determinismo e risco R04 após FT-118 e FT-57, com todos os critérios de seleção e cálculo térmico |
 | Operação S5 | FT-127 e FT-76 | Cobertura recorrente do backend, artefatos e comparação com a meta acordada |
 
-O [registro da Planning 4](../../sprints/sprint-4/preparacao-po-devops.md) reúne os 17 itens / 53 SP atribuídos e assumidos pelo time, conforme confirmação informada pela PO em 30/11. A execução será organizada por blocos de trabalho de 01 a 10/12. Se a Sprint 4 atrasar, proteger FT-57 na Sprint 5 e discutir o replanejamento de FT-98/FT-99, conforme [Release 3 no Jira e FT-112](https://feneme.atlassian.net/browse/FT-112). Não remover trabalho do compromisso sem registrar motivo e decisão do time.
+O [registro da Planning 4](../../sprints/sprint-4/preparacao-po-devops.md) reúne os 15 itens / 46 SP atribuídos e assumidos pelo time, conforme confirmação informada pela PO em 30/11. A execução será organizada por blocos de trabalho de 01 a 10/12. Se a Sprint 4 atrasar, proteger FT-57 na Sprint 5 e discutir o replanejamento de FT-98/FT-99, conforme [Release 3 no Jira e FT-112](https://feneme.atlassian.net/browse/FT-112). O escopo atual segue a decisão da PO de manter na S4 os itens concluíveis com as dependências disponíveis nessa sprint.
 
 ## Durante a sprint
 

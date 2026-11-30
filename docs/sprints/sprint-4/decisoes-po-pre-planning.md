@@ -8,7 +8,7 @@ Decisões documentais registradas pela assistente por delegação expressa da PO
 
 O objetivo preparado pela PO e atualizado no Jira é permitir cadastrar cidades, carga e saída e consultar até três rotas reais e distintas no mapa, com tratamento de falhas e substituição coordenada do cadastro manual. Formalizar com o time na Planning.
 
-Mantidos os 17 itens / 53 SP, responsáveis e estimativas. Capacidade e compromisso já foram confirmados pelo grupo conforme informação da PO. Usar blocos de preparação, implementação/integração e validação/fechamento, sem exigir horas individuais.
+Mantidos os 15 itens / 46 SP, responsáveis e estimativas. Capacidade e compromisso já foram confirmados pelo grupo conforme informação da PO. Usar blocos de preparação, implementação/integração e validação/fechamento, sem exigir horas individuais.
 
 ## Regras de rotas confirmadas — FT-118
 
@@ -39,14 +39,6 @@ A decisão de produto está registrada na issue. A conferência técnica conjunt
 Requisito, três cenários Gherkin, prioridade atual e ausência de dependência de Google foram revisados. Aplicar os validadores Django antes de persistir contas administrativas; senha fraca ou confirmação divergente não cria conta, senha válida cria hash e perfil corretos.
 
 A revisão documental do PO foi marcada. Implementação, entendimento coletivo na Planning, testes, revisão e aceite permanecem nos marcos próprios.
-
-## Regras que atravessam duas sprints — FT-31 / FT-63
-
-Manter os critérios integrais e as estimativas existentes. Na S4, produzir evidência de seleção RN-01 a RN-07. RN-08 a RN-10 dependem da FT-57 na S5, com rastreabilidade em FT-79.
-
-**Não marcar essas issues integralmente Concluídas pela etapa de seleção.** Na Planning, o SM deve tornar explícito que o escopo atual atravessa duas sprints. Se o time decidir separar entregas para permitir conclusão autônoma na S4, precisa registrar o novo limite e revisar as estimativas coletivamente antes do início; isso não foi presumido nesta preparação.
-
-O registro de capacidade de 53 SP permanece. Ele não comprova que todos os critérios de ambos os itens possam ser encerrados até 10/12. Não baixar pontos nem enfraquecer critérios para desenhar uma curva ideal.
 
 ## Apoio à preparação de QA — FT-125
 
