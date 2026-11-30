@@ -20,6 +20,8 @@ A [proposta da Planning 4](../../sprints/sprint-4/preparacao-po-devops.md) disti
 
 ## Durante a sprint
 
+Aplicar a DoD vigente, sem alteração dos critérios nesta preparação. Os resultados da R2 não preenchem automaticamente os critérios da R3.
+
 | Evento | Ação de PO/DevOps | Evidência e papel associado |
 | --- | --- | --- |
 | Mudança de escopo ou dúvida de regra | Responder na issue e registrar decisão, motivo e impacto | FT-112 e US afetadas; PO |
@@ -40,7 +42,6 @@ A [proposta da Planning 4](../../sprints/sprint-4/preparacao-po-devops.md) disti
 | FT-118 / FT-120 | Dependência da configuração e confirmação de parâmetros/capacidade | PO esclarece regras; time confirma compromisso na Planning |
 | FT-119 | Decisão de migração ou arquivamento e ordem de integração pendentes | PO, implementador e QA acordam na Planning |
 | FT-125 | Fixtures e matriz precisam cobrir os fluxos novos | João Paulo, QA; preparar antes da integração |
-| Calendário da R4 | Orientação menciona Sprints 6 e 7; Jira contém apenas Sprint 6 | SM/PO alinham com a professora antes de alterar calendário |
 | Proteção da main | Leitura administrativa indisponível ao conector usado na conferência | Dona do repositório confere no painel os checks e aprovação obrigatórios |
 
 Essas pendências devem ser acompanhadas na FT-124/FT-126. Esta lista não afirma que as planilhas externas já foram preenchidas.
@@ -94,7 +95,7 @@ Usar uma decisão por item e manter o histórico de rejeições/condições. Ace
 | R1 | Backlog, prioridades, objetivo, DoD e notas | Repositório, templates, CI e ambiente documentado | [v1.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v1.0.0); manter ressalvas e conferência histórica |
 | R2 | Refinamento pós-Review, aceites, objetivos S2/S3 e notas | Homologação automatizada, relatório, tag e release | [v2.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v2.0.0); carryovers Google/R10 encaminhados à R3 |
 | R3 | Repriorização motivada, backlog preparado para S5, aceite e notas do incremento real | Cobertura ou análise equivalente, deploy repetível, resposta a falhas e release versionada | Execução e fechamento pendentes das Sprints 4/5 |
-| R4 | Backlog final, notas finais e comunicação do valor no Demo Day | Homologação final estável, infraestrutura reproduzível e relatório final | Preparar conforme FT-102 a FT-105; conciliar o calendário S6/S7 antes do compromisso |
+| R4 | Backlog final, notas finais e comunicação do valor no Demo Day | Homologação final estável, infraestrutura reproduzível e relatório final | Preparar conforme FT-102 a FT-105, na Sprint 6 |
 
 Os documentos históricos da R1/R2 não são reescritos para parecerem entregas da R3. Fontes: [aceite do PO da S3](../release-2/aceite-po-sprint-3.md), [pipeline R2](../release-2/relatorio-pipeline.md), [FT-50](https://feneme.atlassian.net/browse/FT-50), [FT-112](https://feneme.atlassian.net/browse/FT-112) e [FT-124](https://feneme.atlassian.net/browse/FT-124).
 

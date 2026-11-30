@@ -62,6 +62,34 @@ A carga candidata está distribuída em Lethycia 20 SP, João Paulo 18 SP e Jos�
 
 **Decisão a registrar na Planning:** disponibilidade de cada integrante, esforço restante dos carryovers, seleção final e eventual redução do escopo. Não aumentar estimativas de carryover nem somar duas vezes a implementação e os mesmos testes das histórias e dos drivers.
 
+
+### Como confirmar capacidade, compromisso e DoR
+
+Na Planning, o time fecha três decisões distintas:
+
+1. **Capacidade:** cada integrante informa dias ou blocos disponíveis, ausências e tempo reservado a PO/DevOps, QA ou SM. Conferir também o esforço restante dos itens já em andamento. A referência de 48 SP da S3 ajuda a previsão, sem converter pontos em horas ou garantir a mesma capacidade.
+2. **Compromisso:** revisar os 43 SP prioritários e os 10 SP condicionados e escolher o conjunto que o time considera viável. Cada executor confirma os itens que consegue assumir; registrar meta, itens escolhidos e itens encaminhados para depois.
+3. **DoR:** conferir nas issues texto da US, Gherkin, estimativas e prioridade. Para as pendências técnicas, confirmar acesso e configuração Google, fixtures, regras RN-01 a RN-07 e decisão de migração. O responsável de cada condição apresenta a evidência ou mantém a pendência visível.
+
+| Integrante | Disponibilidade e ausências | Itens que consegue assumir | Dependências ou ressalvas |
+| --- | --- | --- | --- |
+| Lethycia | A informar pelo integrante | A confirmar | A registrar |
+| João Paulo | A informar pelo integrante | A confirmar | A registrar |
+| José Neto | A informar pelo integrante | A confirmar | A registrar |
+
+**Registro a preencher depois da confirmação:**
+
+- Data, participantes e canal: ...
+- Sprint Goal confirmado: ...
+- Itens selecionados e total de SP: ...
+- Itens não selecionados e destino: ...
+- Disponibilidade e trabalho assumido por integrante: ...
+- Condições da DoR conferidas, evidências e pendências: ...
+- DoD vigente apresentada e mantida: ...
+- Concordância ou ressalva de cada integrante: ...
+
+PO mantém a prioridade e esclarece regras; a equipe que executará o trabalho confirma a previsão e o plano; SM facilita e registra o acordo. Só então marcar os itens correspondentes da DoR. Os critérios de conclusão da DoD serão verificados durante a execução e na Review.
+
 ## Conferência da DoR
 
 As três histórias funcionais [FT-117](https://feneme.atlassian.net/browse/FT-117), [FT-118](https://feneme.atlassian.net/browse/FT-118) e [FT-120](https://feneme.atlassian.net/browse/FT-120) já têm formato de US, cenários Gherkin e estimativas de **5, 8 e 5 SP**, com confirmação coletiva de refinamento registrada em 26/11/2026.
@@ -81,6 +109,8 @@ As três histórias funcionais [FT-117](https://feneme.atlassian.net/browse/FT-1
 **Pronto para a sprint não encerra automaticamente a DoR.** As condições ainda abertas nas descrições continuam abertas. A sprint não foi iniciada por esta preparação.
 
 ## DoD para apresentar ao time
+
+A DoD vigente será mantida, sem novos critérios propostos nesta preparação. A mudança de release renova a conferência e as evidências, não aprova automaticamente os resultados da Sprint 4. Os exemplos abaixo mostram como aplicar os critérios existentes às histórias planejadas.
 
 Abrir a [planilha oficial de DoD de Sprints e Releases](https://docs.google.com/spreadsheets/d/1taP4dEHKtgOcq0IizKQGb_t1NhWtNU2sLdFVvvCQw84/edit?usp=sharing), acompanhada pela [FT-124](https://feneme.atlassian.net/browse/FT-124). O checklist abaixo resume os critérios de trabalho das histórias e os pontos pedidos pela professora; não substitui a planilha oficial.
 
@@ -103,7 +133,6 @@ A apresentação, o entendimento e a aceitação do time continuam pendentes da 
 2. **Ordem técnica:** FT-117 → FT-118/FT-121 → FT-120, com FT-119 coordenada à entrada do substituto. QA pode preparar a matriz e as fixtures desde o início.
 3. **Regras:** manter como proposta os valores RN-01 a RN-07 documentados na [FT-112](https://feneme.atlassian.net/browse/FT-112), registrando qualquer decisão diferente antes de implementar.
 4. **Quatro pontos para a professora:** (1) abstração da refrigeração e catálogo com limite ≥20 °C; (2) menos de três rotas quando não houver alternativas reais; (3) indicação de menor exposição com decisão final do Gestor; (4) itens deslocados para desejável. Esses encaminhamentos constam na FT-112 e não foram assinalados como aceitos.
-5. **Calendário R4:** a orientação recebida menciona Sprints 6 e 7; o calendário atual do Jira tem apenas Sprint 6 para R4, de 02 a 18/02/2027. SM/PO devem conciliar a diferença com a professora antes de alterar datas ou criar outra sprint.
 
 ## Situação de DevOps para a reunião
 

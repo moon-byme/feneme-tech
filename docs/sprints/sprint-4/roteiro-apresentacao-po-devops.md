@@ -26,6 +26,8 @@ O SM recolhe a disponibilidade de cada integrante e registra a seleção final. 
 
 ## Definition of Done
 
+Manter a DoD vigente; não há proposta de novos critérios. Conferir os resultados e as evidências da Sprint 4 conforme sua execução.
+
 Abrir a [planilha oficial](https://docs.google.com/spreadsheets/d/1taP4dEHKtgOcq0IizKQGb_t1NhWtNU2sLdFVvvCQw84/edit?usp=sharing) e a FT-124.
 
 “Para concluir, precisamos de critérios demonstrados, testes de sucesso e exceção, PR vinculada com revisão de outra pessoa, CI verde, documentação, evidência em homologação, conferência de QA e decisão de aceite do PO. O SM acompanha impedimentos e registra os resultados da DoD. Confirmamos que todos entendem e concordam com a DoD desta sprint?”
@@ -46,7 +48,6 @@ Abrir o [CI de referência](https://github.com/moon-byme/feneme-tech/actions/run
 - Os acessos, orçamento/alertas, cotas e fixtures do Google estão disponíveis? Quem entrega a evidência e quando?
 - Mantemos os parâmetros RN-01 a RN-07 e qual será o tratamento dos trajetos antigos?
 - A professora confirmou as premissas térmicas, rotas insuficientes e itens desejáveis?
-- Como conciliar R4 com Sprints 6 e 7 na orientação e apenas Sprint 6 no Jira atual?
 
 “Vamos registrar o objetivo e o compromisso final na ata e no Jira. As funcionalidades só receberão aceite quando QA e evidências estiverem disponíveis. As release notes vão comunicar apenas o que foi entregue, com as limitações que permanecerem.”
 
@@ -57,3 +58,13 @@ Abrir o [CI de referência](https://github.com/moon-byme/feneme-tech/actions/run
 3. Planilha oficial de DoD e FT-124.
 4. Último CI, URL de homologação e health check.
 5. [Plano de PO e DevOps da R3](../../releases/release-3/plano-po-devops.md).
+
+## Mensagem para confirmar com o time
+
+> Para fecharmos a Planning da Sprint 4, cada um pode informar sua disponibilidade de 01 a 10/12, ausências, itens que consegue assumir e bloqueios?
+>
+> Vamos revisar a proposta de 43 SP prioritários e 10 SP condicionados, confirmar o Sprint Goal e escolher o conjunto viável. Precisamos conferir Google/acessos, fixtures, regras de rotas e migração.
+>
+> Manteremos a DoD vigente. Após as respostas e o alinhamento, registraremos na ata e nas issues o conjunto escolhido, as evidências da DoR e eventuais ressalvas.
+
+A mensagem é um texto para uso pela equipe; não foi enviada automaticamente. A confirmação pode ser registrada na reunião ou em respostas identificáveis do time, com data e concordâncias, sem substituir a discussão e o fechamento da Planning.
