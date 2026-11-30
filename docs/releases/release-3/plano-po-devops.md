@@ -1,0 +1,105 @@
+# Plano de trabalho de PO e DevOps da Release 3
+
+**Responsável:** Lethycia Zenaide Queiroz Melo · **R3:** 01 a 22/12/2026 · **Sprints:** 4 e 5 · **Preparado em:** 30/11/2026.
+
+A R3 deve permitir consultar rotas reais e comparar sua exposição prevista ao calor, com decisão final do Gestor. PO mantém escopo, prioridades e aceites; DevOps mantém integração, homologação, versionamento e evidências. Os papéis de SM e QA continuam separados: José Araújo Agra Neto e João Paulo de Araujo, respectivamente.
+
+## Prioridade e valor do produto
+
+| Etapa | Itens | Valor e condição |
+| --- | --- | --- |
+| Pré-requisitos S4 | FT-115 e FT-116 | Acesso seguro ao Google, orçamento/cotas e tratamento do R10 antes da integração |
+| Fluxo principal S4 | FT-117, FT-118, FT-120 | Cadastro com carga/saída, rotas reais e mapa |
+| Substituição coordenada | FT-119 | Remover o fluxo manual junto da entrada do substituto, preservando dados conforme decisão de migração |
+| Qualidade S4 | FT-121, FT-31, FT-63, FT-33, FT-67, FT-125 | Confiabilidade, regras, segurança, usabilidade e preparação dos testes |
+| Acompanhamento S4 | FT-126 e FT-124 | Métricas, impedimentos e DoD com SM |
+| Diferencial S5 | FT-57 e FT-122 | Comparação térmica e registro da decisão do Gestor |
+| Operação S5 | FT-127 e FT-76 | Cobertura recorrente do backend, artefatos e comparação com a meta acordada |
+
+A [proposta da Planning 4](../../sprints/sprint-4/preparacao-po-devops.md) distingue 43 SP prioritários e 10 SP condicionados. Se a Sprint 4 atrasar, proteger FT-57 na Sprint 5 e discutir o replanejamento de FT-98/FT-99, conforme [Release 3 no Jira e FT-112](https://feneme.atlassian.net/browse/FT-112). Não remover trabalho do compromisso sem registrar motivo e decisão do time.
+
+## Durante a sprint
+
+| Evento | Ação de PO/DevOps | Evidência e papel associado |
+| --- | --- | --- |
+| Mudança de escopo ou dúvida de regra | Responder na issue e registrar decisão, motivo e impacto | FT-112 e US afetadas; PO |
+| Início ou mudança de situação | Manter a issue coerente com o trabalho real | Board atualizado pelo executor; SM acompanha |
+| Alteração no código | Abrir PR para main, vinculada à issue, com teste e documentação aplicáveis | [Template FT-51](../../../.github/PULL_REQUEST_TEMPLATE.md); aprovação de outro integrante |
+| Falha de CI | Registrar run, primeiro horário da falha, detecção, responsável, correção e primeiro sucesso verificado | Tabela de incidentes abaixo; não integrar com checks vermelhos |
+| Integração | Verificar CI do commit e deploy automatizado | SHA da main = SHA no health check |
+| Bug encontrado | Usar o modelo oficial; não transformar impedimento de acesso em bug sem reprodução | [Modelo de bug](../../modelos/MODELO_BUG.md); QA verifica |
+| Impedimento | Registrar impacto, responsável, prazo e vínculo no acompanhamento da DoD | FT-124 e FT-126; SM acompanha |
+| Review | Conferir critérios e QA; decidir aceite/rejeição de cada item | Decisão na própria issue com evidências |
+| Fechamento | Conferir DoD, relatório, tag, release e notas | Publicar apenas após decisões e checks do commit final |
+
+### Registro de impedimentos
+
+| Identificador ou vínculo | Situação no início da R3 | Responsável e encaminhamento |
+| --- | --- | --- |
+| FT-115 / FT-116 | Orçamento/alertas, acesso e validação local ainda com evidências pendentes; R10 residual 12 | João Paulo, responsável da conta, com acompanhamento de Lethycia; concluir pré-requisitos antes de integrar FT-118 |
+| FT-118 / FT-120 | Dependência da configuração e confirmação de parâmetros/capacidade | PO esclarece regras; time confirma compromisso na Planning |
+| FT-119 | Decisão de migração ou arquivamento e ordem de integração pendentes | PO, implementador e QA acordam na Planning |
+| FT-125 | Fixtures e matriz precisam cobrir os fluxos novos | João Paulo, QA; preparar antes da integração |
+| Calendário da R4 | Orientação menciona Sprints 6 e 7; Jira contém apenas Sprint 6 | SM/PO alinham com a professora antes de alterar calendário |
+| Proteção da main | Leitura administrativa indisponível ao conector usado na conferência | Dona do repositório confere no painel os checks e aprovação obrigatórios |
+
+Essas pendências devem ser acompanhadas na FT-124/FT-126. Esta lista não afirma que as planilhas externas já foram preenchidas.
+
+## Evolução do pipeline na R3
+
+Reutilizar o [workflow existente](../../../.github/workflows/ci.yml) e o [guia de homologação](../../devops/homologacao.md).
+
+1. Manter backend, build frontend, E2E e segurança como pré-requisitos do deploy em push na main.
+2. Usar mocks de Google Routes, Maps e Open-Meteo; versionar apenas fixtures sanitizadas. A retirada dos cenários manuais na FT-119 deve entrar junto dos testes do novo fluxo.
+3. Na FT-127, combinar com QA/PO ferramenta, módulos elegíveis, exclusões e meta de cobertura. A referência proposta é ≥70%; não criar bloqueio por percentual sem decisão registrada.
+4. Publicar relatório de cobertura e resumo com linhas cobertas/elegíveis. Um passo de testes frontend ignorado por ausência de script não equivale a teste unitário aprovado.
+5. Confirmar disponibilidade e validade do banco, variáveis, cotas e restrições da hospedagem antes das demonstrações.
+6. Reproduzir deploy e conferir o health check do SHA esperado. Rollback de código não desfaz automaticamente migração de banco.
+7. Preservar segredos nos locais previstos no guia; não publicar chaves, senhas, URL de banco ou Deploy Hook em issues, evidências ou arquivos.
+
+A implementação da FT-127 permanece planejada para a Sprint 5, antes da regressão e do fechamento. Este plano não a declara executada.
+
+### Registro de resposta a falhas
+
+| Run com falha | Detectada em | Responsável | Causa confirmada | PR/commit de correção | Run recuperado e horário | Intervalo e limitação |
+| --- | --- | --- | --- | --- | --- | --- |
+| A preencher quando ocorrer | — | — | — | — | — | Medir do evento definido ao sucesso; não usar apenas diferença entre números de run |
+
+Registrar os horários em BRT ou UTC de forma consistente. Distinguir tempo de detecção, tempo de correção e espera de fila/deploy; comparar universos iguais no relatório da release.
+
+## Modelo de decisão de aceite na issue
+
+> **Review da R3 — data real:** ...
+>
+> **História e versão/commit demonstrado:** ...
+>
+> **Critérios verificados:** ...
+>
+> **Evidência QA, testes, PR e CI:** ...
+>
+> **Conferência da DoD:** ...
+>
+> **Decisão do PO:** aceita / rejeitada / aceita com condição explícita.
+>
+> **Fundamento, ressalvas e encaminhamento:** ...
+>
+> **Responsável e prazo para a condição:** ...
+
+Usar uma decisão por item e manter o histórico de rejeições/condições. Aceite de produto, validação de QA e conclusão da DoD são registros diferentes. Não marcar aceites futuros a partir desta preparação.
+
+## Entregas por release e situação
+
+| Release | Entrega de PO | Entrega de DevOps | Situação ou próximo marco |
+| --- | --- | --- | --- |
+| R1 | Backlog, prioridades, objetivo, DoD e notas | Repositório, templates, CI e ambiente documentado | [v1.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v1.0.0); manter ressalvas e conferência histórica |
+| R2 | Refinamento pós-Review, aceites, objetivos S2/S3 e notas | Homologação automatizada, relatório, tag e release | [v2.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v2.0.0); carryovers Google/R10 encaminhados à R3 |
+| R3 | Repriorização motivada, backlog preparado para S5, aceite e notas do incremento real | Cobertura ou análise equivalente, deploy repetível, resposta a falhas e release versionada | Execução e fechamento pendentes das Sprints 4/5 |
+| R4 | Backlog final, notas finais e comunicação do valor no Demo Day | Homologação final estável, infraestrutura reproduzível e relatório final | Preparar conforme FT-102 a FT-105; conciliar o calendário S6/S7 antes do compromisso |
+
+Os documentos históricos da R1/R2 não são reescritos para parecerem entregas da R3. Fontes: [aceite do PO da S3](../release-2/aceite-po-sprint-3.md), [pipeline R2](../release-2/relatorio-pipeline.md), [FT-50](https://feneme.atlassian.net/browse/FT-50), [FT-112](https://feneme.atlassian.net/browse/FT-112) e [FT-124](https://feneme.atlassian.net/browse/FT-124).
+
+## Preparação das release notes e versionamento da R3
+
+Antes do fechamento, preencher: versão/tag acordada; commit exato e CI; funcionalidades aceitas e valor ao Gestor/Motorista; correções; migrações e compatibilidade; limitações; URL de homologação; pendências e destino.
+
+A tag e a GitHub Release da R3 só devem ser criadas depois da Review, dos aceites aplicáveis, da DoD e da validação do commit final. Não foi publicada uma R3 antecipada.

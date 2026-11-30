@@ -495,6 +495,9 @@ Todos os integrantes podem colaborar com o desenvolvimento, revisão e validaç�
 
 ## Documentação complementar
 
+- [Preparação de PO e DevOps da Planning 4](docs/sprints/sprint-4/preparacao-po-devops.md): backlog, DoR, DoD, dependências e decisões para 01/12/2026.
+- [Roteiro para apresentar na Planning](docs/sprints/sprint-4/roteiro-apresentacao-po-devops.md) e [plano de PO/DevOps da Release 3](docs/releases/release-3/plano-po-devops.md), com [linha de base de DevOps](docs/releases/release-3/linha-base-devops.md).
+
 - [`README_IMPLEMENTACAO_SPRINT1.md`](README_IMPLEMENTACAO_SPRINT1.md): guia detalhado de instalação, configuração, execução, endpoints e implementação da Sprint 1.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): fluxo de contribuição, convenções de branches, commits e Pull Requests.
 - [`docs/modelos/`](docs/modelos/): modelos de histórias de usuário, bugs e documentação relacionada.

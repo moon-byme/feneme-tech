@@ -1,0 +1,410 @@
+{
+  "observed_on": "2026-11-30",
+  "purpose": "Preparacao da Planning 4, sem registro de cerimonia ou compromisso futuro",
+  "sprint": {
+    "id": 5,
+    "name": "FT Sprint 4",
+    "state": "future",
+    "starts_local": "2026-12-01",
+    "ends_local": "2026-12-10",
+    "candidate_count": 17,
+    "candidate_points": 53,
+    "priority_points": 43,
+    "conditional_points": 10
+  },
+  "issues": [
+    {
+      "key": "FT-115",
+      "summary": "DevOps — Configurar projeto Google Cloud: chaves, cotas, alertas e secrets",
+      "status": "Em andamento",
+      "assignee": "João Paulo de Araujo",
+      "release": [
+        "Release 3"
+      ],
+      "points": 2,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-116",
+      "summary": "R10 — Dependência, cota e custo das APIs do Google (Routes e Maps)",
+      "status": "Em andamento",
+      "assignee": "João Paulo de Araujo",
+      "release": [
+        "Release 3"
+      ],
+      "points": 1,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-117",
+      "summary": "[US-16] Informar tipo de carga e data/hora de saída da entrega",
+      "status": "Pronto para a sprint.",
+      "assignee": "João Paulo de Araujo",
+      "release": [
+        "Release 3"
+      ],
+      "points": 5,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-118",
+      "summary": "[US-17] Gerar automaticamente até 3 rotas distintas entre origem e destino",
+      "status": "Pronto para a sprint.",
+      "assignee": "LETHYCIA ZENAIDE QUEIROZ MELO",
+      "release": [
+        "Release 3"
+      ],
+      "points": 8,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-121",
+      "summary": "DA-CON-JP-02 — Isolar falhas e cota da Google Routes API",
+      "status": "Pronto para a sprint.",
+      "assignee": "LETHYCIA ZENAIDE QUEIROZ MELO",
+      "release": [
+        "Release 3"
+      ],
+      "points": 3,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-120",
+      "summary": "[US-18] Visualizar as rotas no mapa",
+      "status": "Pronto para a sprint.",
+      "assignee": "João Paulo de Araujo",
+      "release": [
+        "Release 3"
+      ],
+      "points": 5,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-119",
+      "summary": "Remover o cadastro e a comparação manual de trajetos e migrar dados existentes",
+      "status": "Pronto para a sprint.",
+      "assignee": "José Araújo Agra Neto",
+      "release": [
+        "Release 3"
+      ],
+      "points": 3,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-125",
+      "summary": "QA — Atualizar matriz de testes e regressão para as rotas automáticas (R3)",
+      "status": "Pronto para a sprint.",
+      "assignee": "João Paulo de Araujo",
+      "release": [
+        "Release 3"
+      ],
+      "points": 2,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-63",
+      "summary": "R04 — Validar regras de seleção de rotas e do cálculo térmico (RN-01 a RN-10)",
+      "status": "Pronto para a sprint.",
+      "assignee": "LETHYCIA ZENAIDE QUEIROZ MELO",
+      "release": [
+        "Release 3"
+      ],
+      "points": 2,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-31",
+      "summary": "DA-CON-LZ-01 — Garantir resultados determinísticos na seleção de rotas e na comparação térmica",
+      "status": "Pronto para a sprint.",
+      "assignee": "LETHYCIA ZENAIDE QUEIROZ MELO",
+      "release": [
+        "Release 3"
+      ],
+      "points": 5,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-33",
+      "summary": "DA-SEG-JA-01 — Não expor dados sensíveis em erros e logs",
+      "status": "Pronto para a sprint.",
+      "assignee": "José Araújo Agra Neto",
+      "release": [
+        "Release 3"
+      ],
+      "points": 3,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-67",
+      "summary": "R08 — Simplificar o formulário de entrega com listas de cidades e tipo de carga",
+      "status": "Em andamento",
+      "assignee": "João Paulo de Araujo",
+      "release": [
+        "Release 3"
+      ],
+      "points": 2,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-126",
+      "summary": "SM — Analisar métricas R1/R2 e acompanhar ações de melhoria na R3",
+      "status": "Pronto para a sprint.",
+      "assignee": "José Araújo Agra Neto",
+      "release": [
+        "Release 3"
+      ],
+      "points": 2,
+      "proposed_selection": "prioritario"
+    },
+    {
+      "key": "FT-37",
+      "summary": "DA-USA-JA-01 — Garantir acesso ao status em tela móvel",
+      "status": "Pronto para a sprint.",
+      "assignee": "José Araújo Agra Neto",
+      "release": [
+        "Release 3"
+      ],
+      "points": 5,
+      "proposed_selection": "condicionado"
+    },
+    {
+      "key": "FT-68",
+      "summary": "R09 — Adequar atualização de status a telas móveis",
+      "status": "Pronto para a sprint.",
+      "assignee": "José Araújo Agra Neto",
+      "release": [
+        "Release 3"
+      ],
+      "points": 2,
+      "proposed_selection": "condicionado"
+    },
+    {
+      "key": "FT-82",
+      "summary": "Q-14 — Uso do status em tela móvel",
+      "status": "Pronto para a sprint.",
+      "assignee": "João Paulo de Araujo",
+      "release": [
+        "Release 3"
+      ],
+      "points": 1,
+      "proposed_selection": "condicionado"
+    },
+    {
+      "key": "FT-96",
+      "summary": "Validar política de senhas também na criação administrativa de contas",
+      "status": "Pronto para a sprint.",
+      "assignee": "LETHYCIA ZENAIDE QUEIROZ MELO",
+      "release": [
+        "Release 3"
+      ],
+      "points": 2,
+      "proposed_selection": "condicionado"
+    }
+  ],
+  "sprint3_reference": {
+    "closed_sprint_id": 4,
+    "done_issues": 15,
+    "points_by_jira_status": 48,
+    "independent_dod_audit": false
+  },
+  "devops": {
+    "main_sha": "a3ceec34250b0c72ab5bbbb95456b74f01a6ce7d",
+    "latest_run_id": 45910164567,
+    "latest_run_conclusion": "success",
+    "health": {
+      "http_status": 200,
+      "status": "ok",
+      "database": "ok",
+      "commit": "a3ceec34250b0c72ab5bbbb95456b74f01a6ce7d",
+      "first_attempt": "timeout",
+      "second_attempt": "success"
+    },
+    "sample": {
+      "branch": "main",
+      "size": 20,
+      "success": 18,
+      "failure": 2,
+      "push_size": 19,
+      "push_success": 17
+    },
+    "runs": [
+      {
+        "id": 45910164567,
+        "created_at": "2026-11-26T23:18:36Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "a3ceec34250b0c72ab5bbbb95456b74f01a6ce7d",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45910164567"
+      },
+      {
+        "id": 45903897494,
+        "created_at": "2026-11-26T22:18:09Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "4f44e5565bc8d1131d08b949692c5d50e81d83c6",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45903897494"
+      },
+      {
+        "id": 45887395623,
+        "created_at": "2026-11-26T19:56:52Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "4fa34442c5c3d69f0df373b1d5d7dc98e704edc0",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45887395623"
+      },
+      {
+        "id": 45886264312,
+        "created_at": "2026-11-26T19:47:36Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "056c35327401dadfd65ce2bcde74e6ded0313e3e",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45886264312"
+      },
+      {
+        "id": 45872319366,
+        "created_at": "2026-11-26T17:59:48Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "f85c65cb6913742847bb2f97eb4af3979d1615fc",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45872319366"
+      },
+      {
+        "id": 45849612416,
+        "created_at": "2026-11-26T15:29:32Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "414c322fedea74166b8e82aa022b90f95fe0355c",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45849612416"
+      },
+      {
+        "id": 45832088850,
+        "created_at": "2026-11-26T13:44:31Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "5894f6251b08c46f4caf2fa3888758f53110890e",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45832088850"
+      },
+      {
+        "id": 45830444621,
+        "created_at": "2026-11-26T13:34:25Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "f91aade57c3ec3cee04dcb3085b09a6188e2efd2",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45830444621"
+      },
+      {
+        "id": 45828730381,
+        "created_at": "2026-11-26T13:23:48Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "9eccf1b7781b8cd1aa5ee28e9d7b4a5d1e9062a9",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45828730381"
+      },
+      {
+        "id": 45827377276,
+        "created_at": "2026-11-26T13:15:26Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "21c5572635596b1e5098af9b0aa910b1742f7644",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45827377276"
+      },
+      {
+        "id": 45738722270,
+        "created_at": "2026-11-26T01:53:05Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "b017151287a6b9325c690037651c92412aff8a1f",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45738722270"
+      },
+      {
+        "id": 45735867289,
+        "created_at": "2026-11-26T01:27:15Z",
+        "event": "push",
+        "conclusion": "failure",
+        "sha": "dad2ecbf6747e59ec039bb11a8c9e1573086085a",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45735867289"
+      },
+      {
+        "id": 45734971703,
+        "created_at": "2026-11-26T01:19:25Z",
+        "event": "push",
+        "conclusion": "failure",
+        "sha": "7acb133c5a9a6302ef876252dd9e68b13328d16d",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45734971703"
+      },
+      {
+        "id": 45725936427,
+        "created_at": "2026-11-26T00:03:26Z",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "sha": "b247a04d93a5d6cac0a2d263556ee14f499a0a1d",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45725936427"
+      },
+      {
+        "id": 45722858113,
+        "created_at": "2026-11-25T23:38:00Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "b247a04d93a5d6cac0a2d263556ee14f499a0a1d",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45722858113"
+      },
+      {
+        "id": 45719743091,
+        "created_at": "2026-11-25T23:14:02Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "1ecb4b3d27240db6e87b063d9b94fb9da5ac0fcd",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45719743091"
+      },
+      {
+        "id": 45718344535,
+        "created_at": "2026-11-25T23:03:38Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "21e5c446d3d660feb71e2a921e712ed9b96c8110",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45718344535"
+      },
+      {
+        "id": 45714651769,
+        "created_at": "2026-11-25T22:36:17Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "52dad235e24f1bb7d998e5ab5847ef72f3c8b591",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45714651769"
+      },
+      {
+        "id": 45696376714,
+        "created_at": "2026-11-25T20:35:14Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "11f7ec9dc16a0bd2e301df6a9e47193b0b77134d",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45696376714"
+      },
+      {
+        "id": 45639919854,
+        "created_at": "2026-11-25T14:58:31Z",
+        "event": "push",
+        "conclusion": "success",
+        "sha": "04f3b8e9ba992e1cb522d987706c6fd5c81b28ed",
+        "url": "https://github.com/moon-byme/feneme-tech/actions/runs/45639919854"
+      }
+    ],
+    "branch_protection_verification": "connector_403_not_revalidated"
+  },
+  "changes_applied": {
+    "release_corrected": [
+      "FT-37"
+    ],
+    "dod_assignee": "Jose Araujo Agra Neto, SM da R3",
+    "sprint_started": false,
+    "estimates_changed": false,
+    "future_acceptances_recorded": false
+  },
+  "sources": {
+    "jira_board": "https://feneme.atlassian.net/jira/software/projects/FT/boards/1",
+    "jira_sprint_query": "project = FT AND sprint = 5 ORDER BY Rank ASC",
+    "github_workflow": "https://github.com/moon-byme/feneme-tech/actions/runs/45910164567",
+    "github_releases": "https://github.com/moon-byme/feneme-tech/releases",
+    "health": "https://feneme-homologacao.onrender.com/api/health/"
+  }
+}
