@@ -126,11 +126,11 @@ Não publicar percentuais sem denominador e recorte explícitos. Não tratar “
 
 ## 5. Referências e fontes
 
-- [Métricas da Sprint 1 / R1](../../sprints/sprint-1/metricas-e-impedimentos.md).
-- [Métricas consolidadas da Release 2](relatorio-metricas.md).
-- [Métricas da Sprint 3](../../sprints/sprint-3/metricas-e-impedimentos.md).
-- [Relatório do pipeline R2](relatorio-pipeline.md).
-- [Retrospectiva da Release 2](ata-retrospectiva-release-2-feneme.md).
+- [Métricas da Sprint 1 / R1](../sprint-1/metricas-e-impedimentos.md).
+- [Métricas consolidadas da Release 2](../../releases/release-2/relatorio-metricas.md).
+- [Métricas da Sprint 3](../sprint-3/metricas-e-impedimentos.md).
+- [Relatório do pipeline R2](../../releases/release-2/relatorio-pipeline.md).
+- [Retrospectiva da Release 2](../../releases/release-2/ata-retrospectiva-release-2-feneme.md).
 - [Ata da Planning 4](../../sprints/sprint-4/ata-planning-sprint-4.md).
 - [FT-126](https://feneme.atlassian.net/browse/FT-126) · [FT-124](https://feneme.atlassian.net/browse/FT-124) · [FT-8](https://feneme.atlassian.net/browse/FT-8).
 
