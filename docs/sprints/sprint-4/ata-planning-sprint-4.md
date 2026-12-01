@@ -71,18 +71,63 @@ A PO informou em 30/11 que o grupo já confirmou que consegue assumir o trabalho
 
 ## 7. Definition of Done (DoD)
 
-**Referência oficial:** [Planilha DoD — Sprints e Releases](https://docs.google.com/spreadsheets/d/1taP4dEHKtgOcq0IizKQGb_t1NhWtNU2sLdFVvvCQw84/edit?usp=sharing).
+**Arquivo analisado:** planilha enviada para esta preparação, Feneme_Definition_of_Done_Preenchida_1.xlsx, com três abas: “Acordo da equipe”, “DoD da Sprint” e “DoD da Release”. A planilha deve ser aberta na Planning junto da FT-124.
 
-O Scrum Master apresenta a versão vigente, sem alterar os critérios nesta reunião. Registrar:
+### DoD da Sprint — critérios existentes
 
-- Versão/aba apresentada: preencher.
-- A DoD foi apresentada ao time? preencher Sim/Não.
-- O time declarou entendimento? registrar a resposta real.
-- Houve concordância efetiva? registrar a resposta real e eventuais ressalvas.
-- Dúvidas ou critérios que exigem esclarecimento: preencher.
+A aba “DoD da Sprint” contém 25 critérios numerados. A coluna “Sprint 4” está em branco; portanto, nenhum resultado da Sprint 4 foi presumido. Os critérios estão organizados assim:
+
+| Nº | Critério |
+| ---: | --- |
+| 1 | Sprint Goal atingido ou desvio justificado nas observações |
+| 2 | Todas as US marcadas como concluídas atendem à DoD de US acordada pela equipe |
+| 3 | Itens não concluídos voltaram ao backlog, com a pendência registrada na issue |
+| 4 | Incremento demonstrado ao PO na Sprint Review |
+| 5 | Aceite ou rejeição de cada US registrado nas issues |
+| 6 | Pipeline de CI verde na branch principal ao fim da sprint |
+| 7 | Bugs encontrados na sprint registrados com evidências e severidade |
+| 8 | Nenhum bug crítico ou alto em aberto sem plano de tratamento |
+| 9 | Regressão dos itens afetados executada |
+| 10 | Board do Jira atualizado (status, responsável, story points, sprint e vínculos) |
+| 11 | Sprint Planning realizada, com plano da sprint e Sprint Goal |
+| 12 | Ata da Review em docs/sprints/ |
+| 13 | Ata da Retrospectiva em docs/sprints/, com ações, responsáveis e prazos |
+| 14 | Ações da retrospectiva anterior acompanhadas |
+| 15 | Impedimentos registrados com status e resolução |
+| 16 | Métricas da sprint registradas (burndown e velocity) |
+| 17 | Backlog repriorizado pelo PO |
+| 18 | Planilha de riscos atualizada |
+| 19 | Itens da próxima sprint com critérios de aceite escritos e estimados (DoR) |
+| 20 | Funcionalidades respeitam as permissões dos perfis Gestor e Motorista, quando aplicável |
+| 21 | Funcionalidades concluídas verificadas pela equipe, sem falhas críticas conhecidas |
+| 22 | Falhas nas APIs externas (Open-Meteo e, a partir da R3, Google Routes/Maps) apresentam mensagem adequada, sem expor detalhes técnicos ou chaves e sem impedir as demais operações, quando aplicável |
+| 23 | Atualizações de status e histórico das entregas persistem corretamente no banco e podem ser consultadas posteriormente, quando aplicável |
+| 24 | Testes automatizados no CI não fazem chamadas reais às APIs Google/Open-Meteo (usam mocks/fixtures) e nenhuma chave de API é versionada |
+| 25 | Telas que exibem temperatura informam que se trata de previsão do ambiente (Open-Meteo), não de temperatura medida da carga, quando aplicável |
+
+Os critérios 1–19 estão distribuídos entre meta/entregas, qualidade/integração, gestão/cerimônias e métricas/planejamento. Os critérios 20–25 são critérios adicionais da equipe. Na Planning, apresentar os 25, confirmar se continuam válidos e registrar entendimento, dúvidas e concordância reais.
+
+### Inconsistência no registro do acordo
+
+Na aba “Acordo da equipe”, a planilha identifica a versão 2.1 – proposta, com acordo indicado para a Sprint 3 / Planning 3, responsável pela manutenção como Lethycia — Scrum Master, e assinaturas antigas: José — QA; João Paulo — PO/DevOps; Lethycia — SM. Esses papéis não correspondem à rotação da R3 registrada no planejamento atual (José — SM; João Paulo — QA; Lethycia — PO/DevOps).
+
+O histórico da planilha registra a versão 2.1 como aprovada pela equipe em 26/11/2026, mas o cabeçalho ainda a chama de proposta e a referência à Planning 3 permanece. Não corrigir esse conflito por suposição: apresentar a divergência na Planning, confirmar a versão e o acordo vigente e então registrar a revisão, data, responsável pela manutenção e papéis corretos. As assinaturas/ciência só devem ser atualizadas com confirmação dos integrantes.
+
+### DoD da Release
+
+A aba “DoD da Release” mantém critérios separados para entrega da versão, documentação, gestão/rotação de papéis e itens exclusivos da Release 4. A coluna Release 3 está em branco. Não preencher resultados da Release 3 antes das evidências e do fechamento correspondente.
+
+### Registro a completar na Planning
+
+- Arquivo e versão apresentados: registrar a versão efetivamente confirmada pelo time.
+- A DoD foi apresentada ao time? preencher Sim/Não após a reunião.
+- O time declarou entendimento? registrar as respostas reais.
+- Houve concordância efetiva? registrar Sim/Não, ressalvas e encaminhamentos.
+- A equipe confirmou que mantém os 25 critérios? registrar a decisão real.
+- A divergência de papéis/cabeçalho da aba “Acordo da equipe” foi resolvida? registrar decisão, responsável e prazo.
 - Ajustes acordados, responsável e prazo: preencher.
 
-**Não marcar a apresentação, entendimento ou concordância como concluídos antes de a reunião ocorrer.** Resultados de critérios da sprint serão preenchidos com Sim/Não/N/A e evidências ao longo do trabalho e no encerramento.
+**Não marcar apresentação, entendimento, concordância ou resultados de Sprint 4/Release 3 como concluídos antes da confirmação e das evidências.** Durante a execução e na Review, preencher cada critério da Sprint com Sim/Não/N/A e evidência, conforme a regra da planilha.
 
 ## 8. Impedimentos e riscos levantados
 
