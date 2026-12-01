@@ -513,3 +513,116 @@ When("tento iniciar novamente pela interface", () => {
 Then("vejo a mensagem de transição não permitida", () => {
   ownCard().find("[role=alert]").should("contain.text", "Transição não permitida");
 });
+
+
+// FT-37 / FT-68 — matriz responsiva de 10 variações de conteúdo e estado.
+Given("existem dez entregas variadas atribuídas ao Motorista para teste móvel", () => {
+  const managerUsername = "gestor_e2e";
+  const driverUsername = "motorista_e2e";
+  const marker = `FT37-${Date.now()}`;
+  const descriptions = [
+    "Caixas de frutas",
+    "Laticínios refrigerados — lote 02",
+    "Medicamentos e insumos hospitalares (manter temperatura)",
+    "Carga mista: frutas, verduras, legumes e produtos embalados",
+    "Produtos congelados — verificar lacre e temperatura na chegada",
+    "Hortaliças orgânicas para distribuição regional",
+    "Alimentos perecíveis: prioridade alta / entrega no mesmo dia",
+    "Lote 08 • caixas grandes • cuidado com empilhamento",
+    "Carga especial com identificação alfanumérica ABC-123456789",
+    "Produtos alimentícios diversos para abastecimento do centro de distribuição",
+  ];
+  const statuses: Array<Delivery["status"]> = [
+    "PENDENTE", "EM_TRANSPORTE", "ENTREGUE", "PENDENTE", "EM_TRANSPORTE",
+    "ENTREGUE", "PENDENTE", "EM_TRANSPORTE", "ENTREGUE", "PENDENTE",
+  ];
+
+  autenticarApi(managerUsername).then(({ body }) => {
+    const managerToken = body.access as string;
+    return cidadesDeTeste(managerToken).then((cities) =>
+      cy.request({
+        method: "GET",
+        url: "/api/drivers/",
+        headers: { Authorization: `Bearer ${managerToken}` },
+      }).then(({ body: drivers }: { body: Driver[] }) => {
+        const driver = drivers.find((item) => item.username === driverUsername);
+        expect(driver, "Motorista de teste").to.exist;
+        return cy.wrap({ managerToken, driverId: (driver as Driver).id, cities });
+      }),
+    );
+  }).then(({ managerToken, driverId, cities }: { managerToken: string; driverId: number; cities: { origin_city: number; destination_city: number } }) => {
+    return cy.wrap(descriptions).each((description, index) => {
+      cy.request({
+        method: "POST",
+        url: "/api/deliveries/",
+        headers: { Authorization: `Bearer ${managerToken}` },
+        body: { ...cities, cargo_description: `${description} — ${marker}-${index + 1}` },
+      }).then(({ body: delivery }: { body: Delivery }) => {
+        return cy.request({
+          method: "POST",
+          url: `/api/deliveries/${delivery.id}/assign-driver/`,
+          headers: { Authorization: `Bearer ${managerToken}` },
+          body: { driver_id: driverId },
+        }).then(() => {
+          if (statuses[index] === "PENDENTE") return;
+          return autenticarApi(driverUsername).then(({ body: driverAuth }) =>
+            cy.request({
+              method: "POST",
+              url: `/api/deliveries/${delivery.id}/update-status/`,
+              headers: { Authorization: `Bearer ${driverAuth.access}` },
+              body: { status: "EM_TRANSPORTE" },
+            }),
+          ).then(() => {
+            if (statuses[index] !== "ENTREGUE") return;
+            return autenticarApi(driverUsername).then(({ body: driverAuth }) =>
+              cy.request({
+                method: "POST",
+                url: `/api/deliveries/${delivery.id}/update-status/`,
+                headers: { Authorization: `Bearer ${driverAuth.access}` },
+                body: { status: "ENTREGUE" },
+              }),
+            );
+          });
+        });
+      });
+    });
+  });
+});
+
+When("abro a área do Motorista em viewport de 360 pixels", () => {
+  cy.viewport(360, 800);
+  autenticarComoMotorista();
+});
+
+Then("as dez entregas e seus controles cabem na tela sem rolagem horizontal", () => {
+  cy.get("article.delivery-card").should("have.length", 10);
+  cy.document().then((document) => {
+    expect(document.documentElement.scrollWidth, "largura total do documento").to.be.at.most(360);
+    expect(document.body.scrollWidth, "largura do body").to.be.at.most(360);
+  });
+  cy.get("article.delivery-card").each(($card) => {
+    const card = $card[0].getBoundingClientRect();
+    expect(card.left, "borda esquerda do cartão").to.be.at.least(0);
+    expect(card.right, "borda direita do cartão").to.be.at.most(360);
+    cy.wrap($card).find(".status-chip").should("be.visible");
+    cy.wrap($card).find("[data-cy=update-status]").should("be.visible").then(($button) => {
+      const button = $button[0].getBoundingClientRect();
+      expect(button.left, "controle dentro do viewport").to.be.at.least(0);
+      expect(button.right, "controle dentro do viewport").to.be.at.most(360);
+    });
+  });
+});
+
+Then("os controles respeitam o estado de cada entrega", () => {
+  cy.get("article.delivery-card").each(($card) => {
+    const status = $card.find(".status-chip").attr("data-status");
+    const $button = $card.find("[data-cy=update-status]");
+    expect(status).to.be.oneOf(["PENDENTE", "EM_TRANSPORTE", "ENTREGUE"]);
+    if (status === "ENTREGUE") {
+      cy.wrap($button).should("be.disabled").and("have.text", "Entrega finalizada");
+    } else {
+      cy.wrap($button).should("be.enabled");
+      cy.wrap($button).should("contain.text", status === "PENDENTE" ? "Iniciar transporte" : "Confirmar entrega");
+    }
+  });
+});
