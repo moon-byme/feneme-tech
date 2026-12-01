@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Backlog da sprint no Jira | 15 itens / 46 SP, priorizados por dependência e valor | Abrir Sprint 4 no board |
 | US no padrão, Gherkin e estimativas | FT-117, FT-118 e FT-120 têm US, critérios e estimativas aprovadas | QA conferir rastreabilidade; esclarecer dependências abertas |
-| Pronto para a sprint, Sprint, Release e responsável | 17 com campos completos; 14 Pronto e três carryovers Em andamento | Manter o estado real dos trabalhos já iniciados |
+| Pronto para a sprint, Sprint, Release e responsável | 15 itens com campos completos; 12 Pronto e três em andamento (FT-115, FT-116 e FT-67) | Manter o estado real dos trabalhos já iniciados |
 | Capacidade, compromisso e disponibilidade | Grupo já confirmou que assume o trabalho atribuído | Registrar esse alinhamento na ata, sem nova coleta de horas |
 | Condições restantes da DoR | Regras PO, senha e diretriz do legado documentadas | Evidência Google, fixtures/QA, alinhamento técnico e formalização do objetivo |
 | DoD apresentada ao time | Material e referência oficial preparados; critérios mantidos | José abre a planilha, apresenta e registra a resposta real na reunião |
@@ -98,6 +98,9 @@ Preparar o material de QA para a Planning, deixando a execução dos testes para
 - Confirmar no Jira o resultado real das condições da DoR; status Pronto sozinho não substitui a conferência.
 
 ### 3. Métricas e revisão — FT-126 / PR 64
+
+- Análise comparativa R1/R2 e plano de ações proposto para a R3 preparados em [métricas e ações](metricas-e-acoes.md); ratificação dos encaminhamentos permanece para a Planning.
+- Modelo de ata da Planning preparado em [ata da Sprint 4](ata-planning-sprint-4.md); preencher apenas com decisões e participantes reais.
 
 - Preparar a leitura das métricas R1/R2 e as ações da R3, com responsável, resultado esperado e como acompanhar. O acompanhamento até o encerramento pertence à sprint.
 - João ou José, como outro integrante, revisa a PR 64: conferir documentação, links, recorte das evidências e template. Registrar review real; somente então integrar com checks verdes.
