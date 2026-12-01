@@ -121,6 +121,11 @@ Execução, decisões e evidências da FT-48: [PR #41](https://github.com/moon-b
 - Uma consulta individual de entrega não atribuída ao Motorista retorna `404`, evitando expor se o registro existe.
 - A atribuição exige uma conta ativa com perfil Motorista.
 
+### Geração automática de rotas — FT-118 / US-17
+
+- O Gestor solicita até três rotas distintas para as cidades da entrega; distância, duração, rodovias e polilinha são retornadas pelo backend.
+- Configuração e testes: [rotas automáticas (FT-118)](docs/devops/rotas-automaticas.md). A retirada do fluxo manual é tratada separadamente na FT-119; mapa e análise térmica são entregas posteriores.
+
 ## Funcionalidades previstas ou ainda não disponíveis
 
 > **Mudança de escopo em 16/11/2026.** Após a Sprint Review da Sprint 2, a equipe aprovou uma nova linha do produto: o Feneme passa a comparar até 3 rotas reais entre cidades de uma lista fechada e a indicar qual delas expõe menos a carga ao calor, conforme o tipo de carga e o horário de saída. O Gestor decide. Detalhes completos em [`docs/produto/escopo-r3-r4.md`](docs/produto/escopo-r3-r4.md) e no Jira ([FT-112](https://feneme.atlassian.net/browse/FT-112)).
