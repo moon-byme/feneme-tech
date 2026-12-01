@@ -2,7 +2,7 @@
 # FT-37 (driver DA-USA-JA-01) e FT-68 (risco R09)
 # Matriz de 10 variações de conteúdo e estado em viewport de 360 px.
 
-@R3 @FT-37 @FT-68 @mobile @regressao
+@R3 @FT-37 @FT-68 @mobile @regressao @smoke
 Funcionalidade: Usabilidade da área do Motorista em tela móvel
   Como Motorista
   Quero consultar minhas entregas e acessar os controles de status em uma tela estreita
