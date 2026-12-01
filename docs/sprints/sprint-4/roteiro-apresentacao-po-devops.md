@@ -28,11 +28,11 @@ O SM registra o alinhamento já informado e formaliza o objetivo na Planning. A 
 
 Abrir a planilha recebida (Feneme_Definition_of_Done_Preenchida_1.xlsx) e a FT-124. A aba “DoD da Sprint” contém 25 critérios: 1–19 gerais e 20–25 adicionais da equipe. A coluna Sprint 4 está em branco; os resultados serão registrados com evidências durante a execução e na Review. A aba “DoD da Release” também mantém a coluna Release 3 em branco.
 
-Atenção: a aba “Acordo da equipe” ainda indica versão 2.1 como proposta para a Planning 3, Lethycia como SM e papéis antigos nas assinaturas. Isso diverge da rotação R3 (José — SM; João — QA; Lethycia — PO/DevOps), embora o histórico registre aprovação em 26/11. Apresentar essa divergência e confirmar com o grupo a versão, a continuidade dos 25 critérios, o entendimento e a concordância. Não corrigir assinaturas nem registrar aprovação sem confirmação.
+Atenção: a aba “Acordo da equipe” ainda indica versão 2.1 como proposta para a Planning 3, Lethycia como SM e papéis antigos nas assinaturas. Isso diverge da rotação R3 (José — SM; João — QA; Lethycia — PO/DevOps), embora o histórico registre aprovação em 26/11. A aprovação coletiva da DoD já foi confirmada. Apresentar a divergência como ajuste documental: o cabeçalho ainda diz proposta/Planning 3 e conserva papéis antigos, embora a rotação R3 seja José — SM; João — QA; Lethycia — PO/DevOps. Preservar o histórico de aprovação de 26/11 e atualizar o cabeçalho em revisão, sem alterar assinaturas retroativamente.
 
-“Esta planilha tem 25 critérios para a Sprint: meta e entregas, qualidade e integração, gestão e cerimônias, métricas e planejamento, além dos critérios adicionais da equipe. A coluna da Sprint 4 está vazia. Também precisamos alinhar o cabeçalho e os papéis do acordo, que ainda estão na configuração anterior. Todos entendem os critérios? Concordam em mantê-los? Há ajustes ou ressalvas?”
+“Esta planilha tem 25 critérios para a Sprint. A equipe já aprovou coletivamente a DoD; a coluna da Sprint 4 permanece vazia e será preenchida com evidências reais ao longo da execução. O cabeçalho e os papéis antigos precisam de correção documental para refletir a R3, preservando o histórico de aprovação.”
 
-Registrar as respostas reais na ata após a reunião.
+Registrar na ata apenas dúvidas, ajustes documentais e decisões novas da Planning; a aprovação coletiva da DoD já está confirmada.
 
 ## DevOps
 
