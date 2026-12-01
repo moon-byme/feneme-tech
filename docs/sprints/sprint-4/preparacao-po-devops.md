@@ -105,10 +105,9 @@ A aba “DoD da Release” possui critérios de entrega, documentação, gestão
 
 Abrir a planilha recebida e a [FT-124](https://feneme.atlassian.net/browse/FT-124). Na reunião, apresentar os critérios 1–25, confirmar se continuam válidos, registrar entendimento, dúvidas, concordância e a resolução da divergência de papéis/cabeçalho. A ata lista todos os critérios e campos de registro. Não presumir a aprovação.
 
-- [ ] Confirmar a versão e o acordo efetivamente vigentes.
-- [ ] Registrar apresentação, entendimento e concordância reais.
-- [ ] Confirmar se a equipe mantém os 25 critérios ou aprova ajustes.
-- [ ] Atualizar responsáveis/assinaturas somente após ciência dos integrantes.
+- [x] Aprovação coletiva da DoD confirmada.
+- [x] Concordância do QA com a sequência da FT-119 confirmada.
+- [ ] Corrigir em revisão o cabeçalho/referência de Planning e os papéis antigos, preservando o histórico e sem alterar assinaturas retroativamente.
 - [ ] Preencher resultados da Sprint 4 e evidências conforme a execução e a Review.
 - [ ] Preencher resultados da Release 3 somente no fechamento da release.
 
