@@ -26,13 +26,13 @@ O SM registra o alinhamento já informado e formaliza o objetivo na Planning. A 
 
 ## Definition of Done
 
-Manter a DoD vigente; não há proposta de novos critérios. Conferir os resultados e as evidências da Sprint 4 conforme sua execução.
+Abrir a planilha recebida (Feneme_Definition_of_Done_Preenchida_1.xlsx) e a FT-124. A aba “DoD da Sprint” contém 25 critérios: 1–19 gerais e 20–25 adicionais da equipe. A coluna Sprint 4 está em branco; os resultados serão registrados com evidências durante a execução e na Review. A aba “DoD da Release” também mantém a coluna Release 3 em branco.
 
-Abrir a [planilha oficial](https://docs.google.com/spreadsheets/d/1taP4dEHKtgOcq0IizKQGb_t1NhWtNU2sLdFVvvCQw84/edit?usp=sharing) e a FT-124.
+Atenção: a aba “Acordo da equipe” ainda indica versão 2.1 como proposta para a Planning 3, Lethycia como SM e papéis antigos nas assinaturas. Isso diverge da rotação R3 (José — SM; João — QA; Lethycia — PO/DevOps), embora o histórico registre aprovação em 26/11. Apresentar essa divergência e confirmar com o grupo a versão, a continuidade dos 25 critérios, o entendimento e a concordância. Não corrigir assinaturas nem registrar aprovação sem confirmação.
 
-“Para concluir, precisamos de critérios demonstrados, testes de sucesso e exceção, PR vinculada com revisão de outra pessoa, CI verde, documentação, evidência em homologação, conferência de QA e decisão de aceite do PO. O SM acompanha impedimentos e registra os resultados da DoD. Confirmamos que todos entendem e concordam com a DoD desta sprint?”
+“Esta planilha tem 25 critérios para a Sprint: meta e entregas, qualidade e integração, gestão e cerimônias, métricas e planejamento, além dos critérios adicionais da equipe. A coluna da Sprint 4 está vazia. Também precisamos alinhar o cabeçalho e os papéis do acordo, que ainda estão na configuração anterior. Todos entendem os critérios? Concordam em mantê-los? Há ajustes ou ressalvas?”
 
-Registrar a resposta real na ata após a reunião.
+Registrar as respostas reais na ata após a reunião.
 
 ## DevOps
 
