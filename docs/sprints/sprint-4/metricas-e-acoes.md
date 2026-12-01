@@ -22,6 +22,8 @@
 
 **Leitura:** a R1 encerrou uma sprint com 64 SP por status. A R2 encerrou duas sprints com 84 SP por status, média operacional de 42 SP por sprint (36 SP na S2 e 48 SP na S3). Esses números não devem ser comparados como capacidade equivalente sem considerar a quantidade de sprints, o escopo, as dependências, as mudanças e o critério de conclusão. Para a R3, usar o baseline real da Sprint 4 e acompanhar a evolução, sem transformar a velocity histórica em meta automática.
 
+Na leitura de aceite funcional, preservar as ressalvas registradas nas issues: aceite do PO não significa que todos os critérios da DoD foram auditados, e uma história aceita com ressalva continua identificada como tal. O total de SP com aceite deve ser apresentado como subtotal, nunca como velocity integral validada.
+
 ### 1.2. Burndown e distribuição das entregas
 
 | Recorte | Evidência observada | Interpretação / limite |
