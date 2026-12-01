@@ -97,22 +97,22 @@ As três histórias funcionais [FT-117](https://feneme.atlassian.net/browse/FT-1
 
 ## DoD para apresentar ao time
 
-A DoD vigente será mantida, sem novos critérios propostos nesta preparação. A mudança de release renova a conferência e as evidências, não aprova automaticamente os resultados da Sprint 4. Os exemplos abaixo mostram como aplicar os critérios existentes às histórias planejadas.
+Foi analisada a planilha enviada, Feneme_Definition_of_Done_Preenchida_1.xlsx. Ela contém as abas “Acordo da equipe”, “DoD da Sprint” e “DoD da Release”. A aba “DoD da Sprint” tem 25 critérios (1–19 gerais e 20–25 adicionais da equipe); a coluna Sprint 4 está em branco e será preenchida somente com resultados/evidências reais durante a sprint e na Review.
 
-Abrir a [planilha oficial de DoD de Sprints e Releases](https://docs.google.com/spreadsheets/d/1taP4dEHKtgOcq0IizKQGb_t1NhWtNU2sLdFVvvCQw84/edit?usp=sharing), acompanhada pela [FT-124](https://feneme.atlassian.net/browse/FT-124). O checklist abaixo resume os critérios de trabalho das histórias e os pontos pedidos pela professora; não substitui a planilha oficial.
+A aba “Acordo da equipe” ainda apresenta a versão 2.1 como proposta para a Planning 3, indica Lethycia como SM e mantém assinaturas antigas (José — QA; João — PO/DevOps; Lethycia — SM). Isso diverge dos papéis atuais da R3: José — SM; João Paulo — QA; Lethycia — PO/DevOps. O histórico diz “aprovada pela equipe” em 26/11, mas o cabeçalho ainda está desatualizado. A divergência deve ser levada à Planning e corrigida somente após confirmação da equipe.
 
-- [ ] Confirmar na reunião a versão da DoD, seu entendimento e o registro na ata.
-- [ ] Demonstrar critérios de sucesso, exceção, permissão e limites da história com evidências.
-- [ ] Registrar mudança por PR vinculada à issue, com aprovação de outro integrante antes do merge.
-- [ ] Exigir CI verde; preservar testes de backend, build, E2E e varredura de segredos.
-- [ ] Usar mocks para Google e Open-Meteo no CI; não executar chamadas pagas nem versionar chaves.
-- [ ] Testar migrações com dados anteriores e o fluxo substituto antes de remover trajetos manuais.
-- [ ] Conferir homologação no SHA integrado e executar o roteiro aplicável de QA.
-- [ ] Atualizar documentação e registrar bugs no [modelo oficial](../../modelos/MODELO_BUG.md).
-- [ ] QA registrar a verificação e PO registrar aceite, rejeição ou condição na issue.
-- [ ] SM acompanhar impedimentos e resultados Sim/Não/N/A da DoD, com responsável, evidência e encaminhamento.
+A aba “DoD da Release” possui critérios de entrega, documentação, gestão/rotação de papéis e itens exclusivos da Release 4; a coluna Release 3 também está em branco. Não antecipar resultados da R3.
 
-A apresentação, o entendimento e a aceitação do time continuam pendentes da reunião de 01/12. Não marcar essas linhas apenas por o material estar pronto.
+Abrir a planilha recebida e a [FT-124](https://feneme.atlassian.net/browse/FT-124). Na reunião, apresentar os critérios 1–25, confirmar se continuam válidos, registrar entendimento, dúvidas, concordância e a resolução da divergência de papéis/cabeçalho. A ata lista todos os critérios e campos de registro. Não presumir a aprovação.
+
+- [ ] Confirmar a versão e o acordo efetivamente vigentes.
+- [ ] Registrar apresentação, entendimento e concordância reais.
+- [ ] Confirmar se a equipe mantém os 25 critérios ou aprova ajustes.
+- [ ] Atualizar responsáveis/assinaturas somente após ciência dos integrantes.
+- [ ] Preencher resultados da Sprint 4 e evidências conforme a execução e a Review.
+- [ ] Preencher resultados da Release 3 somente no fechamento da release.
+
+A DoD apresentada não substitui os critérios de aceite das histórias. Revisão independente, CI, evidências, QA, aceite do PO, registro de bugs e acompanhamento de impedimentos continuam sendo verificações associadas às issues e aos critérios aplicáveis.
 
 ## Dependências e decisões de produto
 
