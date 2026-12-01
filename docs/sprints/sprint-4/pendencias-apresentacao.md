@@ -96,6 +96,7 @@ Preparar o material de QA para a Planning, deixando a execução dos testes para
 - Confirmar com QA a sequência técnica da FT-119: arquivamento preserva dados e retirada do fluxo manual entra com substituto utilizável. A diretriz da PO já está definida.
 - Conferir baseline de 15 itens/46 SP antes de iniciar. Qualquer divisão/reestimativa real precisa de novo registro; não mexer nos números apenas para melhorar o gráfico.
 - Confirmar no Jira o resultado real das condições da DoR; status Pronto sozinho não substitui a conferência.
+- FT-31 e FT-63 permanecem na Sprint 5 (7 SP), pois dependem da seleção de rotas FT-118 e da comparação térmica FT-57. Conferir que não entram no baseline da S4 e manter seus critérios integrais, sem encerramento parcial.
 
 ### 3. Métricas e revisão — FT-126 / PR 64
 
