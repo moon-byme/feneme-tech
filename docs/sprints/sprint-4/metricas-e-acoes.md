@@ -22,7 +22,7 @@
 
 **Leitura:** a R1 encerrou uma sprint com 64 SP por status. A R2 encerrou duas sprints com 84 SP por status, média operacional de 42 SP por sprint (36 SP na S2 e 48 SP na S3). Esses números não devem ser comparados como capacidade equivalente sem considerar a quantidade de sprints, o escopo, as dependências, as mudanças e o critério de conclusão. Para a R3, usar o baseline real da Sprint 4 e acompanhar a evolução, sem transformar a velocity histórica em meta automática.
 
-Na leitura de aceite funcional, preservar as ressalvas registradas nas issues: aceite do PO não significa que todos os critérios da DoD foram auditados, e uma história aceita com ressalva continua identificada como tal. O total de SP com aceite deve ser apresentado como subtotal, nunca como velocity integral validada.
+Na R1, quatro US foram movidas para Done em 26/10 antes do merge do PR #1 e sem a DoD da US integralmente marcada; portanto, os 64 SP são exclusivamente por status. Na R2, a FT-58 (2 SP) preserva a ressalva histórica de revisão do PR original. O subtotal de 31 SP com aceite do PO inclui esse recorte funcional, mas não comprova a DoD integral de todos os itens. A velocity por DoD exige conferência dos critérios/evidências por issue; não pode ser inferida do total Done nem do aceite funcional.
 
 ### 1.2. Burndown e distribuição das entregas
 
