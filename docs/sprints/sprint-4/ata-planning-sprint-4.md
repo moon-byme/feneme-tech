@@ -66,7 +66,7 @@ A PO informou em 30/11 que o grupo já confirmou que consegue assumir o trabalho
 | FT-119 com FT-118 / FT-120 | Preservar/arquivar dados legados; não retirar o fluxo manual antes de existir substituto utilizável |
 | FT-31 / FT-63 | Permanecem na Sprint 5, totalizando 7 SP, para verificação integral após FT-118 e FT-57; não fazem parte do baseline de 15 itens / 46 SP da Sprint 4 |
 
-**Resultado do alinhamento técnico FT-119 entre executor e QA:** preencher.  
+**Resultado do alinhamento técnico FT-119 entre executor e QA:** confirmado: o QA concordou com a sequência proposta. A execução deve preservar/arquivar os dados legados e manter o fluxo manual até que o substituto por rotas automáticas esteja utilizável.  
 **Responsável por cada encaminhamento e prazo acordado:** preencher.
 
 ## 7. Definition of Done (DoD)
@@ -105,29 +105,25 @@ A aba “DoD da Sprint” contém 25 critérios numerados. A coluna “Sprint 4�
 | 24 | Testes automatizados no CI não fazem chamadas reais às APIs Google/Open-Meteo (usam mocks/fixtures) e nenhuma chave de API é versionada |
 | 25 | Telas que exibem temperatura informam que se trata de previsão do ambiente (Open-Meteo), não de temperatura medida da carga, quando aplicável |
 
-Os critérios 1–19 estão distribuídos entre meta/entregas, qualidade/integração, gestão/cerimônias e métricas/planejamento. Os critérios 20–25 são critérios adicionais da equipe. Na Planning, apresentar os 25, confirmar se continuam válidos e registrar entendimento, dúvidas e concordância reais.
+Os critérios 1–19 estão distribuídos entre meta/entregas, qualidade/integração, gestão/cerimônias e métricas/planejamento. Os critérios 20–25 são critérios adicionais da equipe. A aprovação coletiva da DoD já foi confirmada. Na Planning, apresentar os 25 critérios para alinhamento operacional e registrar eventuais dúvidas ou alterações futuras, sem reabrir a aprovação já concedida.
 
 ### Inconsistência no registro do acordo
 
 Na aba “Acordo da equipe”, a planilha identifica a versão 2.1 – proposta, com acordo indicado para a Sprint 3 / Planning 3, responsável pela manutenção como Lethycia — Scrum Master, e assinaturas antigas: José — QA; João Paulo — PO/DevOps; Lethycia — SM. Esses papéis não correspondem à rotação da R3 registrada no planejamento atual (José — SM; João Paulo — QA; Lethycia — PO/DevOps).
 
-O histórico da planilha registra a versão 2.1 como aprovada pela equipe em 26/11/2026, mas o cabeçalho ainda a chama de proposta e a referência à Planning 3 permanece. Não corrigir esse conflito por suposição: apresentar a divergência na Planning, confirmar a versão e o acordo vigente e então registrar a revisão, data, responsável pela manutenção e papéis corretos. As assinaturas/ciência só devem ser atualizadas com confirmação dos integrantes.
+O histórico da planilha registra a versão 2.1 como aprovada pela equipe em 26/11/2026, embora o cabeçalho ainda a chame de proposta e a referência à Planning 3 permaneça. Foi confirmado que houve aprovação coletiva da DoD. Portanto, considerar a DoD aprovada e vigente; a inconsistência de cabeçalho, referência de Planning e papéis é documental e deve ser corrigida em revisão, preservando o histórico e sem alterar retroativamente as assinaturas. Papéis atuais da R3: José — SM; João Paulo — QA; Lethycia — PO/DevOps.
 
 ### DoD da Release
 
 A aba “DoD da Release” mantém critérios separados para entrega da versão, documentação, gestão/rotação de papéis e itens exclusivos da Release 4. A coluna Release 3 está em branco. Não preencher resultados da Release 3 antes das evidências e do fechamento correspondente.
 
-### Registro a completar na Planning
+### Registro de confirmações e ajustes
 
-- Arquivo e versão apresentados: registrar a versão efetivamente confirmada pelo time.
-- A DoD foi apresentada ao time? preencher Sim/Não após a reunião.
-- O time declarou entendimento? registrar as respostas reais.
-- Houve concordância efetiva? registrar Sim/Não, ressalvas e encaminhamentos.
-- A equipe confirmou que mantém os 25 critérios? registrar a decisão real.
-- A divergência de papéis/cabeçalho da aba “Acordo da equipe” foi resolvida? registrar decisão, responsável e prazo.
-- Ajustes acordados, responsável e prazo: preencher.
+- Aprovação coletiva da DoD: **confirmada**.
+- Concordância do QA com a sequência da FT-119: **confirmada**.
+- A divergência de cabeçalho/papéis da aba “Acordo da equipe” permanece como ajuste documental; atualizar em revisão, sem alterar o histórico.
 
-**Não marcar apresentação, entendimento, concordância ou resultados de Sprint 4/Release 3 como concluídos antes da confirmação e das evidências.** Durante a execução e na Review, preencher cada critério da Sprint com Sim/Não/N/A e evidência, conforme a regra da planilha.
+**A aprovação coletiva da DoD e a concordância do QA com a sequência FT-119 estão confirmadas.** Isso não antecipa os resultados de Sprint 4/Release 3: durante a execução e na Review, preencher cada critério com Sim/Não/N/A e evidência, conforme a regra da planilha.
 
 ## 8. Impedimentos e riscos levantados
 
