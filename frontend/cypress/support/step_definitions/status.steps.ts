@@ -516,7 +516,7 @@ Then("vejo a mensagem de transição não permitida", () => {
 
 
 // FT-37 / FT-68 — matriz responsiva de 10 variações de conteúdo e estado.
-Given("existem dez entregas variadas atribuídas ao Motorista para teste móvel", () => {
+Given("que existem dez entregas variadas atribuídas ao Motorista para teste móvel", () => {
   const managerUsername = "gestor_e2e";
   const driverUsername = "motorista_e2e";
   const marker = `FT37-${Date.now()}`;
