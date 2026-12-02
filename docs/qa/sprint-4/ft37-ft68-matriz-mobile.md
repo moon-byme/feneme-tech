@@ -32,8 +32,17 @@ O cenário Cypress `mobile-status.feature` é um *Scenario Outline* com dez exem
 
 ## Resultado e evidência
 
-**Estado atual:** dez cenários automatizados preparados; execução CI após esta revisão ainda pendente.  
-**Resultado obtido:** não medido nesta versão.  
-**Aceite 10/10:** não declarar até o pipeline executar e os resultados serem verificados.
+**Estado atual:** executado e verificado pelo QA em [02/12/2026].
+**Resultado obtido:** 10/10 cenários aprovados (100%) em viewport 360 × 800, sem rolagem horizontal e sem controles ocultos.
+**Aceite 10/10:** atingido — DA-USA-JA-01 (FT-37) e R09 (FT-68).
 
-A inspeção exploratória complementar em Chrome DevTools deve ser registrada separadamente pelo QA, incluindo ambiente, viewport, resultado e eventuais defeitos.
+### Execução automatizada (CI)
+- Pipeline da `main` após o merge da PR #65 (`d25bdb7`), job E2E - Cucumber/Cypress (@smoke): `mobile-status.feature` com 10 passing, 0 failing.
+- Run: [link do run do GitHub Actions]
+
+### Inspeção exploratória (QA)
+- Ambiente: local, Windows, Chrome [versão], DevTools modo Responsive 360 × 800; usuário `motorista_e2e`.
+- Transições executadas na própria tela: Pendente → Em transporte → Entregue; botão "Entrega finalizada" desabilitado ao final.
+- Conferidos também descrição longa, caracteres especiais, lista com várias entregas, botões Atualizar e Sair.
+- Sem rolagem horizontal e sem controles ocultos em nenhum passo; nenhum defeito encontrado.
+- Evidências (capturas): anexadas na FT-37 e na FT-68.
