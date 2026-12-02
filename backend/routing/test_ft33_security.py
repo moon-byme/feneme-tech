@@ -57,6 +57,8 @@ def malformed_responses():
         ("empty routes", json.dumps({"routes": []}).encode()),
         ("invalid route item", json.dumps({"routes": ["not-an-object"]}).encode()),
         ("invalid route structure", json.dumps({"routes": [{"distanceMeters": 1}]}).encode()),
+        ("secret in provider description", json.dumps({"routes": [{"distanceMeters": 1000, "duration": "120s", "description": SECRET, "polyline": {"encodedPolyline": "_p~iF~ps|U_ulLnnqC_mqNvxq"}}]}).encode()),
+        ("secret in provider polyline", json.dumps({"routes": [{"distanceMeters": 1000, "duration": "120s", "description": "Rota sintética", "polyline": {"encodedPolyline": SECRET}}]}).encode()),
     ]
 
 
@@ -112,19 +114,34 @@ class RoutesSecurityRegressionTests(APITestCase):
 
     def test_malformed_provider_responses_never_leak_payload_or_key(self):
         """JSON inválido, truncado ou estruturalmente inesperado não chega ao cliente."""
-        with patch("routing.client.build_opener") as build_opener:
-            for name, body in malformed_responses():
-                with self.subTest(scenario=name):
-                    response_context = build_opener.return_value.open.return_value
-                    response_context.__enter__.return_value.read.return_value = body
-                    build_opener.return_value.open.side_effect = None
-                    response = self.client.post(self.url)
-                    self.assertEqual(response.status_code, 503, response.data)
-                    public_body = json.dumps(response.data, ensure_ascii=False)
-                    self.assertNotIn(SECRET, public_body)
-                    self.assertNotIn(PROVIDER_DETAIL, public_body)
-                    self.assertEqual(
-                        response.data["detail"],
-                        "Não foi possível obter as rotas agora; tente novamente.",
-                    )
-                    self.assertEqual(self.delivery.status, Delivery.Status.PENDENTE)
+        logger = logging.getLogger()
+        stream = io.StringIO()
+        handler = logging.StreamHandler(stream)
+        previous_level = logger.level
+        logger.setLevel(logging.DEBUG)
+        logger.addHandler(handler)
+        try:
+            with patch("routing.client.build_opener") as build_opener:
+                for name, body in malformed_responses():
+                    with self.subTest(scenario=name):
+                        response_context = build_opener.return_value.open.return_value
+                        response_context.__enter__.return_value.read.return_value = body
+                        build_opener.return_value.open.side_effect = None
+                        response = self.client.post(self.url)
+                        self.assertEqual(response.status_code, 503, response.data)
+                        public_body = json.dumps(response.data, ensure_ascii=False)
+                        self.assertNotIn(SECRET, public_body)
+                        self.assertNotIn(PROVIDER_DETAIL, public_body)
+                        self.assertEqual(
+                            response.data["detail"],
+                            "Não foi possível obter as rotas agora; tente novamente.",
+                        )
+                        self.delivery.refresh_from_db()
+                        self.assertEqual(self.delivery.status, Delivery.Status.PENDENTE)
+            handler.flush()
+            logs = stream.getvalue()
+            self.assertNotIn(SECRET, logs)
+            self.assertNotIn(PROVIDER_DETAIL, logs)
+        finally:
+            logger.removeHandler(handler)
+            logger.setLevel(previous_level)
