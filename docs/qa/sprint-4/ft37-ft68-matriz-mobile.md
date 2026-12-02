@@ -3,11 +3,11 @@
 **Driver:** FT-37 — DA-USA-JA-01 (status visível em tela móvel)  
 **Risco:** FT-68 — R09  
 **Viewport-alvo:** 360 × 800 px  
-**Meta de aceite:** 10/10 cenários utilizáveis, sem rolagem horizontal e sem controles ocultos.
+**Meta de aceite:** 10/10 cenários independentes utilizáveis, sem rolagem horizontal e sem controles ocultos.
 
 ## Cobertura automatizada preparada
 
-O cenário Cypress `mobile-status.feature` prepara dez entregas fictícias atribuídas ao usuário `motorista_e2e`, com descrições de comprimentos e caracteres variados e distribuição de estados:
+O cenário Cypress `mobile-status.feature` é um *Scenario Outline* com dez exemplos independentes. Cada execução cria uma entrega fictícia atribuída ao usuário `motorista_e2e`, com descrição e estado próprios:
 
 | Caso | Conteúdo representativo | Estado esperado | Controle esperado |
 |---|---|---|---|
@@ -22,18 +22,18 @@ O cenário Cypress `mobile-status.feature` prepara dez entregas fictícias atrib
 | 09 | Identificação alfanumérica extensa | Entregue | Desabilitado |
 | 10 | Abastecimento de centro de distribuição | Pendente | Iniciar transporte |
 
-## Verificações executadas pelo teste
+## Verificações executadas por cada cenário
 
-- Exatamente dez cartões são apresentados.
-- Largura do documento e do body não ultrapassa 360 px.
-- Cada cartão permanece dentro do viewport.
-- Cada status e controle está visível e dentro do viewport.
-- Controles correspondem ao estado: pendente, em transporte ou entregue.
+- Documento e body não ultrapassam 360 px.
+- O cartão da entrega permanece dentro do viewport.
+- Status e controle estão visíveis e dentro do viewport.
+- Controle corresponde ao estado: pendente, em transporte ou entregue.
+- Cada exemplo cria e valida uma entrega distinta, sem depender de uma coleção de dez cartões em um único cenário.
 
 ## Resultado e evidência
 
-**Estado atual:** teste automatizado adicionado; execução CI e inspeção visual em navegador móvel ainda pendentes.  
-**Resultado obtido:** não medido.  
+**Estado atual:** dez cenários automatizados preparados; execução CI após esta revisão ainda pendente.  
+**Resultado obtido:** não medido nesta versão.  
 **Aceite 10/10:** não declarar até o pipeline executar e os resultados serem verificados.
 
-A cobertura é uma matriz automatizada de dez registros com conteúdo/estado distintos, não dez evidências independentes de teste manual. A inspeção exploratória complementar em Chrome DevTools deve ser registrada separadamente pelo QA.
+A inspeção exploratória complementar em Chrome DevTools deve ser registrada separadamente pelo QA, incluindo ambiente, viewport, resultado e eventuais defeitos.
