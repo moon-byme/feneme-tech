@@ -20,7 +20,7 @@ Preservar e arquivar os trajetos manuais existentes, seus vínculos com entregas
 
 A FT-118 / US-17 foi integrada à `main` pela PR #68 em 02/12. A FT-120 / US-18 ainda não está concluída; sua interface de mapa é a parte que falta para substituir integralmente o fluxo manual.
 
-Portanto, esta PR não remove ainda o componente `RouteAlternatives`, o endpoint `route-alternatives` nem os cenários históricos da US-06. A remoção será feita na etapa de corte coordenado com a FT-120, após confirmação de QA de que as rotas automáticas estão utilizáveis. Até lá, manter o legado visível e utilizável é intencional.
+Portanto, esta PR não remove ainda o componente `RouteAlternatives`, o endpoint `route-alternatives` nem os cenários históricos da US-06. A remoção será feita na etapa de corte coordenado com a FT-120, após confirmação de QA de que as rotas automáticas estão utilizáveis. Como o fluxo manual permanece ativo durante a transição, a migração final de corte também deverá arquivar quaisquer alternativas criadas depois desta migração preparatória, antes de desativar os endpoints. Até lá, manter o legado visível e utilizável é intencional.
 
 ## Verificação pendente
 
