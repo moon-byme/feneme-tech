@@ -103,3 +103,19 @@ export interface City {
   latitude: number;
   longitude: number;
 }
+
+
+/** FT-118: rota automática retornada pelo backend; polilinha para FT-120. */
+export interface AutomaticRoute {
+  id: number;
+  distance_km: number;
+  duration_minutes: number;
+  description: string;
+  encoded_polyline: string;
+}
+
+export interface AutomaticRoutesResponse {
+  routes: AutomaticRoute[];
+  notice: string;
+  cached: boolean;
+}

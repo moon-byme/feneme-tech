@@ -1,4 +1,5 @@
 import type {
+  AutomaticRoutesResponse,
   CargoType,
   City,
   DailyForecast,
@@ -100,6 +101,11 @@ export const api = {
   },
   getForecast(token: string, location: string) {
     return request<DailyForecast>(`/weather/forecast/?location=${encodeURIComponent(location)}`, token);
+  },
+  generateAutomaticRoutes(token: string, deliveryId: number) {
+    return request<AutomaticRoutesResponse>(`/deliveries/${deliveryId}/automatic-routes/`, token, {
+      method: "POST",
+    });
   },
   createRouteAlternative(
     token: string,

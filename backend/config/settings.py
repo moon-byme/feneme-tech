@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "deliveries",
     "weather.apps.WeatherConfig",
     "catalog.apps.CatalogConfig",
+    "routing",
 ]
 
 MIDDLEWARE = [
@@ -164,3 +165,22 @@ if not DEBUG:
 
 # Versão implantada, exibida em /api/health/ (o Render informa RENDER_GIT_COMMIT).
 APP_COMMIT = os.getenv("RENDER_GIT_COMMIT") or os.getenv("GIT_COMMIT", "")
+
+
+# FT-118 / FT-121: Google Routes, chamada exclusivamente pelo backend.
+GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "").strip()
+ROUTE_RULES = {
+    "short_km": 50,
+    "long_km": 300,
+    "duration_factor": 1.5,
+    "long_duration_factor": 1.3,
+    "max_overlap": 0.60,
+    "sample_km": 1.0,
+    "radius_km": 1.0,
+    "max_detour": 1.4,
+    "max_extra_calls": 3,
+    "max_routes": 3,
+    "cache_hours": 24,
+    "request_timeout": 2.0,
+    "total_budget_seconds": 8.5,
+}

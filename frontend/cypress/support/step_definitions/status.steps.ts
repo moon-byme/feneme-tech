@@ -513,3 +513,94 @@ When("tento iniciar novamente pela interface", () => {
 Then("vejo a mensagem de transição não permitida", () => {
   ownCard().find("[role=alert]").should("contain.text", "Transição não permitida");
 });
+
+
+// FT-37 / FT-68 — dez cenários independentes em viewport de 360 px.
+Given("que existe uma entrega atribuída ao Motorista com descrição {string} e estado {string}", (description: string, expectedStatus: Delivery["status"]) => {
+  const marker = `FT37-${Date.now()}`;
+  autenticarApi("gestor_e2e").then(({ body }) => {
+    const managerToken = body.access as string;
+    return cidadesDeTeste(managerToken).then((cities) =>
+      cy.request({
+        method: "GET",
+        url: "/api/drivers/",
+        headers: { Authorization: `Bearer ${managerToken}` },
+      }).then(({ body: drivers }: { body: Driver[] }) => {
+        const driver = drivers.find((item) => item.username === "motorista_e2e");
+        expect(driver, "Motorista de teste").to.exist;
+        return cy.request({
+          method: "POST",
+          url: "/api/deliveries/",
+          headers: { Authorization: `Bearer ${managerToken}` },
+          body: { ...cities, cargo_description: `${description} — ${marker}` },
+        }).then(({ body: delivery }: { body: Delivery }) =>
+          cy.request({
+            method: "POST",
+            url: `/api/deliveries/${delivery.id}/assign-driver/`,
+            headers: { Authorization: `Bearer ${managerToken}` },
+            body: { driver_id: (driver as Driver).id },
+          }).then(() => delivery),
+        );
+      }),
+    );
+  }).then((delivery: Delivery) => {
+    if (expectedStatus === "PENDENTE") return delivery;
+    return autenticarApi("motorista_e2e").then(({ body }) =>
+      cy.request({
+        method: "POST",
+        url: `/api/deliveries/${delivery.id}/update-status/`,
+        headers: { Authorization: `Bearer ${body.access}` },
+        body: { status: "EM_TRANSPORTE" },
+      }).then(() => {
+        if (expectedStatus === "EM_TRANSPORTE") return delivery;
+        return cy.request({
+          method: "POST",
+          url: `/api/deliveries/${delivery.id}/update-status/`,
+          headers: { Authorization: `Bearer ${body.access}` },
+          body: { status: "ENTREGUE" },
+        }).then(() => delivery);
+      }),
+    );
+  }).then((delivery: Delivery) => {
+    cy.wrap({ ...delivery, status: expectedStatus }).as("qaMobileDelivery");
+  });
+});
+
+When("abro a área do Motorista em viewport de 360 pixels", () => {
+  cy.viewport(360, 800);
+  autenticarComoMotorista();
+});
+
+Then("o cartão da entrega e seu controle permanecem visíveis sem rolagem horizontal", () => {
+  cy.get<Delivery>("@qaMobileDelivery").then((delivery) => {
+    cy.contains(".delivery-id", new RegExp(`^ENTREGA #${delivery.id}$`))
+      .closest("article.delivery-card")
+      .as("qaMobileCard");
+  });
+  cy.document().then((document) => {
+    expect(document.documentElement.scrollWidth, "largura total do documento").to.be.at.most(360);
+    expect(document.body.scrollWidth, "largura do body").to.be.at.most(360);
+  });
+  cy.get("@qaMobileCard").should("be.visible").then(($card) => {
+    const card = $card[0].getBoundingClientRect();
+    expect(card.left, "borda esquerda do cartão").to.be.at.least(0);
+    expect(card.right, "borda direita do cartão").to.be.at.most(360);
+  });
+  cy.get("@qaMobileCard").find(".status-chip").should("be.visible");
+  cy.get("@qaMobileCard").find("[data-cy=update-status]").should("be.visible").then(($button) => {
+    const button = $button[0].getBoundingClientRect();
+    expect(button.left, "controle dentro do viewport").to.be.at.least(0);
+    expect(button.right, "controle dentro do viewport").to.be.at.most(360);
+  });
+});
+
+Then("o controle de status corresponde ao estado {string}", (expectedStatus: Delivery["status"]) => {
+  cy.get("@qaMobileCard").find(".status-chip").should("have.attr", "data-status", expectedStatus);
+  const button = cy.get("@qaMobileCard").find("[data-cy=update-status]");
+  if (expectedStatus === "ENTREGUE") {
+    button.should("be.disabled").and("have.text", "Entrega finalizada");
+  } else {
+    button.should("be.enabled");
+    button.should("contain.text", expectedStatus === "PENDENTE" ? "Iniciar transporte" : "Confirmar entrega");
+  }
+});

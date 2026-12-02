@@ -92,6 +92,10 @@ Requer Python 3.12+, Node.js 22+ com npm e PostgreSQL 14+ instalado e em execuç
    .\backend\.venv\Scripts\python.exe backend/manage.py create_feneme_user --username motorista_demo --role MOTORISTA
    ```
 
+   **Política de senhas (FT-96):** o comando `create_feneme_user` solicita a senha e sua confirmação, aplica os validadores Django configurados (comprimento mínimo, senha comum, apenas numérica e similaridade com o usuário) e rejeita senhas inválidas antes de gravar a conta. Use uma senha forte exclusiva. A conta e o perfil são persistidos na mesma transação. Em caso de erro, corrija a senha e execute novamente o comando.
+
+   O Django Admin usa os formulários de senha do Django. Os comandos específicos de seed E2E e de homologação têm finalidade distinta: provisionam contas de teste/demonstração por variáveis de ambiente, não são o fluxo interativo de criação administrativa. Foram avaliados neste escopo e mantidos sem alterações para não invalidar fixtures nem interromper o deploy; a aplicação de política às credenciais de homologação exige validação prévia da configuração e rotação se necessário. Não reutilize senhas reais em testes.
+
    Os comandos solicitam as senhas. Use o superusuário para administrar contas em `/admin/` e a conta Gestor para entrar na interface da Sprint 1. Os perfis também podem ser alterados no Django Admin.
 
 ### Iniciar com um comando
