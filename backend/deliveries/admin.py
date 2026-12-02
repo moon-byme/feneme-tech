@@ -11,6 +11,7 @@ class DeliveryAdmin(admin.ModelAdmin):
 
 @admin.register(RouteAlternative)
 class RouteAlternativeAdmin(admin.ModelAdmin):
-    list_display = ("id", "delivery", "distance_km", "duration_minutes", "created_by", "created_at")
+    list_display = ("id", "delivery", "distance_km", "duration_minutes", "created_by", "created_at", "is_archived", "archived_at")
+    list_filter = ("is_archived", "created_at")
     search_fields = ("delivery__origin", "delivery__destination")
-    readonly_fields = ("created_at",)
+    readonly_fields = ("created_at", "archived_at")
