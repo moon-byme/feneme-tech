@@ -6,10 +6,10 @@
 
 Feito uma vez pelo dono da conta. Guardar os prints indicados em `evidencias/ft-115/`, **sempre com a chave oculta**.
 
-1. *Google Cloud Console* → criar o projeto `feneme` e vincular a conta de faturamento (sem faturamento a Routes API não responde; o uso previsto fica na cota gratuita).
+1. *Google Cloud Console* → criar o projeto `feneme` e vincular a conta de faturamento (a Routes API exige faturamento; conferir o SKU e a franquia vigente antes do uso).
 2. *APIs & Services → Library* → ativar **Routes API** e **Maps JavaScript API**.
 3. *APIs & Services → Credentials → Create credentials → API key* → nomear `feneme-routes-backend` → *API restrictions*: só **Routes API**. Repetir para `feneme-maps-frontend` → só **Maps JavaScript API** → *Application restrictions*: **Websites** com `http://localhost:*/*` e o domínio da homologação (`https://feneme-homologacao.onrender.com/*`). Print: lista de chaves com as restrições.
-4. *APIs & Services → Routes API → Quotas* → limitar *Requests per day* a **300**. Print da cota.
+4. *APIs & Services → Routes API → Quotas* → conferir a cota diária de **100 requisições/dia** documentada no comentário 10284 da FT-115; não aumentar para o exemplo antigo de 300. Print da cota.
 5. *Billing → Budgets & alerts* → orçamento de **US$ 1** com alertas em 50%, 90% e 100%. Print do orçamento.
 6. *IAM & Admin → IAM → Grant access* → José e Lethycia com o papel **Viewer**.
 7. Colar as chaves só no `.env` local (`GOOGLE_MAPS_API_KEY`, `VITE_GOOGLE_MAPS_JS_KEY`) e, quando a US-17/US-18 forem implantadas, nas variáveis do serviço no Render. O job `Segurança - segredos fora do repositório` do CI falha se uma chave `AIza...` for versionada.
@@ -18,12 +18,12 @@ Feito uma vez pelo dono da conta. Guardar os prints indicados em `evidencias/ft-
 
 | Item | Situação | Evidência |
 | --- | --- | --- |
-| Projeto `feneme` e faturamento | a preencher | print |
-| Routes API e Maps JavaScript API ativas | a preencher | print |
-| Chaves restritas por API e por site | a preencher | print com a chave oculta |
-| Cota diária da Routes API (300/dia) | a preencher | print |
+| Projeto `feneme` e faturamento | projeto documentado; faturamento a conferir | FT-115, comentário 10283; dono da conta confere Billing |
+| Routes API e Maps JavaScript API ativas | registradas na FT-115 | comentários 10283/10284, sem nova inspeção do console nesta preparação |
+| Chaves restritas por API e por site | restrições documentadas em 25/11 | comentário 10283 da FT-115, com chaves ocultas |
+| Cota diária da Routes API (100/dia) | documentada em 25/11 | comentário 10284 da FT-115; conferir no console antes do uso |
 | Orçamento de US$ 1 com alertas | a preencher | print |
-| Equipe com acesso de leitura | a preencher | print do IAM |
+| Equipe com acesso de leitura | documentado em 25/11 | comentário 10283 da FT-115; integrantes conferem acesso |
 | Nenhuma chave no repositório | verificado no CI | job `Segurança - segredos fora do repositório` |
 
 ## APIs usadas
@@ -54,11 +54,13 @@ O GitHub Actions **não recebe chave**. Testes de rotas, mapa e comparação té
 
 ## Custos, cotas e alertas
 
-- O uso previsto (desenvolvimento, testes manuais e demo) fica dentro da cota gratuita mensal da plataforma, que é contada por produto.
-- **Alerta de orçamento:** US$ 1 em *Billing → Budgets & alerts* (só avisa).
-- **Cota diária:** limite por API em *APIs & Services → [API] → Quotas* (ex.: 300 requisições/dia na Routes API). Esse limite bloqueia chamadas e evita cobrança; o sistema cai no aviso de indisponibilidade.
+- Antes de usar, conferir os SKUs, a franquia vigente e o uso mensal no projeto. Uma cota diária não comprova gratuidade de todo o uso do mês.
+- **Alerta de orçamento:** US$ 1 em *Billing → Budgets & alerts*, com alertas de 50%, 90% e 100% e destinatários conferidos. A evidência desse orçamento continua pendente na FT-115; alertas não encerram automaticamente o consumo.
+- **Cota diária:** limite por API em *APIs & Services → [API] → Quotas*. A FT-115 documenta 100 requisições/dia na Routes API. A cota limita consumo da API correspondente, mas não garante custo total zero; o tratamento de indisponibilidade depende da FT-121.
 - **Cache de rotas** por par origem–destino por 24 h (RN-07) reduz o número de chamadas.
 - Conferir o painel de faturamento após a primeira semana de uso real.
+
+Referências oficiais: [orçamentos e alertas](https://docs.cloud.google.com/billing/docs/how-to/budgets) e [gestão de custos de Maps](https://developers.google.com/maps/billing-and-pricing/manage-costs). A atualização de 30/11 reconciliou a documentação com os comentários da FT-115; não declara acesso ao console Google nesta preparação.
 
 ## Acesso da equipe
 

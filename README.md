@@ -121,6 +121,11 @@ Execução, decisões e evidências da FT-48: [PR #41](https://github.com/moon-b
 - Uma consulta individual de entrega não atribuída ao Motorista retorna `404`, evitando expor se o registro existe.
 - A atribuição exige uma conta ativa com perfil Motorista.
 
+### Geração automática de rotas — FT-118 / US-17
+
+- O Gestor solicita até três rotas distintas para as cidades da entrega; distância, duração, rodovias e polilinha são retornadas pelo backend.
+- Configuração e testes: [rotas automáticas (FT-118)](docs/devops/rotas-automaticas.md). A retirada do fluxo manual é tratada separadamente na FT-119; mapa e análise térmica são entregas posteriores.
+
 ## Funcionalidades previstas ou ainda não disponíveis
 
 > **Mudança de escopo em 16/11/2026.** Após a Sprint Review da Sprint 2, a equipe aprovou uma nova linha do produto: o Feneme passa a comparar até 3 rotas reais entre cidades de uma lista fechada e a indicar qual delas expõe menos a carga ao calor, conforme o tipo de carga e o horário de saída. O Gestor decide. Detalhes completos em [`docs/produto/escopo-r3-r4.md`](docs/produto/escopo-r3-r4.md) e no Jira ([FT-112](https://feneme.atlassian.net/browse/FT-112)).
@@ -495,6 +500,11 @@ Todos os integrantes podem colaborar com o desenvolvimento, revisão e validaç�
 
 ## Documentação complementar
 
+- [Pendências por integrante para a apresentação](docs/sprints/sprint-4/pendencias-apresentacao.md) e [decisões de preparação do PO](docs/sprints/sprint-4/decisoes-po-pre-planning.md).
+- [Preparação de PO e DevOps da Planning 4](docs/sprints/sprint-4/preparacao-po-devops.md): backlog, DoR, DoD, dependências e decisões para 01/12/2026.
+- [Roteiro para apresentar na Planning](docs/sprints/sprint-4/roteiro-apresentacao-po-devops.md) e [plano de PO/DevOps da Release 3](docs/releases/release-3/plano-po-devops.md), com [linha de base de DevOps](docs/releases/release-3/linha-base-devops.md).
+- [Ata da Planning 4](docs/sprints/sprint-4/ata-planning-sprint-4.md) e [métricas R1/R2 e ações de melhoria R3](docs/sprints/sprint-4/metricas-e-acoes.md): modelos e acompanhamento a completar com decisões e resultados reais.
+
 - [`README_IMPLEMENTACAO_SPRINT1.md`](README_IMPLEMENTACAO_SPRINT1.md): guia detalhado de instalação, configuração, execução, endpoints e implementação da Sprint 1.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): fluxo de contribuição, convenções de branches, commits e Pull Requests.
 - [`docs/modelos/`](docs/modelos/): modelos de histórias de usuário, bugs e documentação relacionada.
@@ -517,4 +527,4 @@ As atas de 09/10 e os dois registros da reunião de 19/10 foram **elaborados ret
 
 ---
 
-**Feneme — Release 2 em desenvolvimento.**
+**Feneme — Release 3 em desenvolvimento.**
