@@ -120,6 +120,10 @@ class RouteAlternative(models.Model):
         verbose_name="Criado por",
     )
     created_at = models.DateTimeField(auto_now_add=True)
+    # Preservação do legado na transição para rotas automáticas (FT-119).
+    # O registro permanece consultável até a retirada coordenada da interface manual.
+    is_archived = models.BooleanField(default=False)
+    archived_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["created_at", "id"]
