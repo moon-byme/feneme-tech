@@ -60,3 +60,6 @@ class LegacyRouteArchivePreparationTests(APITestCase):
         )
         self.assertEqual(response.status_code, 201, response.data)
         self.assertEqual(self.delivery.route_alternatives.count(), 1)
+        created = self.delivery.route_alternatives.get()
+        self.assertFalse(created.is_archived)
+        self.assertIsNone(created.archived_at)
