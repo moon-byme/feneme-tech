@@ -48,7 +48,7 @@ def normalize(raw, rules):
         except (KeyError, TypeError, ValueError, OverflowError):
             continue
     if raw and not result:
-        raise RoutesUnavailable()
+        raise RoutesUnavailable("invalid_response")
     return result
 
 
@@ -109,16 +109,16 @@ def generate(origin, destination):
     def fetch(via=None):
         remaining = deadline - monotonic()
         if remaining <= 0:
-            raise RoutesUnavailable()
+            raise RoutesUnavailable("deadline")
         raw = compute_routes(start, end, via=via,
                              timeout=min(rules["request_timeout"], remaining))
         if monotonic() > deadline:
-            raise RoutesUnavailable()
+            raise RoutesUnavailable("deadline")
         return normalize(raw, rules)
 
     candidates = fetch()
     if not candidates:
-        raise RoutesUnavailable()
+        raise RoutesUnavailable("unavailable")
     standard = next((r for r in candidates if r["default"]), candidates[0])
     if standard["meters"] / 1000 < rules["short_km"]:
         payload = serialize([standard], SHORT_NOTICE)
@@ -135,7 +135,7 @@ def generate(origin, destination):
                   f"Foram encontradas apenas {len(selected)} rotas significativamente diferentes.")
         payload = serialize(selected, notice)
     if monotonic() > deadline:
-        raise RoutesUnavailable()
+        raise RoutesUnavailable("deadline")
     RouteCache.objects.update_or_create(
         key=key, defaults={"payload": payload, "created_at": timezone.now()},
     )
