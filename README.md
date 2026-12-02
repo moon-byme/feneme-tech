@@ -500,6 +500,11 @@ Todos os integrantes podem colaborar com o desenvolvimento, revisão e validaç�
 
 ## Documentação complementar
 
+- [Pendências por integrante para a apresentação](docs/sprints/sprint-4/pendencias-apresentacao.md) e [decisões de preparação do PO](docs/sprints/sprint-4/decisoes-po-pre-planning.md).
+- [Preparação de PO e DevOps da Planning 4](docs/sprints/sprint-4/preparacao-po-devops.md): backlog, DoR, DoD, dependências e decisões para 01/12/2026.
+- [Roteiro para apresentar na Planning](docs/sprints/sprint-4/roteiro-apresentacao-po-devops.md) e [plano de PO/DevOps da Release 3](docs/releases/release-3/plano-po-devops.md), com [linha de base de DevOps](docs/releases/release-3/linha-base-devops.md).
+- [Ata da Planning 4](docs/sprints/sprint-4/ata-planning-sprint-4.md) e [métricas R1/R2 e ações de melhoria R3](docs/sprints/sprint-4/metricas-e-acoes.md): modelos e acompanhamento a completar com decisões e resultados reais.
+
 - [`README_IMPLEMENTACAO_SPRINT1.md`](README_IMPLEMENTACAO_SPRINT1.md): guia detalhado de instalação, configuração, execução, endpoints e implementação da Sprint 1.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): fluxo de contribuição, convenções de branches, commits e Pull Requests.
 - [`docs/modelos/`](docs/modelos/): modelos de histórias de usuário, bugs e documentação relacionada.
@@ -522,4 +527,4 @@ As atas de 09/10 e os dois registros da reunião de 19/10 foram **elaborados ret
 
 ---
 
-**Feneme — Release 2 em desenvolvimento.**
+**Feneme — Release 3 em desenvolvimento.**
