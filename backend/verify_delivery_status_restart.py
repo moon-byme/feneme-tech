@@ -96,10 +96,12 @@ def main():
     try:
         manager = login("GESTOR")
         from catalog.models import City  # US-14 (FT-113): cidades da lista fechada
+        from deliveries.test_support import cargo_and_departure  # US-16 (FT-117)
         delivery = request("/api/deliveries/", {
             "origin_city": City.objects.get(slug="campina-grande").pk,
             "destination_city": City.objects.get(slug="joao-pessoa").pk,
             "cargo_description": "Carga ficticia de verificacao",
+            **cargo_and_departure(),
         }, manager)
         delivery_id = delivery["id"]
         request(f"/api/deliveries/{delivery_id}/assign-driver/", {"driver_id": users["MOTORISTA"].pk}, manager)

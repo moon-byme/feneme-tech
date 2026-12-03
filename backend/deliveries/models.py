@@ -20,6 +20,13 @@ class Delivery(models.Model):
         related_name="deliveries_to", verbose_name="Cidade de destino",
     )
     cargo_description = models.CharField("Descrição da carga", max_length=500)
+    # US-16 (FT-117): tipo de carga do catálogo (US-15) e saída prevista (RN-09).
+    # Nulos apenas nas entregas cadastradas antes da US-16; a API exige os dois.
+    cargo_type = models.ForeignKey(
+        "catalog.CargoType", on_delete=models.PROTECT, null=True, blank=True,
+        related_name="deliveries", verbose_name="Tipo de carga",
+    )
+    departure_at = models.DateTimeField("Data e hora de saída", null=True, blank=True)
     assigned_driver = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,

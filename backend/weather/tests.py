@@ -19,6 +19,7 @@ from rest_framework.test import APITestCase
 from accounts.models import UserProfile
 from catalog.models import City
 from deliveries.models import Delivery
+from deliveries.test_support import cargo_and_departure
 
 PASSWORD = "SenhaSegura123!"
 FORECAST_URL = "/api/weather/forecast/"
@@ -200,6 +201,7 @@ class ForecastApiTests(APITestCase):
                         "origin_city": City.objects.get(slug="campina-grande").id,
                         "destination_city": City.objects.get(slug="joao-pessoa").id,
                         "cargo_description": f"Carga Q13 {index}",
+                        **cargo_and_departure(),  # US-16 (FT-117)
                     },
                     format="json",
                 )

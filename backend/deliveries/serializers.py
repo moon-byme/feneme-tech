@@ -1,8 +1,10 @@
+from datetime import timedelta
 from decimal import Decimal
 
+from django.utils import timezone
 from rest_framework import serializers
 from accounts.models import UserProfile
-from catalog.models import City
+from catalog.models import CargoType, City
 from deliveries.models import Delivery, DeliveryStatusHistory, RouteAlternative
 
 # US-14 (FT-113): origem e destino só por cidade da lista fechada.
@@ -14,6 +16,21 @@ CITY_ERRORS = {
         "incorrect_type": "Cidade inválida. Selecione uma cidade da lista.",
     }
     for field, label in (("origin", "origem"), ("destination", "destino"))
+}
+
+# US-16 (FT-117) / RN-09: horizonte da data e hora de saída. O máximo de 5 dias
+# deixa margem para rotas de até 2 dias dentro dos 7 dias de previsão horária
+# da Open-Meteo. Os dois limites são relativos ao momento do cadastro.
+DEPARTURE_MIN_ADVANCE = timedelta(hours=1)
+DEPARTURE_MAX_ADVANCE = timedelta(days=5)
+DEPARTURE_REQUIRED = "Informe a data e a hora de saída."
+DEPARTURE_TOO_SOON = "A saída deve ser pelo menos 1 hora à frente do horário atual."
+DEPARTURE_TOO_FAR = "A saída deve ser em no máximo 5 dias a partir de agora."
+CARGO_TYPE_ERRORS = {
+    "required": "Selecione o tipo de carga no catálogo.",
+    "null": "Selecione o tipo de carga no catálogo.",
+    "does_not_exist": "Tipo de carga inexistente. Selecione um tipo do catálogo.",
+    "incorrect_type": "Tipo de carga inválido. Selecione um tipo do catálogo.",
 }
 
 # Limites de sanidade para valores digitados manualmente (US-06 / FT-46).
@@ -72,12 +89,28 @@ class DeliverySerializer(serializers.ModelSerializer):
         queryset=City.objects.all(), error_messages=CITY_ERRORS["destination"],
     )
     needs_review = serializers.BooleanField(read_only=True)
+    cargo_type = serializers.PrimaryKeyRelatedField(
+        queryset=CargoType.objects.all(), error_messages=CARGO_TYPE_ERRORS,
+    )
+    cargo_type_name = serializers.CharField(source="cargo_type.name", read_only=True, default=None)
+    cargo_type_limit_c = serializers.DecimalField(
+        source="cargo_type.limit_c", max_digits=4, decimal_places=1,
+        coerce_to_string=False, read_only=True, default=None,
+    )
+    departure_at = serializers.DateTimeField(
+        error_messages={
+            "required": DEPARTURE_REQUIRED,
+            "null": DEPARTURE_REQUIRED,
+            "invalid": "Data e hora de saída inválidas.",
+        },
+    )
 
     class Meta:
         model = Delivery
         fields = [
             "id", "origin", "destination", "origin_city", "destination_city",
             "needs_review", "cargo_description",
+            "cargo_type", "cargo_type_name", "cargo_type_limit_c", "departure_at",
             "assigned_driver", "assigned_driver_username",
             "created_by_username", "status", "route_alternatives",
             "created_at", "updated_at",
@@ -96,6 +129,14 @@ class DeliverySerializer(serializers.ModelSerializer):
                 {"destination_city": ["O destino deve ser diferente da origem."]}
             )
         return attrs
+
+    def validate_departure_at(self, value):
+        now = timezone.now()
+        if value < now + DEPARTURE_MIN_ADVANCE:
+            raise serializers.ValidationError(DEPARTURE_TOO_SOON)
+        if value > now + DEPARTURE_MAX_ADVANCE:
+            raise serializers.ValidationError(DEPARTURE_TOO_FAR)
+        return value
 
     def validate_cargo_description(self, value):
         value = value.strip()

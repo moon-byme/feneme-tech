@@ -7,8 +7,9 @@ import DeliveryStatusHistory from "./components/DeliveryStatusHistory";
 import RouteAlternatives from "./components/RouteAlternatives";
 import AutomaticRoutes from "./components/AutomaticRoutes";
 import TemperatureForecast from "./components/TemperatureForecast";
-import type { AuthUser, City, Delivery, DriverOption, ReferenceLocation, UserRole } from "./types";
+import type { AuthUser, CargoType, City, Delivery, DriverOption, ReferenceLocation, UserRole } from "./types";
 import { DELIVERY_STATUS_LABELS } from "./types";
+import { departureBounds, departureError, formatDeparture, inputToIso } from "./departure";
 
 type Session = { access: string; refresh: string; user: AuthUser };
 const SESSION_KEY = "feneme-session";
@@ -54,6 +55,10 @@ function App() {
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
   const [cargoDescription, setCargoDescription] = useState("");
+  const [cargoTypes, setCargoTypes] = useState<CargoType[]>([]);
+  const [cargoType, setCargoType] = useState("");
+  const [departure, setDeparture] = useState("");
+  const [departureTouched, setDepartureTouched] = useState(false);
   const [driverIds, setDriverIds] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -114,6 +119,14 @@ function App() {
     }
   }, [handleApiError]);
 
+  const loadCargoTypes = useCallback(async (token: string) => {
+    try {
+      setCargoTypes(await api.listCargoTypes(token));
+    } catch (e) {
+      handleApiError(e, "Erro ao consultar o catálogo de tipos de carga.");
+    }
+  }, [handleApiError]);
+
   const loadLocations = useCallback(async (token: string) => {
     try {
       setLocations(await api.listReferenceLocations(token));
@@ -128,8 +141,9 @@ function App() {
       void loadDrivers(session.access);
       void loadLocations(session.access);
       void loadCities(session.access);
+      void loadCargoTypes(session.access);
     }
-  }, [session, loadDeliveries, loadDrivers, loadLocations, loadCities]);
+  }, [session, loadDeliveries, loadDrivers, loadLocations, loadCities, loadCargoTypes]);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -162,6 +176,14 @@ function App() {
       setNotice("");
       return;
     }
+    // RN-09: revalida na hora do envio, pois o horário atual avança com a página aberta.
+    const departureMessage = departureError(departure);
+    if (departureMessage) {
+      setDepartureTouched(true);
+      setError(departureMessage);
+      setNotice("");
+      return;
+    }
     setLoading(true);
     setError("");
     setNotice("");
@@ -170,10 +192,15 @@ function App() {
         origin_city: Number(origin),
         destination_city: Number(destination),
         cargo_description: cargoDescription.trim(),
+        cargo_type: Number(cargoType),
+        departure_at: inputToIso(departure),
       });
       setOrigin("");
       setDestination("");
       setCargoDescription("");
+      setCargoType("");
+      setDeparture("");
+      setDepartureTouched(false);
       setNotice("Entrega cadastrada com sucesso.");
       await loadDeliveries(session.access);
     } catch (e) {
@@ -204,6 +231,9 @@ function App() {
       setLoading(false);
     }
   }
+
+  const bounds = departureBounds();
+  const departureMessage = departureTouched || departure ? departureError(departure) : "";
 
   if (!session) {
     return (
@@ -290,6 +320,36 @@ function App() {
               )}
             </label>
             <label>
+              Tipo de carga
+              <select data-cy="delivery-cargo-type" value={cargoType} onChange={(e) => setCargoType(e.target.value)} required>
+                <option value="">Selecione o tipo de carga</option>
+                {cargoTypes.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name} (limite {item.limit_c.toLocaleString("pt-BR", { minimumFractionDigits: 1 })} °C)
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Data e hora de saída
+              <input
+                data-cy="delivery-departure"
+                type="datetime-local"
+                value={departure}
+                min={bounds.min}
+                max={bounds.max}
+                onChange={(e) => setDeparture(e.target.value)}
+                onBlur={() => setDepartureTouched(true)}
+                aria-invalid={departureMessage !== ""}
+                aria-describedby="departure-hint"
+                required
+              />
+              <small id="departure-hint" className="muted">Horário de Brasília. Entre 1 hora e 5 dias a partir de agora.</small>
+              {departureMessage && (
+                <small className="field-error" role="alert" data-cy="delivery-departure-error">{departureMessage}</small>
+              )}
+            </label>
+            <label>
               Descrição da carga
               <textarea value={cargoDescription} onChange={(e) => setCargoDescription(e.target.value)} placeholder="Descreva o tipo de alimento ou carga transportada" maxLength={500} rows={3} required />
             </label>
@@ -339,6 +399,19 @@ function App() {
                     <div><span className="route-dot destination-dot" /><div><small>DESTINO</small><strong>{delivery.destination}</strong></div></div>
                   </div>
                   <div className="cargo"><small>CARGA</small><p>{delivery.cargo_description}</p></div>
+                  <div className="cargo" data-cy="delivery-cargo-departure">
+                    <small>TIPO DE CARGA E SAÍDA</small>
+                    {delivery.cargo_type_name && delivery.departure_at ? (
+                      <p>
+                        <strong>{delivery.cargo_type_name}</strong>
+                        {delivery.cargo_type_limit_c !== null && ` (limite ${delivery.cargo_type_limit_c.toLocaleString("pt-BR", { minimumFractionDigits: 1 })} °C)`}
+                        {" · saída em "}
+                        <time dateTime={delivery.departure_at}>{formatDeparture(delivery.departure_at)}</time>
+                      </p>
+                    ) : (
+                      <p className="muted">Não informados (entrega cadastrada antes da US-16).</p>
+                    )}
+                  </div>
                   <RouteAlternatives
                     delivery={delivery}
                     token={session.access}

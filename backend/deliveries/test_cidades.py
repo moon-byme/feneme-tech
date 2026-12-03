@@ -9,6 +9,7 @@ from rest_framework.test import APITestCase
 from accounts.models import UserProfile
 from catalog.models import City
 from deliveries.models import Delivery
+from deliveries.test_support import cargo_and_departure
 
 PASSWORD = "SenhaFicticia_123!"
 
@@ -34,6 +35,7 @@ class DeliveryCityTests(APITestCase):
             "origin_city": self.campina.id,
             "destination_city": self.recife.id,
             "cargo_description": "Carga fictícia FT-113",
+            **cargo_and_departure(),
         }
         payload.update(overrides)
         return self.client.post(self.url, payload, format="json")
@@ -67,6 +69,7 @@ class DeliveryCityTests(APITestCase):
         response = self.client.post(self.url, {
             "origin": "Sousa - PB", "destination": "Cidade Inventada",
             "cargo_description": "Carga fictícia",
+            **cargo_and_departure(),
         }, format="json")
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertEqual(set(response.data), {"origin_city", "destination_city"})

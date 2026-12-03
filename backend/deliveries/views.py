@@ -28,7 +28,7 @@ class DeliveryViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         queryset = Delivery.objects.select_related(
-            "assigned_driver", "created_by"
+            "assigned_driver", "created_by", "cargo_type"
         ).prefetch_related("route_alternatives")
         try:
             role = self.request.user.profile.role

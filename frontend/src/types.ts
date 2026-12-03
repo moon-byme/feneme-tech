@@ -42,6 +42,12 @@ export interface Delivery {
   /** Entrega anterior à lista de cidades cuja origem ou destino não foi reconhecido. */
   needs_review: boolean;
   cargo_description: string;
+  /** US-16 (FT-117): nulos apenas nas entregas cadastradas antes da US-16. */
+  cargo_type: number | null;
+  cargo_type_name: string | null;
+  cargo_type_limit_c: number | null;
+  /** ISO 8601; exibido no horário de São Paulo. */
+  departure_at: string | null;
   assigned_driver: number | null;
   assigned_driver_username: string | null;
   created_by_username: string;

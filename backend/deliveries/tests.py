@@ -5,6 +5,7 @@ from rest_framework import status
 from accounts.models import UserProfile
 from catalog.models import City
 from deliveries.models import Delivery
+from deliveries.test_support import cargo_and_departure
 
 
 def city_id(name):
@@ -52,6 +53,7 @@ class FenemeDeliveryFlowTests(APITestCase):
             "origin_city": city_id("Campina Grande"),
             "destination_city": city_id("João Pessoa"),
             "cargo_description": "Alimentos",
+            **cargo_and_departure(),
         }, format="json")
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
         self.assertEqual(Delivery.objects.count(), 0)
@@ -63,6 +65,7 @@ class FenemeDeliveryFlowTests(APITestCase):
             "origin_city": city_id("Campina Grande"),
             "destination_city": city_id("João Pessoa"),
             "cargo_description": "Alimentos refrigerados",
+            **cargo_and_departure(),
         }
         created = self.client.post(self.deliveries_url, payload, format="json")
         self.assertEqual(created.status_code, status.HTTP_201_CREATED, created.data)
@@ -93,15 +96,16 @@ class FenemeDeliveryFlowTests(APITestCase):
     def test_missing_required_fields_are_rejected(self):
         """CT-04: campos ausentes ou em branco são identificados, sem persistir entrega."""
         self.login_as("gestor_teste")
-        required = {"origin_city", "destination_city", "cargo_description"}
+        required = {"origin_city", "destination_city", "cargo_description", "cargo_type", "departure_at"}
         valid = {
             "origin_city": city_id("Campina Grande"),
             "destination_city": city_id("João Pessoa"),
             "cargo_description": "Carga teste",
+            **cargo_and_departure(),
         }
         cases = [
             ({}, required),
-            ({"origin_city": valid["origin_city"]}, {"destination_city", "cargo_description"}),
+            ({"origin_city": valid["origin_city"]}, required - {"origin_city"}),
         ]
         for field in sorted(required):
             cases.append(({key: value for key, value in valid.items() if key != field}, {field}))
@@ -124,6 +128,7 @@ class FenemeDeliveryFlowTests(APITestCase):
             "origin_city": city_id("Campina Grande"),
             "destination_city": city_id("João Pessoa"),
             "cargo_description": "Carga teste",
+            **cargo_and_departure(),
         }, format="json")
         response = self.client.post(
             f"{self.deliveries_url}{created.data['id']}/assign-driver/",
@@ -152,6 +157,7 @@ class FenemeDeliveryFlowTests(APITestCase):
             "origin_city": city_id("Campina Grande"),
             "destination_city": city_id("João Pessoa"),
             "cargo_description": "Carga teste",
+            **cargo_and_departure(),
         }, format="json")
         delivery = Delivery.objects.get(pk=created.data["id"])
         delivery.assigned_driver = self.driver
@@ -175,6 +181,7 @@ class FenemeDeliveryFlowTests(APITestCase):
             "origin_city": city_id("Campina Grande"),
             "destination_city": city_id("João Pessoa"),
             "cargo_description": "Carga teste",
+            **cargo_and_departure(),
         }, format="json")
         delivery = Delivery.objects.get(pk=created.data["id"])
         delivery.assigned_driver = self.driver
