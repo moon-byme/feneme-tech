@@ -12,7 +12,8 @@ When("salvo a entrega", () => {
   salvarEntregaPelaInterface();
 });
 
-Then("a entrega é gravada com o tipo de carga e a data/hora de saída", () => {
+// "/" é alternância nas Cucumber Expressions; escapado para casar com o texto literal.
+Then("a entrega é gravada com o tipo de carga e a data\\/hora de saída", () => {
   cy.get("@qaDelivery").then((delivery: any) => {
     expect(delivery.cargo_type).to.be.a("number");
     expect(delivery.cargo_type_name).to.be.a("string").and.not.be.empty;
