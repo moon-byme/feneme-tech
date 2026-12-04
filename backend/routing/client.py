@@ -1,10 +1,13 @@
-"""Cliente da Routes API. Nunca registra cabeçalhos, corpo ou erros do provedor."""
+"""Cliente da Routes API. Registra apenas códigos HTTP sanitizados."""
 import json
+import logging
 import socket
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from django.conf import settings
+
+logger = logging.getLogger("feneme.routing")
 
 ROUTES_URL = "https://routes.googleapis.com/directions/v2:computeRoutes"
 FIELD_MASK = (
@@ -59,5 +62,14 @@ def compute_routes(origin, destination, *, via=None, timeout):
         if not isinstance(payload, dict) or not isinstance(payload.get("routes", []), list):
             raise ValueError("Resposta inválida")
         return payload.get("routes", [])
+    except HTTPError as exc:
+        # Não registrar URL, mensagem, cabeçalhos, corpo ou traceback do provedor.
+        # Apenas um código HTTP numérico válido e uma orientação fixa.
+        code = exc.code if type(exc.code) is int and 100 <= exc.code <= 599 else 0
+        logger.warning("Google Routes API: HTTP %d", code)
+        if code in (401, 403):
+            logger.warning("Confira a permissão da Routes API e as restrições da chave do servidor (GOOGLE_MAPS_API_KEY).")
+        exc.close()
+        raise RoutesUnavailable() from None
     except (URLError, socket.timeout, OSError, ValueError, UnicodeError):
         raise RoutesUnavailable() from None

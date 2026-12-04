@@ -2,7 +2,14 @@
 
 ## Configuração e execução
 
-- Configure a chave **Routes API** somente no backend, via `GOOGLE_MAPS_API_KEY` no ambiente local ou Render, de acordo com FT-115. Não envie a chave ao frontend, CI, Git ou logs.
+- Configure `GOOGLE_MAPS_API_KEY` com a **chave do servidor**, restrita exclusivamente à Routes API, no `.env` da raiz ou ambiente do Render (FT-115). Nunca coloque nela a chave da Maps JavaScript API, restrita a sites como localhost. Não envie a chave do servidor ao frontend, CI, Git ou logs.
+- Para o mapa (FT-120), a variável prevista no projeto é `VITE_GOOGLE_MAPS_JS_KEY`, com a chave distinta do navegador, restrita à Maps JavaScript API e aos sites autorizados. `GOOGLE_MAPS_JS_KEY` é o nome usado pelos scripts de spike; não substitui a variável do backend.
+
+### Diagnóstico de configuração (FT-128)
+
+Se o Gestor receber “Não foi possível obter as rotas agora; tente novamente.” em uma consulta sem cache válido, confira o terminal do backend ou os logs do Render. Um aviso `Google Routes API: HTTP 403` (ou 401) indica recusa de acesso; não prova sozinho que a chave é do navegador. Confira se a Routes API está ativa, se `GOOGLE_MAPS_API_KEY` contém a chave do servidor e se suas restrições permitem a chamada do backend. Não copie o valor da chave para logs ou tickets. Corrija o `.env` e reinicie o backend. O log contém apenas o código HTTP e, para 401/403, orientação fixa; não registra mensagem, URL, corpo ou cabeçalhos do Google. O Gestor continua recebendo HTTP 503 com a mensagem genérica.
+
+### Demais passos e regras
 - Execute `python manage.py migrate` para criar o cache persistente, compartilhado entre processos do backend.
 - Ajustes do PO em `config/settings.py`, dicionário `ROUTE_RULES`: 50 km; fatores 1,5 até 300 km e 1,3 acima; amostra/raio de 1 km, sobreposição máxima 60%; desvio 1,4; até três chamadas extras; até três rotas; TTL 24 h.
 - A ação `POST /api/deliveries/{id}/automatic-routes/` usa JWT de Gestor e cidades oficiais da entrega. Retorna `routes` (id, distance_km, duration_minutes, description, encoded_polyline), `notice`, `cached`. O id é ordinal no resultado, não uma rota persistente. FT-120 usa a polilinha; FT-122 deverá definir persistência de escolha. Entrega antiga sem cidades reconhecidas: 400. Motorista: 403. Sem autenticação: 401. Indisponibilidade: 503 com mensagem fixa, sem corpo do provedor.

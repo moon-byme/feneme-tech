@@ -46,6 +46,7 @@ Regras:
 
 - As chaves ficam no `.env` local (já ignorado pelo Git) e nos *secrets* da homologação. **Nunca** no repositório, em prints, em mensagens ou em arquivos gerados que sejam versionados.
 - Cada integrante usa a própria chave de desenvolvimento, restrita da mesma forma, para poder revogá-la sem afetar os outros.
+- FT-128: `GOOGLE_MAPS_API_KEY` é exclusivamente a chave do servidor (Routes API); `VITE_GOOGLE_MAPS_JS_KEY` é a variável prevista para a chave do navegador (Maps JavaScript API). Não trocar os valores. Os scripts de spike usam `GOOGLE_MAPS_JS_KEY` para a chave do navegador, não para o backend. Em caso de HTTP 401/403, consulte o [diagnóstico sanitizado](rotas-automaticas.md#diagnóstico-de-configuração-ft-128).
 - A chave do mapa fica visível no navegador por natureza; por isso a restrição por domínio é obrigatória.
 
 ## CI
