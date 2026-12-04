@@ -113,6 +113,12 @@ Execução, decisões e evidências da FT-48: [PR #41](https://github.com/moon-b
 - Critério de entrada: limite ≥ 20 °C e fonte verificável, porque o Feneme considera transporte sem refrigeração.
 - Dados carregados por migração (`catalog/seed.py`); a API não aceita criação, edição nem exclusão (405).
 
+### Tipo de carga e data/hora de saída — FT-117 / US-16
+
+- O cadastro da entrega exige o tipo de carga, escolhido no catálogo da US-15 (`cargo_type`), e a data e hora de saída (`departure_at`).
+- RN-09: a saída deve ficar entre agora + 1 h e agora + 5 dias, no fuso America/Sao_Paulo; fora desse intervalo a API e a interface rejeitam com mensagem explicativa.
+- O cartão da entrega mostra o tipo de carga, o limite de referência e a saída. Entregas anteriores à US-16 ficam com os dois campos nulos e aparecem como "não informados" (migração `0006`).
+
 ### Segurança e autorização
 
 - As permissões são verificadas no backend, não apenas na interface.
@@ -134,7 +140,6 @@ As funcionalidades abaixo estão **planejadas, não implementadas**:
 
 | Funcionalidade | Jira | Sprint |
 | --- | --- | --- |
-| Tipo de carga e data/hora de saída na entrega | FT-117 (US-16) | 4 |
 | Até 3 rotas automáticas pela Google Routes API | FT-118 (US-17) | 4 |
 | Mapa das rotas (Maps JavaScript API) | FT-120 (US-18) | 4 |
 | Comparação da exposição ao calor por rota, com destaque da menor | FT-57 (US-09) | 5 |
@@ -365,13 +370,15 @@ As rotas abaixo correspondem à implementação identificada no backend atual.
 
 ### Exemplo de cadastro de entrega
 
-`origin_city` e `destination_city` são os `id` retornados por `GET /api/cidades/`:
+`origin_city` e `destination_city` são os `id` retornados por `GET /api/cidades/`; `cargo_type` é o `id` de `GET /api/tipos-carga/`; `departure_at` segue a RN-09 (entre agora + 1 h e agora + 5 dias):
 
 ```json
 {
   "origin_city": 2,
   "destination_city": 1,
-  "cargo_description": "Alimentos refrigerados"
+  "cargo_description": "Tomates para o atacado",
+  "cargo_type": 1,
+  "departure_at": "2026-12-05T08:00:00-03:00"
 }
 ```
 

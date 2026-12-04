@@ -84,7 +84,16 @@ export const api = {
   listCities(token: string) {
     return request<City[]>("/cidades/", token);
   },
-  createDelivery(token: string, input: { origin_city: number; destination_city: number; cargo_description: string }) {
+  createDelivery(
+    token: string,
+    input: {
+      origin_city: number;
+      destination_city: number;
+      cargo_description: string;
+      cargo_type: number;
+      departure_at: string;
+    },
+  ) {
     return request<Delivery>("/deliveries/", token, {
       method: "POST",
       body: JSON.stringify(input),
