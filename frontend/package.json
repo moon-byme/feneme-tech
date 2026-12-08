@@ -12,7 +12,7 @@
     "e2e:open": "cypress open",
     "e2e:r1": "cypress run --env tags=\"@R1\"",
     "e2e:weather": "cypress run --env tags=\"@US-08\"",
-    "e2e:routes": "cypress run --env tags=\"@US-07\"",
+    "e2e:legacy-cutover": "cypress run --env tags=\"@FT-119\"",
     "e2e:map": "cypress run --env tags=\"@US-18\""
   },
   "dependencies": {
