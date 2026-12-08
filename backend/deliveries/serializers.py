@@ -74,7 +74,7 @@ class DeliverySerializer(serializers.ModelSerializer):
         ]
         read_only_fields = [
             "id", "origin", "destination", "assigned_driver", "assigned_driver_username",
-            "created_by_username", "status", "route_alternatives",
+            "created_by_username", "status",
             "created_at", "updated_at",
         ]
 
