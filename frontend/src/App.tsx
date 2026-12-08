@@ -4,7 +4,6 @@ import { api, ApiError } from "./api";
 import CargoCatalog from "./components/CargoCatalog";
 import MotoristaHome from "./components/MotoristaHome";
 import DeliveryStatusHistory from "./components/DeliveryStatusHistory";
-import RouteAlternatives from "./components/RouteAlternatives";
 import AutomaticRoutes from "./components/AutomaticRoutes";
 import TemperatureForecast from "./components/TemperatureForecast";
 import type { AuthUser, CargoType, City, Delivery, DriverOption, ReferenceLocation, UserRole } from "./types";
@@ -412,13 +411,6 @@ function App() {
                       <p className="muted">Não informados (entrega cadastrada antes da US-16).</p>
                     )}
                   </div>
-                  <RouteAlternatives
-                    delivery={delivery}
-                    token={session.access}
-                    disabled={loading}
-                    onSaved={() => loadDeliveries(session.access)}
-                    onSessionExpired={() => logout(SESSION_EXPIRED)}
-                  />
                   <AutomaticRoutes
                     delivery={delivery}
                     token={session.access}
