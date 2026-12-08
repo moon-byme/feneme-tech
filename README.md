@@ -45,7 +45,7 @@ Na versão analisada, o fluxo funcional implementado permite:
 6. permitir que cada Motorista consulte somente as entregas atribuídas à própria conta;
 7. atualizar manualmente o status dessas entregas e persistir cada alteração no histórico (FT-48; pendente de QA e aceite do PO).
 
-A equipe iniciou a **Release 2**, na qual os papéis Scrum são redistribuídos. As funcionalidades adicionais devem ser incorporadas conforme o backlog e os critérios de aceitação definidos para a release.
+A equipe está desenvolvendo a **Release 3**, que incorpora rotas automáticas e visualização em mapa, mantendo as entregas anteriores e seus históricos.
 
 ## Funcionalidades implementadas
 
@@ -136,7 +136,7 @@ Execução, decisões e evidências da FT-48: [PR #41](https://github.com/moon-b
 
 > **Mudança de escopo em 16/11/2026.** Após a Sprint Review da Sprint 2, a equipe aprovou uma nova linha do produto: o Feneme passa a comparar até 3 rotas reais entre cidades de uma lista fechada e a indicar qual delas expõe menos a carga ao calor, conforme o tipo de carga e o horário de saída. O Gestor decide. Detalhes completos em [`docs/produto/escopo-r3-r4.md`](docs/produto/escopo-r3-r4.md) e no Jira ([FT-112](https://feneme.atlassian.net/browse/FT-112)).
 
-As funcionalidades abaixo estão **planejadas, não implementadas**:
+As funcionalidades abaixo permanecem **planejadas, não implementadas**:
 
 | Funcionalidade | Jira | Sprint |
 | --- | --- | --- |
