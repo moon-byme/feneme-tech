@@ -8,7 +8,7 @@ Funcionalidade: Recomendação indicativa de trajeto
 
   Contexto:
     Dado que estou autenticado como Gestor
-    E existem duas alternativas válidas para a entrega
+    E existem rotas automáticas disponíveis para a entrega
 
   @US-09 @CT-08 @regressao
   Cenário: Apresentar recomendação válida e justificada
@@ -25,4 +25,4 @@ Funcionalidade: Recomendação indicativa de trajeto
     Quando solicito a análise climática
     Então o sistema avisa que não pôde concluir a recomendação climática
     E não apresenta uma recomendação climática como confirmada
-    E mantém disponível a comparação manual
+    E mantém disponíveis as rotas automáticas
