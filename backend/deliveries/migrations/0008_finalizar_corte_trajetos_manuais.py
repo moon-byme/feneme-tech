@@ -20,4 +20,3 @@ class Migration(migrations.Migration):
         # Reversão intencionalmente não reativa o legado: os dados permanecem arquivados.
         migrations.RunPython(archive_remaining_manual_routes, migrations.RunPython.noop),
     ]
-}
