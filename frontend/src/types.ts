@@ -24,14 +24,6 @@ export interface DriverOption {
   username: string;
 }
 
-export interface RouteAlternative {
-  id: number;
-  delivery: number;
-  distance_km: number;
-  duration_minutes: number;
-  created_at: string;
-}
-
 export interface Delivery {
   id: number;
   /** Texto "Cidade - UF"; nas entregas anteriores à US-14 pode ser texto livre. */
