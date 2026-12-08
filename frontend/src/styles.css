@@ -164,6 +164,5 @@ footer { padding: 28px 0 0; color: #87958e; font-size: .76rem; text-align: cente
   .user-area { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   .username { display: none; }
   .panel { padding: 18px; }
-  .route-comparison { grid-template-columns: 1fr; }
   .login-shell { padding: 16px; }
 }
