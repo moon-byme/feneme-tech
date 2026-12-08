@@ -184,6 +184,9 @@ jobs:
 
       - name: Install frontend dependencies and build
         working-directory: frontend
+        env:
+          # FT-120: valor fictício só para montar o mapa nos testes; o script do Google é simulado pelo Cypress.
+          VITE_GOOGLE_MAPS_JS_KEY: ci-mapa-simulado
         run: |
           npm ci
           npm run build
@@ -207,6 +210,10 @@ jobs:
       - name: Run route comparison scenarios (@US-07)
         working-directory: frontend
         run: npm run e2e:routes
+
+      - name: Run route map scenarios (@US-18)
+        working-directory: frontend
+        run: npm run e2e:map
 
       - name: Run Sprint 1 regression (@R1)
         working-directory: frontend

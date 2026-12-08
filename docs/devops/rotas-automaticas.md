@@ -28,3 +28,16 @@ python manage.py test
 ```
 
 Os testes substituem o cliente Google por mocks; não utilizam chave nem rede. As respostas brutas dos spikes não estão versionadas (ver docs/produto/spikes-rotas-google.md); fixtures desta PR são sintéticas, no formato do contrato da API, para comprovar regras e integração sem atribuir a elas medições reais. Solicitar fixtures originais sanitizadas ao responsável pelo spike e realizar validação manual com chave restrita da FT-115. O limite de tempo real e a aprovação QA/PO permanecem pendentes.
+
+## US-18 (FT-120) — rotas no mapa
+
+- Ao clicar em **Gerar rotas**, o painel desenha as rotas no mapa do Google (Maps JavaScript API, carregada no navegador por `frontend/src/maps.ts`) a partir da `encoded_polyline` devolvida pela US-17. Nenhuma chamada nova ao backend ou à Routes API é feita para desenhar o mapa.
+- Cada rota tem uma cor (azul, âmbar e roxo, com contraste ≥ 4,5:1 para o número em branco) e o **número da rota** no traçado e na lista; os marcadores **A** (origem) e **B** (destino) ficam nas pontas. A informação não depende só da cor (FT-101).
+- Passar o mouse ou focar uma rota (na lista ou no traçado) destaca-a no mapa; clicar fixa o destaque (`aria-pressed`). As demais ficam esmaecidas. Destacar **não** registra escolha de rota (isso é da FT-122/FT-57).
+- Os avisos de RN-01 (trajeto curto) e RN-06 (rotas insuficientes) vêm do campo `notice` e continuam exibidos acima do mapa.
+- **Mapa indisponível:** sem `VITE_GOOGLE_MAPS_JS_KEY` no build, falha de rede ao carregar o script, recusa da chave pelo Google (`gm_authFailure`) ou tempo esgotado (15 s) → aviso "Mapa indisponível no momento" e a lista continua com km, minutos e rodovias.
+- **Chave do navegador:** `VITE_GOOGLE_MAPS_JS_KEY` em `frontend/.env` (desenvolvimento) e na variável de mesmo nome do serviço no Render (lida no build). Como toda chave da Maps JavaScript API fica visível no navegador, a restrição por site da FT-115 é obrigatória. Cada abertura do mapa conta como um carregamento da Maps JavaScript API; o mapa é criado uma vez por geração de rotas.
+
+### Testes do mapa
+
+`frontend/cypress/e2e/mapa-rotas.feature` (`npm run e2e:map`, tag `@US-18`) cobre os três cenários da FT-120 e os avisos de RN-01/RN-06. O endpoint de rotas e o script do Google são simulados com `cy.intercept`; um mapa falso registra polilinhas e marcadores em `window.__fenemeFakeMaps`. O build usado nos testes precisa de `VITE_GOOGLE_MAPS_JS_KEY` com **qualquer valor** (no CI: `ci-mapa-simulado`) para o mapa ser montado; nenhuma chave real é usada e o Google não é chamado.

@@ -32,6 +32,10 @@ services:
         fromDatabase:
           name: feneme-homologacao-db
           property: connectionString
+      # FT-120: chave do navegador (Maps JavaScript API), restrita ao domínio da homologação.
+      # Lida no build do frontend; informada no painel, nunca no repositório.
+      - key: VITE_GOOGLE_MAPS_JS_KEY
+        sync: false
       # Senhas das contas gestor_demo e motorista_demo: informadas no painel, nunca no repositório.
       - key: HOMOLOG_GESTOR_PASSWORD
         sync: false
