@@ -434,7 +434,7 @@ O workflow `.github/workflows/ci.yml` é executado em pushes para qualquer branc
 
 **Proteção da `main` (desde 04/11/2026):** alterações entram apenas por Pull Request, com 1 aprovação de outro integrante e os três jobs acima como checagens obrigatórias; as regras valem também para administradores. Detalhes em [`docs/devops/protecao-main.md`](docs/devops/protecao-main.md).
 
-**Limitação conhecida:** os cenários `@US-06` têm etapas implementadas, mas ainda não estão em nenhuma seleção de tags do CI.
+**Regressão do legado:** os antigos cenários CT-06, CT-07, CT-18 e CT-19 de cadastro/comparação manual foram substituídos pela verificação de corte da FT-119 (`@FT-119`).
 
 **Homologação (FT-110):** cada integração na `main` com CI verde é implantada automaticamente no Render (plano gratuito). URL, segredos, configuração inicial, reprodução e rollback em [`docs/devops/homologacao.md`](docs/devops/homologacao.md).
 
