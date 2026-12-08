@@ -148,7 +148,8 @@ h2 { font-size: 1.35rem; margin-bottom: 0; }
 select[aria-invalid="true"] { border-color: #d92d20; }
 .catalog-panel { margin-top: 22px; }
 .catalog-panel > .muted { margin: 0 0 14px; }
-.table-scroll { overflow-x: auto; width: 100%; }
+/* FT-129: position relative mantém os textos .visually-hidden (position: absolute) dentro da área de rolagem. */
+.table-scroll { position: relative; overflow-x: auto; width: 100%; }
 .catalog-table { border-collapse: collapse; width: 100%; font-size: .86rem; }
 .catalog-table th, .catalog-table td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid #e1eae4; vertical-align: top; }
 .catalog-table thead th { color: var(--muted); font-size: .76rem; font-weight: 600; }
