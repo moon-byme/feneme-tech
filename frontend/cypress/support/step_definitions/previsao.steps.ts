@@ -71,7 +71,7 @@ Given("a Open-Meteo não responde ou retorna erro", () => {
   cy.intercept("GET", "**/api/weather/forecast/**", {
     statusCode: 503,
     body: {
-      detail: "Previsão indisponível no momento. O cadastro e a comparação manual continuam disponíveis.",
+      detail: "Previsão indisponível no momento. As rotas automáticas continuam disponíveis.",
     },
   }).as("forecastFailure");
 });
@@ -88,11 +88,11 @@ Then("informa que a previsão está indisponível", () => {
   cartaoDePrevisao().find("[data-cy=forecast-result]").should("not.exist");
 });
 
-Then("mantém disponíveis os fluxos de cadastro e comparação manual", () => {
+Then("mantém disponíveis o cadastro e a geração automática de rotas", () => {
   cy.contains("button", "Cadastrar entrega").should("be.enabled");
   cy.get("@qaDelivery").then((delivery: any) => {
-    cy.get(`[data-cy=route-alternatives-${delivery.id}]`)
-      .find("[data-cy=route-submit]")
+    cy.get(`[data-cy=automatic-routes-${delivery.id}]`)
+      .find("[data-cy=generate-routes]")
       .should("be.enabled");
   });
 });
