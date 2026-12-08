@@ -52,7 +52,6 @@ export interface Delivery {
   assigned_driver_username: string | null;
   created_by_username: string;
   status: DeliveryStatus;
-  route_alternatives?: RouteAlternative[];
   created_at: string;
   updated_at: string;
 }
