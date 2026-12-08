@@ -17,10 +17,15 @@ from rest_framework.test import APITestCase
 from accounts.models import UserProfile
 from catalog.models import City
 from deliveries.models import Delivery
+from routing.models import RouteCache
 
 
-SECRET = "fixture-google-key-do-not-use"
+# Chave sintética deliberadamente igual a uma polilinha válida do exemplo oficial.
+# Assim, os cenários de segredo em description e encodedPolyline chegam ao filtro
+# de segurança de routing.service.normalize antes de qualquer falha de decodificação.
+SECRET = "_p~iF~ps|U_ulLnnqC_mqNvxq@"
 PROVIDER_DETAIL = "fixture-provider-internal-detail"
+VALID_POLYLINE = "_p~iF~ps|U_ulLnnqC_mqNvxq@"
 
 
 def provider_failures():
@@ -56,7 +61,7 @@ def malformed_responses():
         ("empty routes", json.dumps({"routes": []}).encode()),
         ("invalid route item", json.dumps({"routes": ["not-an-object"]}).encode()),
         ("invalid route structure", json.dumps({"routes": [{"distanceMeters": 1}]}).encode()),
-        ("secret in provider description", json.dumps({"routes": [{"distanceMeters": 1000, "duration": "120s", "description": SECRET, "polyline": {"encodedPolyline": "_p~iF~ps|U_ulLnnqC_mqNvxq"}}]}).encode()),
+        ("secret in provider description", json.dumps({"routes": [{"distanceMeters": 1000, "duration": "120s", "description": SECRET, "polyline": {"encodedPolyline": VALID_POLYLINE}}]}).encode()),
         ("secret in provider polyline", json.dumps({"routes": [{"distanceMeters": 1000, "duration": "120s", "description": "Rota sintética", "polyline": {"encodedPolyline": SECRET}}]}).encode()),
     ]
 
@@ -78,6 +83,7 @@ class RoutesSecurityRegressionTests(APITestCase):
         )
         self.url = f"/api/deliveries/{self.delivery.pk}/automatic-routes/"
         self.client.force_authenticate(self.manager)
+        RouteCache.objects.all().delete()
 
     def test_provider_failures_never_leak_secrets_or_internal_details(self):
         """Falhas de transporte/HTTP são convertidas em resposta pública genérica."""
@@ -91,6 +97,7 @@ class RoutesSecurityRegressionTests(APITestCase):
             with patch("routing.client.build_opener") as build_opener:
                 for name, failure in provider_failures():
                     with self.subTest(scenario=name):
+                        RouteCache.objects.all().delete()
                         build_opener.return_value.open.side_effect = failure
                         response = self.client.post(self.url)
                         self.assertEqual(response.status_code, 503, response.data)
@@ -123,6 +130,9 @@ class RoutesSecurityRegressionTests(APITestCase):
             with patch("routing.client.build_opener") as build_opener:
                 for name, body in malformed_responses():
                     with self.subTest(scenario=name):
+                        # Cada cenário precisa exercitar o provedor, nunca reutilizar
+                        # uma resposta 200 gravada no RouteCache por outro subteste.
+                        RouteCache.objects.all().delete()
                         response_context = build_opener.return_value.open.return_value
                         response_context.__enter__.return_value.read.return_value = body
                         build_opener.return_value.open.side_effect = None
