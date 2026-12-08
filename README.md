@@ -2,7 +2,7 @@
 
 Sistema web para gestão de entregas no transporte de alimentos, desenvolvido como projeto acadêmico. O Feneme busca apoiar a organização das operações logísticas, reunindo informações sobre entregas, responsáveis e, nas próximas etapas, dados climáticos e informações de trajetos.
 
-> **Estado desta documentação:** Release 2 em desenvolvimento. Este README descreve o código encontrado no repositório analisado e distingue as funcionalidades já implementadas daquelas ainda previstas.
+> **Estado desta documentação:** Release 3 em desenvolvimento. Este README descreve o código integrado e distingue as funcionalidades já implementadas daquelas ainda previstas.
 
 ## Sumário
 
@@ -130,7 +130,7 @@ Execução, decisões e evidências da FT-48: [PR #41](https://github.com/moon-b
 ### Geração automática de rotas — FT-118 / US-17
 
 - O Gestor solicita até três rotas distintas para as cidades da entrega; distância, duração, rodovias e polilinha são retornadas pelo backend.
-- Configuração e testes: [rotas automáticas (FT-118)](docs/devops/rotas-automaticas.md). A retirada do fluxo manual é tratada separadamente na FT-119; mapa e análise térmica são entregas posteriores.
+- Configuração e testes: [rotas automáticas (FT-118)](docs/devops/rotas-automaticas.md). O mapa das rotas foi integrado pela FT-120. O fluxo manual foi retirado na FT-119; os registros históricos permanecem arquivados no banco e acessíveis pela administração.
 
 ## Funcionalidades previstas ou ainda não disponíveis
 
@@ -140,13 +140,11 @@ As funcionalidades abaixo estão **planejadas, não implementadas**:
 
 | Funcionalidade | Jira | Sprint |
 | --- | --- | --- |
-| Até 3 rotas automáticas pela Google Routes API | FT-118 (US-17) | 4 |
-| Mapa das rotas (Maps JavaScript API) | FT-120 (US-18) | 4 |
 | Comparação da exposição ao calor por rota, com destaque da menor | FT-57 (US-09) | 5 |
 | Registro da rota escolhida pelo Gestor | FT-122 (US-19) | 5 |
 | Comparação de horários de saída | FT-123 (US-20) | 6 |
 
-**Vai ser removido:** o cadastro e a comparação manual de até 2 trajetos (`RouteAlternative`, FT-46/FT-56) serão substituídos pelas rotas automáticas na Sprint 4 (FT-119).
+**Fluxo manual substituído (FT-119):** o cadastro e a comparação manual de trajetos (`RouteAlternative`, FT-46/FT-56) foram removidos da interface e da API. Os registros existentes, seus vínculos e datas foram preservados e arquivados; não são apagados.
 
 **Continua fora do escopo:** GPS e rastreamento em tempo real, sensores e temperatura medida da carga, modelagem de veículo refrigerado e aplicativo nativo. A temperatura usada é sempre a **prevista do ambiente**.
 
@@ -430,7 +428,7 @@ O workflow `.github/workflows/ci.yml` é executado em pushes para qualquer branc
 |---|---|
 | `Backend - Django checks and tests` | Instala dependências, sobe PostgreSQL no runner, executa `manage.py check` e a suíte de testes do Django |
 | `Frontend - build and tests` | Instala dependências e gera o build de produção (`tsc -b && vite build`); não há testes unitários de frontend configurados |
-| `E2E - Cucumber/Cypress (@smoke)` | Sobe backend e frontend integrados e executa os cenários `@smoke`, `@US-07` (comparação de trajetos), `@US-18` (mapa das rotas, com Google simulado), `@R1` (regressão da Sprint 1) e `@US-08` (Open-Meteo); publica relatório e capturas de falha como artefato |
+| `E2E - Cucumber/Cypress (@smoke)` | Sobe backend e frontend integrados e executa os cenários `@smoke`, `@FT-119` (desativação do fluxo manual), `@US-18` (mapa das rotas, com Google simulado), `@R1` (regressão da Sprint 1) e `@US-08` (Open-Meteo); publica relatório e capturas de falha como artefato |
 | `Segurança - segredos fora do repositório` | Falha se houver chave do Google, chave privada, `.env` versionado ou URL de banco com senha |
 | `Deploy - homologação (Render)` | Só em push na `main` e só depois que todos os jobs acima passam: dispara o deploy no Render e espera `/api/health/` responder com o commit implantado |
 
