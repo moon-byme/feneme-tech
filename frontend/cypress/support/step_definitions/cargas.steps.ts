@@ -19,3 +19,25 @@ Then("o limite derivado aparece identificado", () => {
     .find("[data-cy=derived-limit]")
     .should("contain.text", "limite derivado");
 });
+
+// FT-129 — a tabela rola dentro de .table-scroll; a página não pode ganhar rolagem horizontal.
+When("consulto o catálogo de tipos de carga em viewport de 360 pixels", () => {
+  cy.viewport(360, 800);
+  cy.get("[data-cy=cargo-catalog-panel]").scrollIntoView().should("be.visible");
+  cy.get("[data-cy=cargo-type-row]").should("have.length", 7);
+});
+
+Then("a página não tem rolagem horizontal", () => {
+  cy.document().should((doc) => {
+    const root = doc.documentElement;
+    expect(root.scrollWidth, "largura rolável da página").to.be.at.most(root.clientWidth);
+  });
+});
+
+Then("a tabela do catálogo continua rolável dentro do próprio contêiner", () => {
+  cy.get("[data-cy=cargo-catalog]").parent(".table-scroll").should(($scroll) => {
+    const scroll = $scroll[0];
+    expect(getComputedStyle(scroll).overflowX).to.eq("auto");
+    expect(scroll.scrollWidth, "tabela mais larga que o contêiner").to.be.greaterThan(scroll.clientWidth);
+  });
+});
