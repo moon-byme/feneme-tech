@@ -430,7 +430,7 @@ O workflow `.github/workflows/ci.yml` é executado em pushes para qualquer branc
 |---|---|
 | `Backend - Django checks and tests` | Instala dependências, sobe PostgreSQL no runner, executa `manage.py check` e a suíte de testes do Django |
 | `Frontend - build and tests` | Instala dependências e gera o build de produção (`tsc -b && vite build`); não há testes unitários de frontend configurados |
-| `E2E - Cucumber/Cypress (@smoke)` | Sobe backend e frontend integrados e executa os cenários `@smoke`, `@US-07` (comparação de trajetos), `@R1` (regressão da Sprint 1) e `@US-08` (Open-Meteo); publica relatório e capturas de falha como artefato |
+| `E2E - Cucumber/Cypress (@smoke)` | Sobe backend e frontend integrados e executa os cenários `@smoke`, `@US-07` (comparação de trajetos), `@US-18` (mapa das rotas, com Google simulado), `@R1` (regressão da Sprint 1) e `@US-08` (Open-Meteo); publica relatório e capturas de falha como artefato |
 | `Segurança - segredos fora do repositório` | Falha se houver chave do Google, chave privada, `.env` versionado ou URL de banco com senha |
 | `Deploy - homologação (Render)` | Só em push na `main` e só depois que todos os jobs acima passam: dispara o deploy no Render e espera `/api/health/` responder com o commit implantado |
 

@@ -100,6 +100,24 @@ h2 { font-size: 1.35rem; margin-bottom: 0; }
 .route-alternatives-list strong { font-size: .76rem; }
 .route-alternatives .assign-controls { align-items: flex-end; }
 .route-alternatives .message { margin-top: 8px; }
+/* US-18 (FT-120): mapa das rotas automáticas e lista ligada ao mapa. */
+.map-frame { position: relative; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: #eef3f0; }
+.map-canvas { width: 100%; height: clamp(260px, 42vh, 420px); }
+.map-loading { position: absolute; inset: 0 0 auto; height: clamp(260px, 42vh, 420px); display: grid; place-items: center; margin: 0; color: var(--muted); font-size: .85rem; }
+.map-frame figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 8px 11px; background: #fff; border-top: 1px solid var(--line); font-size: .78rem; color: var(--ink); }
+.map-pin { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #c5221f; color: #fff; font-size: .66rem; font-weight: 800; }
+.map-unavailable { display: grid; gap: 4px; margin: 0 0 10px; padding: 12px 14px; border: 1px dashed #cfdcd5; border-radius: 10px; background: #f8faf9; color: #46605a; font-size: .84rem; line-height: 1.5; }
+.route-hint { font-size: .78rem !important; }
+.automatic-route-list li { padding: 0; border-left: 5px solid transparent; transition: opacity .15s ease, box-shadow .15s ease; }
+.automatic-route-list li.is-active { box-shadow: 0 0 0 2px var(--green); }
+.automatic-route-list li.is-dimmed { opacity: .7; }
+.route-item-button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; height: 100%; padding: 9px 11px; background: transparent; color: var(--ink); font-weight: 400; font-size: .84rem; text-align: left; border-radius: 0 9px 9px 0; }
+.route-item-button:hover:not(:disabled) { background: #eef4f0; color: var(--ink); transform: none; }
+.route-item-button:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+.route-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.route-swatch { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: .74rem; font-weight: 800; }
+.route-flag { border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: .66rem; font-weight: 800; padding: 2px 7px; text-transform: uppercase; letter-spacing: .04em; }
+.route-roads { color: var(--muted); font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere; }
 .route-comparison-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
 .route-comparison-message { margin-top: 8px; color: #496357; background: #f0f5f2; border: 1px solid #dce8e1; }
 .route-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
