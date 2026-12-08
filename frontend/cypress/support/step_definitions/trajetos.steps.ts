@@ -1,6 +1,6 @@
 // FT-119: verifica que o cadastro/comparação manuais foram retirados
 // depois da integração da US-18 (FT-120).
-import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
+import { When, Then } from "@badeball/cypress-cucumber-preprocessor";
 
 function deliveryId(): Cypress.Chainable<number> {
   return cy.get("@qaDelivery").then((delivery: any) => Number(delivery.id));
