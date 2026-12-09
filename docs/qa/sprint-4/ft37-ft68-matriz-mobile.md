@@ -38,7 +38,7 @@ O cenário Cypress `mobile-status.feature` é um *Scenario Outline* com dez exem
 
 ### Execução automatizada (CI)
 - Pipeline da `main` após o merge da PR #65 (`d25bdb7`), job E2E - Cucumber/Cypress (@smoke): `mobile-status.feature` com 10 passing, 0 failing.
-- Run: [link do run do GitHub Actions]
+- Run: [46928840708](https://github.com/moon-byme/feneme-tech/actions/runs/46928840708), conforme registrado na FT-37 e na FT-68.
 
 ### Inspeção exploratória (QA)
 - Ambiente: local, Windows, Chrome [versão], DevTools modo Responsive 360 × 800; usuário `motorista_e2e`.
@@ -46,3 +46,7 @@ O cenário Cypress `mobile-status.feature` é um *Scenario Outline* com dez exem
 - Conferidos também descrição longa, caracteres especiais, lista com várias entregas, botões Atualizar e Sair.
 - Sem rolagem horizontal e sem controles ocultos em nenhum passo; nenhum defeito encontrado.
 - Evidências (capturas): anexadas na FT-37 e na FT-68.
+
+## Medição R3 da Q-14 (FT-82) — 09/12/2026
+
+Após as alterações de layout de FT-119, FT-120 e FT-129, os dez cenários foram verificados de novo na `main` (`3155818`): CI [run 48193126438](https://github.com/moon-byme/feneme-tech/actions/runs/48193126438) com `mobile-status.feature` 10/10 e inspeção exploratória em 360 × 800 com 10/10 cenários adequados. Detalhes e capturas em [`q14-ft82-uso-status-mobile.md`](q14-ft82-uso-status-mobile.md).
