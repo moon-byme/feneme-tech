@@ -83,7 +83,7 @@ A equipe ratificou as avaliações qualitativas da retrospectiva em 26/11. A rev
 | 7 | Manter a rastreabilidade do driver de segurança e revalidar novos fluxos quando estiverem disponíveis | José; QA por João | S4 para conferência do escopo existente; novo fluxo quando FT-57 estiver disponível na S5 | Evidências Q-06 existentes preservadas; nenhuma exposição indevida; não declarar verificação da US-09 antes de sua implementação | FT-33 / FT-57 |
 | 8 | Concluir a atualização da matriz/fixtures e formalizar defeitos e retestes | João (QA); acompanhamento de José | Durante S4, conforme integração do código | CT vinculados às issues, fixtures sanitizadas, bugs com severidade e reteste rastreável | FT-125 / FT-10 |
 | 9 | Acompanhar a dependência Google antes da integração de rotas e preservar o tratamento do risco residual | João (conta Google/QA) e Lethycia (DevOps); José monitora | Evidência antes da integração; testes funcionais após FT-118/FT-120 | Orçamento/alertas, acesso e cota comprovados; falhas/cache testados; risco R10 reavaliado na FT-8 | FT-115 / FT-116 / FT-121 |
-| 10 | Evoluir a medição de cobertura do pipeline, conforme escopo planejado | Lethycia (DevOps), com QA/PO | Sprint 5 | Universo, ferramenta e meta acordados antes de transformar percentual em bloqueio | FT-127 |
+| 10 | Automatizar a medição de cobertura do pipeline; manter coleta Q-08 na R3 | Lethycia (responsável atual da FT-127), com QA/PO da release | Sprint 6 / R4 (alinhado em 09/12; previsão original S5) | Universo, ferramenta e meta acordados antes de transformar percentual em bloqueio | FT-127 |
 
 ### 3.1. Ações que dependem de ratificação na Planning
 

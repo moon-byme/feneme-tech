@@ -141,8 +141,12 @@ As funcionalidades abaixo permanecem **planejadas, não implementadas**:
 | Funcionalidade | Jira | Sprint |
 | --- | --- | --- |
 | Comparação da exposição ao calor por rota, com destaque da menor | FT-57 (US-09) | 5 |
-| Registro da rota escolhida pelo Gestor | FT-122 (US-19) | 5 |
+| Registro da rota escolhida pelo Gestor | FT-122 (US-19) | 6 |
 | Comparação de horários de saída | FT-123 (US-20) | 6 |
+| Resumo completo da entrega, após o registro da escolha | FT-100 | 6 |
+| Acessibilidade de login, cadastro, mapa e comparação térmica | FT-101 | 5 |
+| Extensão de acessibilidade à escolha, resumo e horários | FT-130 | 6 |
+| Automação da cobertura do backend no CI | FT-127 | 6 |
 
 **Fluxo manual substituído (FT-119):** o cadastro e a comparação manual de trajetos (`RouteAlternative`, FT-46/FT-56) foram removidos da interface e da API. Os registros existentes, seus vínculos e datas foram preservados e arquivados; não são apagados.
 
