@@ -7,7 +7,7 @@ from weather.client import ForecastUnavailable, fetch_daily_forecast
 from catalog.models import City
 
 UNAVAILABLE_MESSAGE = (
-    "Previsão indisponível no momento. O cadastro e a comparação manual continuam disponíveis."
+    "Previsão indisponível no momento. As rotas automáticas continuam disponíveis."
 )
 FORECAST_NOTICE = "Previsão de temperatura ambiente; não é a temperatura medida da carga."
 

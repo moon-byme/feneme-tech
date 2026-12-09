@@ -9,7 +9,6 @@ import type {
   DriverOption,
   LoginResponse,
   ReferenceLocation,
-  RouteAlternative,
 } from "./types";
 
 const API_BASE =
@@ -114,16 +113,6 @@ export const api = {
   generateAutomaticRoutes(token: string, deliveryId: number) {
     return request<AutomaticRoutesResponse>(`/deliveries/${deliveryId}/automatic-routes/`, token, {
       method: "POST",
-    });
-  },
-  createRouteAlternative(
-    token: string,
-    deliveryId: number,
-    input: { distance_km: string; duration_minutes: string },
-  ) {
-    return request<RouteAlternative>(`/deliveries/${deliveryId}/route-alternatives/`, token, {
-      method: "POST",
-      body: JSON.stringify(input),
     });
   },
 };

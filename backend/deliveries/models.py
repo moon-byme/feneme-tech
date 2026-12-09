@@ -105,12 +105,11 @@ class DeliveryStatusHistory(models.Model):
 
 
 class RouteAlternative(models.Model):
-    """Alternativa de trajeto informada manualmente pelo Gestor (US-06 / FT-46).
+    """Registro histórico de alternativa manual, preservado e arquivado pela FT-119.
 
-    Não há cálculo de rota: distância e duração são estimativas digitadas.
+    O fluxo de criação/consulta pela API foi retirado; os dados permanecem no banco
+    e disponíveis na administração para preservar vínculos e histórico.
     """
-
-    MAX_PER_DELIVERY = 2
 
     delivery = models.ForeignKey(
         Delivery,

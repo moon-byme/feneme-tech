@@ -24,4 +24,4 @@ Funcionalidade: Consulta de previsão de temperatura
     E a Open-Meteo não responde ou retorna erro
     Quando o sistema tenta consultar os dados
     Então informa que a previsão está indisponível
-    E mantém disponíveis os fluxos de cadastro e comparação manual
+    E mantém disponíveis o cadastro e a geração automática de rotas

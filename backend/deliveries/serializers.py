@@ -1,11 +1,10 @@
 from datetime import timedelta
-from decimal import Decimal
 
 from django.utils import timezone
 from rest_framework import serializers
 from accounts.models import UserProfile
 from catalog.models import CargoType, City
-from deliveries.models import Delivery, DeliveryStatusHistory, RouteAlternative
+from deliveries.models import Delivery, DeliveryStatusHistory
 
 # US-14 (FT-113): origem e destino só por cidade da lista fechada.
 CITY_ERRORS = {
@@ -33,47 +32,6 @@ CARGO_TYPE_ERRORS = {
     "incorrect_type": "Tipo de carga inválido. Selecione um tipo do catálogo.",
 }
 
-# Limites de sanidade para valores digitados manualmente (US-06 / FT-46).
-MAX_DISTANCE_KM = Decimal("5000")
-MAX_DURATION_MINUTES = 7 * 24 * 60
-
-
-class RouteAlternativeSerializer(serializers.ModelSerializer):
-    distance_km = serializers.DecimalField(
-        max_digits=7,
-        decimal_places=2,
-        min_value=Decimal("0.01"),
-        max_value=MAX_DISTANCE_KM,
-        coerce_to_string=False,
-        error_messages={
-            "required": "Informe a distância estimada em km.",
-            "null": "Informe a distância estimada em km.",
-            "invalid": "Informe a distância como um número em km (ex.: 125,5).",
-            "min_value": "A distância deve ser maior que zero.",
-            "max_value": f"A distância deve ser de no máximo {MAX_DISTANCE_KM} km.",
-            "max_decimal_places": "Use no máximo duas casas decimais na distância.",
-            "max_digits": f"A distância deve ser de no máximo {MAX_DISTANCE_KM} km.",
-            "max_whole_digits": f"A distância deve ser de no máximo {MAX_DISTANCE_KM} km.",
-        },
-    )
-    duration_minutes = serializers.IntegerField(
-        min_value=1,
-        max_value=MAX_DURATION_MINUTES,
-        error_messages={
-            "required": "Informe a duração estimada em minutos.",
-            "null": "Informe a duração estimada em minutos.",
-            "invalid": "Informe a duração como um número inteiro de minutos.",
-            "min_value": "A duração deve ser de pelo menos 1 minuto.",
-            "max_value": f"A duração deve ser de no máximo {MAX_DURATION_MINUTES} minutos (7 dias).",
-        },
-    )
-
-    class Meta:
-        model = RouteAlternative
-        fields = ["id", "delivery", "distance_km", "duration_minutes", "created_at"]
-        read_only_fields = ["id", "delivery", "created_at"]
-
-
 class DeliverySerializer(serializers.ModelSerializer):
     assigned_driver_username = serializers.CharField(
         source="assigned_driver.username", read_only=True, default=None
@@ -81,7 +39,6 @@ class DeliverySerializer(serializers.ModelSerializer):
     created_by_username = serializers.CharField(
         source="created_by.username", read_only=True
     )
-    route_alternatives = RouteAlternativeSerializer(many=True, read_only=True)
     origin_city = serializers.PrimaryKeyRelatedField(
         queryset=City.objects.all(), error_messages=CITY_ERRORS["origin"],
     )
@@ -112,12 +69,12 @@ class DeliverySerializer(serializers.ModelSerializer):
             "needs_review", "cargo_description",
             "cargo_type", "cargo_type_name", "cargo_type_limit_c", "departure_at",
             "assigned_driver", "assigned_driver_username",
-            "created_by_username", "status", "route_alternatives",
+            "created_by_username", "status",
             "created_at", "updated_at",
         ]
         read_only_fields = [
             "id", "origin", "destination", "assigned_driver", "assigned_driver_username",
-            "created_by_username", "status", "route_alternatives",
+            "created_by_username", "status",
             "created_at", "updated_at",
         ]
 

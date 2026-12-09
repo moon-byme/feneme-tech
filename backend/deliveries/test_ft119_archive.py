@@ -1,17 +1,20 @@
+import importlib
+
 from django.contrib.auth import get_user_model
 from django.utils import timezone
+from rest_framework import status
 from rest_framework.test import APITestCase
 
 from accounts.models import UserProfile
 from deliveries.models import Delivery, RouteAlternative
 
 
-class LegacyRouteArchivePreparationTests(APITestCase):
-    """FT-119: o legado é preservado enquanto o mapa automático não está pronto."""
+class LegacyRouteCutoverTests(APITestCase):
+    """FT-119: endpoints manuais desligados e dados históricos preservados."""
 
     def setUp(self):
         User = get_user_model()
-        self.manager = User.objects.create_user(username="ft119_gestor")
+        self.manager = User.objects.create_user(username="ft119_cutover_gestor")
         self.manager.profile.role = UserProfile.Role.GESTOR
         self.manager.profile.save()
         self.delivery = Delivery.objects.create(
@@ -22,7 +25,17 @@ class LegacyRouteArchivePreparationTests(APITestCase):
         )
         self.client.force_authenticate(self.manager)
 
-    def test_archived_legacy_route_keeps_record_and_delivery_relationship(self):
+    def test_legacy_endpoints_are_not_registered(self):
+        url = f"/api/deliveries/{self.delivery.pk}/route-alternatives/"
+        get_response = self.client.get(url)
+        post_response = self.client.post(
+            url, {"distance_km": "190.00", "duration_minutes": 220}, format="json",
+        )
+        self.assertEqual(get_response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(post_response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertFalse(RouteAlternative.objects.exists())
+
+    def test_archived_records_remain_in_database_but_are_not_exposed_by_delivery_api(self):
         archived_at = timezone.now()
         alternative = RouteAlternative.objects.create(
             delivery=self.delivery,
@@ -33,33 +46,37 @@ class LegacyRouteArchivePreparationTests(APITestCase):
             archived_at=archived_at,
         )
 
+        detail = self.client.get(f"/api/deliveries/{self.delivery.pk}/")
+        self.assertEqual(detail.status_code, status.HTTP_200_OK)
+        self.assertNotIn("route_alternatives", detail.data)
+
         alternative.refresh_from_db()
         self.assertTrue(alternative.is_archived)
         self.assertEqual(alternative.archived_at, archived_at)
         self.assertEqual(alternative.delivery_id, self.delivery.pk)
-        self.assertEqual(RouteAlternative.objects.count(), 1)
+        self.assertTrue(RouteAlternative.objects.filter(pk=alternative.pk).exists())
 
-        listed = self.client.get(
-            f"/api/deliveries/{self.delivery.pk}/route-alternatives/"
+    def test_final_data_migration_archives_routes_created_during_transition(self):
+        alternative = RouteAlternative.objects.create(
+            delivery=self.delivery,
+            distance_km="190.00",
+            duration_minutes=220,
+            created_by=self.manager,
+            is_archived=False,
         )
-        self.assertEqual(listed.status_code, 200)
-        self.assertEqual([item["id"] for item in listed.data], [alternative.pk])
+        migration = importlib.import_module(
+            "deliveries.migrations.0008_finalizar_corte_trajetos_manuais"
+        )
 
-        detail = self.client.get(f"/api/deliveries/{self.delivery.pk}/")
-        self.assertEqual(detail.status_code, 200)
-        self.assertEqual(
-            [item["id"] for item in detail.data["route_alternatives"]],
-            [alternative.pk],
-        )
+        class HistoricalApps:
+            @staticmethod
+            def get_model(app_label, model_name):
+                if (app_label, model_name) != ("deliveries", "RouteAlternative"):
+                    raise LookupError((app_label, model_name))
+                return RouteAlternative
 
-    def test_manual_flow_remains_available_until_automatic_map_cutover(self):
-        response = self.client.post(
-            f"/api/deliveries/{self.delivery.pk}/route-alternatives/",
-            {"distance_km": "190.00", "duration_minutes": 220},
-            format="json",
-        )
-        self.assertEqual(response.status_code, 201, response.data)
-        self.assertEqual(self.delivery.route_alternatives.count(), 1)
-        created = self.delivery.route_alternatives.get()
-        self.assertFalse(created.is_archived)
-        self.assertIsNone(created.archived_at)
+        migration.archive_remaining_manual_routes(HistoricalApps(), None)
+        alternative.refresh_from_db()
+        self.assertTrue(alternative.is_archived)
+        self.assertIsNotNone(alternative.archived_at)
+        self.assertTrue(RouteAlternative.objects.filter(pk=alternative.pk).exists())

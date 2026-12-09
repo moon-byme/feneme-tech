@@ -17,14 +17,12 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from accounts.models import UserProfile
-from catalog.models import City
 from deliveries.models import Delivery
-from deliveries.test_support import cargo_and_departure
 
 PASSWORD = "SenhaSegura123!"
 FORECAST_URL = "/api/weather/forecast/"
 URLOPEN = "weather.client.urlopen"
-UNAVAILABLE = "Previsão indisponível no momento. O cadastro e a comparação manual continuam disponíveis."
+UNAVAILABLE = "Previsão indisponível no momento. As rotas automáticas continuam disponíveis."
 
 
 def open_meteo_payload(max_value=31.24, min_value=23.46, day="2026-11-10"):
@@ -167,8 +165,8 @@ class ForecastApiTests(APITestCase):
                     self.assertNotIn(leaked, body)
                     self.assertNotIn(leaked, log_text)
 
-    def test_ten_external_failure_scenarios_preserve_manual_flows(self):
-        """Q-13 / FT-32: 10 falhas simuladas não bloqueiam cadastro nem comparação manual."""
+    def test_ten_external_failures_do_not_change_delivery_status_or_history(self):
+        """Q-13 / FT-32: falhas meteorológicas não alteram entregas existentes."""
         self.login_as("gestor_ft47")
         failures = {
             "timeout": socket.timeout("timed out"),
@@ -183,9 +181,14 @@ class ForecastApiTests(APITestCase):
             "valor_nulo": FakeResponse(open_meteo_payload(max_value=None)),
         }
 
-        passed = 0
-        for index, (name, outcome) in enumerate(failures.items(), start=1):
+        for name, outcome in failures.items():
             with self.subTest(scenario=name):
+                delivery = Delivery.objects.create(
+                    origin="Campina Grande - PB",
+                    destination="João Pessoa - PB",
+                    cargo_description=f"Carga Q13 {name}",
+                    created_by=self.manager,
+                )
                 side_effect = outcome if isinstance(outcome, BaseException) else None
                 return_value = None if side_effect else outcome
                 with mock.patch(URLOPEN, side_effect=side_effect, return_value=return_value), \
@@ -194,45 +197,10 @@ class ForecastApiTests(APITestCase):
 
                 self.assertEqual(response.status_code, status.HTTP_503_SERVICE_UNAVAILABLE)
                 self.assertEqual(response.data, {"detail": UNAVAILABLE})
-
-                created = self.client.post(
-                    "/api/deliveries/",
-                    {
-                        "origin_city": City.objects.get(slug="campina-grande").id,
-                        "destination_city": City.objects.get(slug="joao-pessoa").id,
-                        "cargo_description": f"Carga Q13 {index}",
-                        **cargo_and_departure(),  # US-16 (FT-117)
-                    },
-                    format="json",
-                )
-                self.assertEqual(created.status_code, status.HTTP_201_CREATED, created.data)
-                # Duas alternativas manuais devem continuar registráveis e consultáveis
-                # para comparação mesmo quando a previsão externa falha.
-                for distance, duration in ((64, 55), (72, 61)):
-                    route = self.client.post(
-                        f"/api/deliveries/{created.data['id']}/route-alternatives/",
-                        {"distance_km": distance, "duration_minutes": duration},
-                        format="json",
-                    )
-                    self.assertEqual(route.status_code, status.HTTP_201_CREATED, route.data)
-
-                comparison = self.client.get(
-                    f"/api/deliveries/{created.data['id']}/route-alternatives/"
-                )
-                self.assertEqual(comparison.status_code, status.HTTP_200_OK, comparison.data)
-                self.assertEqual(len(comparison.data), 2)
-                self.assertEqual(
-                    [(float(item["distance_km"]), item["duration_minutes"]) for item in comparison.data],
-                    [(64.0, 55), (72.0, 61)],
-                )
-                passed += 1
-
-        self.assertEqual(passed, 10)
-        self.assertEqual(Delivery.objects.count(), 10)
-        self.assertEqual(
-            sum(delivery.route_alternatives.count() for delivery in Delivery.objects.all()),
-            20,
-        )
+                delivery.refresh_from_db()
+                self.assertEqual(delivery.status, Delivery.Status.PENDENTE)
+                self.assertFalse(delivery.status_history.exists())
+                self.assertFalse(delivery.route_alternatives.exists())
 
     # Permissões
     def test_motorista_cannot_query_forecast_or_locations(self):

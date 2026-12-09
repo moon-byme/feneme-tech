@@ -17,7 +17,7 @@ Se o Gestor receber “Não foi possível obter as rotas agora; tente novamente.
 - RN-04 consulta cidades oficiais dentro do limite de desvio, alternando lados, e para quando há três rotas válidas ou três chamadas adicionais. Quando não há três rotas válidas, mostra as que existem, sem inventar alternativas.
 - Cache por par ordenado de cidades/coordenadas/configuração: válido por menos de 24 horas; não reutiliza cache expirado. Consultas sequenciais válidas não chamam o provedor. Não há garantia de chamada única em requisições simultâneas. Verificar as condições de armazenamento/uso do provedor antes de uso em produção.
 - Falhas externas têm resposta sanitizada; há timeout por chamada e orçamento global de 8,5 s para as chamadas/seleção. O tempo real de ponta a ponta e a cobertura da FT-121 devem ser validados em ambiente controlado; a latência de DNS/transporte e banco pode exceder o orçamento. Sem cache válido, falha em chamada adicional também gera aviso de indisponibilidade.
-- A ação não altera o status nem o histórico da entrega. O componente de rotas automáticas é adicional: FT-119 retira o fluxo manual e FT-120 adiciona mapa.
+- A ação não altera o status nem o histórico da entrega. Após a FT-120, a FT-119 retirou o cadastro/comparação manuais da interface e da API. `RouteAlternative` e seus registros foram mantidos no banco apenas como histórico arquivado; a administração permite consulta dos registros, sem reativar o fluxo de escrita.
 
 ## Testes
 
