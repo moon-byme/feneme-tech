@@ -130,7 +130,7 @@ Execução, decisões e evidências da FT-48: [PR #41](https://github.com/moon-b
 ### Geração automática de rotas — FT-118 / US-17
 
 - O Gestor solicita até três rotas distintas para as cidades da entrega; distância, duração, rodovias e polilinha são retornadas pelo backend.
-- Configuração e testes: [rotas automáticas (FT-118)](docs/devops/rotas-automaticas.md). O mapa das rotas foi integrado pela FT-120. O fluxo manual foi retirado na FT-119; os registros históricos permanecem arquivados no banco e acessíveis pela administração.
+- Configuração e testes: [rotas automáticas (FT-118)](docs/devops/rotas-automaticas.md). O isolamento de transporte, cache e falhas está descrito na [matriz da FT-121](docs/devops/ft-121-confiabilidade-routes.md). O mapa das rotas foi integrado pela FT-120. O fluxo manual foi retirado na FT-119; os registros históricos permanecem arquivados no banco e acessíveis pela administração.
 
 ## Funcionalidades previstas ou ainda não disponíveis
 
