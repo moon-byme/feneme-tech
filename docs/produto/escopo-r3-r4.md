@@ -108,7 +108,7 @@ Todos os parâmetros ficam em `settings`, para o PO calibrar sem mudar a lógica
 | RN-06 Rotas insuficientes | Mostra as rotas existentes com o aviso "foram encontradas apenas N rotas significativamente diferentes" | — |
 | RN-07 Cache | Reaproveita as rotas do par origem–destino; a temperatura é sempre recalculada | 24 h |
 | RN-08 Amostragem térmica | Pontos ao longo da rota; horário de passagem proporcional à distância percorrida | a cada 10 km, no máximo 60 pontos |
-| RN-09 Horizonte | Saída entre agora + 1 h e hoje + 5 dias; chegada dentro dos 7 dias de previsão horária | — |
+| RN-09 Horizonte | Saída entre agora + 1 h e agora + 5 dias (120 h corridas, limites inclusivos); chegada dentro dos 7 dias de previsão horária | — |
 | RN-10 Indicadores e destaque | Máxima, média ponderada, minutos acima do limite e grau-hora; selo na menor exposição | empate (< 0,5 grau-hora) → menor tempo; nenhuma rota acima do limite → menor média |
 
 **Grau-hora** = soma de (temperatura − limite) × tempo, só nos trechos acima do limite. Um trecho a 31 °C durante 30 minutos, com limite de 28 °C, soma (31 − 28) × 0,5 = 1,5 grau-hora.
@@ -136,3 +136,12 @@ FT-93 (editar entrega), FT-94 (filtros), FT-95 (trocar senha), FT-97 (limitar te
 - [Spikes das rotas e da comparação térmica](spikes-rotas-google.md)
 - [Gestão do projeto Google Cloud e das chaves](../devops/google-maps-platform.md)
 - Jira: [FT-112](https://feneme.atlassian.net/browse/FT-112) (registro da mudança), [FT-50](https://feneme.atlassian.net/browse/FT-50) (plano de releases)
+
+## Alinhamento documental da Sprint 4 — 09/12/2026
+
+- **RN-09 / FT-117:** a saída aceita fica entre o instante da validação + 1 hora e esse mesmo instante + 120 horas corridas, com limites inclusivos e apresentação no fuso America/Sao_Paulo. API, formulário e testes já usam essa regra; a redação foi explicitada sem alterar o comportamento.
+- **Plano de Riscos / FT-8:** mapas e geração automática de rotas fazem parte do escopo da R3 desde FT-112. Permanecem fora o rastreamento GPS em tempo real, sensores/temperatura medida da carga, refrigeração e novos perfis. Os riscos e avaliações iniciais ficam preservados.
+- **FT-32 / Open-Meteo:** após a retirada do fluxo manual pela FT-119, falhas de previsão devem preservar cadastro, consulta, status/histórico e rotas automáticas. A falha do Google é avaliada separadamente na FT-121. Após a FT-57, previsão ausente exige rotas sem indicadores e sem destaque térmico, com aviso. A medição 10/10 do fluxo manual na R2 é histórica; não equivale à validação da comparação térmica da S5.
+- **FT-121:** a integração do isolamento de transporte e sua validação estão descritas na [matriz de confiabilidade](../devops/ft-121-confiabilidade-routes.md).
+
+Este alinhamento foi solicitado na revisão do projeto e não registra aceite de outras pessoas nem resultados futuros de QA.
