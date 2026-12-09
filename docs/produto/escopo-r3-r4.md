@@ -27,6 +27,8 @@ Na Sprint Review da Sprint 2 (12/11/2026), a professora pediu:
 | Decisão | O sistema indica a rota de menor exposição; quem escolhe é o Gestor, e a escolha fica registrada. |
 | Temperatura | É previsão do ambiente, nunca temperatura medida da carga. A tela deve dizer isso. |
 
+> **Alinhamento de 09/12/2026:** a S5 entrega comparação térmica e explicação dos indicadores; o registro persistido da escolha (FT-122), o resumo completo (FT-100) e a comparação de horários (FT-123) ficam na S6. A acessibilidade foi dividida entre FT-101 (S5) e FT-130 (S6). A automação de cobertura FT-127 fica na S6, preservando a coleta de Q-08 da R3. [Registro das dependências e destinos](../sprints/sprint-5/alinhamento-sprints-5-6.md).
+
 ## Novas funcionalidades
 
 | Funcionalidade | O que o usuário faz | Jira | Sprint |
@@ -37,7 +39,7 @@ Na Sprint Review da Sprint 2 (12/11/2026), a professora pediu:
 | Rotas automáticas | Sistema gera até 3 rotas distintas (km, minutos, rodovias) | [FT-118](https://feneme.atlassian.net/browse/FT-118) (US-17) | S4 |
 | Mapa das rotas | Gestor vê as rotas desenhadas no mapa | [FT-120](https://feneme.atlassian.net/browse/FT-120) (US-18) | S4 |
 | Comparação térmica | Sistema calcula indicadores por rota e destaca a de menor exposição | [FT-57](https://feneme.atlassian.net/browse/FT-57) (US-09, reescrita) | S5 |
-| Registro da escolha | Gestor escolhe a rota; o sistema guarda os indicadores daquele momento | [FT-122](https://feneme.atlassian.net/browse/FT-122) (US-19) | S5 |
+| Registro da escolha | Gestor escolhe a rota; o sistema guarda os indicadores daquele momento | [FT-122](https://feneme.atlassian.net/browse/FT-122) (US-19) | S6 |
 | Comparar horários de saída | Sistema simula 8 saídas e destaca o melhor horário | [FT-123](https://feneme.atlassian.net/browse/FT-123) (US-20) | S6 |
 
 Itens de apoio: remoção do cadastro manual de trajetos ([FT-119](https://feneme.atlassian.net/browse/FT-119)), configuração do projeto Google ([FT-115](https://feneme.atlassian.net/browse/FT-115)), driver DA-CON-JP-02 ([FT-121](https://feneme.atlassian.net/browse/FT-121)) e risco R10 ([FT-116](https://feneme.atlassian.net/browse/FT-116)).
