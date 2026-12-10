@@ -52,3 +52,5 @@ O fundamento da ordem é entregar a comparação térmica antes da persistência
 Conferência atualizada em 10/12: [avaliação e pendências](avaliacao-review-s4.md), [métricas calculadas a partir do GitHub](metricas-github-sprint-4.md), [burndown](burndown-integracao-github.svg), [velocity](velocity-integracao-github.svg), [backlog priorizado](backlog-po-review.md) e [conferência individual/aceite das três US](aceite-po-sprint-4.md).
 
 Baseline Jira atual: 15/15 itens, 46/46 SP concluídos; com os dois bugs adicionais, 17/17 e 48/48 SP. O recorte GitHub tem 11 itens/39 SP e não substitui o total Jira. Revisão pré-merge no head final: 18/18 PRs; CI push main: 18/18 em sucesso no período observado. As atas estão com o SM; as quatro fontes oficiais de DoD, qualidade, riscos e testes serão atualizadas diretamente pela PO, conforme sua orientação de 10/12.
+
+A melhoria observada na E10/Q-14 foi refinada e cadastrada em [FT-132](https://feneme.atlassian.net/browse/FT-132), com prioridade baixa, fora de sprint e sem estimativa atribuída pela PO.

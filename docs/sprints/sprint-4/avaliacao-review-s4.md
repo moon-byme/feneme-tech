@@ -77,7 +77,7 @@ A tabela confere evidências, sem editar a planilha oficial nem substituir a ava
 - **Mapa:** Google real em desktop e evidência prévia com mocks em 360 px; a distinção está no aceite e foi autorizada pela PO.
 - **Cobertura Q-08:** testes aprovados não dão percentual de linhas; FT-127 automatizará na S6. A medição atual, se apresentada, precisa de ferramenta/escopo/resultado próprios.
 - **Comparação térmica:** não implementada no incremento S4; é FT-57/S5. A feature antiga de recomendação não representa a nova regra.
-- **Conflito de status E10:** estado visual permanece antigo até Atualizar; decisão de produto e encaminhamento de melhoria no backlog-po-review.md, sem afetar o 10/10 de layout.
+- **Conflito de status E10:** estado visual permanece antigo até Atualizar; melhoria [FT-132](https://feneme.atlassian.net/browse/FT-132) criada no backlog com critérios verificáveis, sem afetar o 10/10 de layout.
 
 ## Pendências futuras do produto — não são faltas da entrega S4
 
@@ -140,3 +140,7 @@ As subtarefas antigas em aberto podem já ter execução descrita em outros regi
 | Revisor independente / autor de cada PR | Revisão e CI de #83/#84 antes do merge; depois conferir run/deploy final da main |
 
 Não há nota atribuída pela assistente. O parecer da professora, a presença nos eventos e aprovações de outras pessoas só podem ser registrados quando ocorrerem.
+
+## Adição ao backlog após o corte quantitativo
+
+Em 10/12 às 07h34 BRT, a PO cadastrou por delegação a [FT-132](https://feneme.atlassian.net/browse/FT-132), melhoria do cartão após conflito de status entre sessões observada na E10/Q-14. Prioridade baixa, sem sprint, estimativa ou responsável atribuídos. Não altera os 46 SP do baseline ou a medição de layout 10/10. A FT-131, criada durante a conferência com o título “Bug”, é do tipo **Epic**, sem descrição; não foi contada como defeito crítico nem modificada.

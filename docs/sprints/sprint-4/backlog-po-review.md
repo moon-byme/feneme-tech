@@ -38,7 +38,7 @@ Para a S5, substituir `recomendacao.feature` antiga; explicitar seleção `@R3` 
 1. O incremento S4 permite cadastrar carga/saída e consultar rotas reais no mapa; resultado por US no [aceite](aceite-po-sprint-4.md).
 2. Selo térmico e cálculo por rota ainda pertencem à S5. No estado atual, não apresentar o produto como calculando exposição térmica ao longo de toda a rota.
 3. Seleção visual no mapa não persiste a escolha do Gestor; essa entrega permanece na FT-122/S6.
-4. **Observação E10 da Q-14:** após conflito de status entre sessões, o cartão só atualiza após Atualizar. Decisão do PO: encaminhar como melhoria de sincronização da US-11, sem tratar como falha da medição mobile 10/10. Reteste esperado: conflito apresenta aviso e atualiza o estado/ação disponível. Refinar com QA na próxima Planning; não foi criado bug sem nova reprodução ou estimativa coletiva.
+4. **Observação E10 da Q-14:** após conflito de status entre sessões, o cartão só atualiza após Atualizar. Decisão do PO: encaminhar como melhoria de sincronização da US-11, sem tratar como falha da medição mobile 10/10. Reteste esperado: conflito apresenta aviso e atualiza o estado/ação disponível. A melhoria foi cadastrada como [FT-132](https://feneme.atlassian.net/browse/FT-132), prioridade baixa, sem sprint, responsável ou estimativa presumidos, com critérios de concorrência, recarga do cartão, falha de sincronização e regressão mobile. Refinar com QA na próxima Planning.
 5. Reavaliações de risco, valores e lançamentos oficiais serão feitos diretamente pela PO. O registro R10 P3/S4=12 e a decisão de orçamento dispensado em 02/12 já existem; a integração da FT-121 foi resolvida pela #79. Não repetir como pendência de implementação.
 
 ## Complemento após as atas
