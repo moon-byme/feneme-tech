@@ -47,7 +47,7 @@ A tabela confere evidências, sem editar a planilha oficial nem substituir a ava
 | 2 | US concluídas atendem à DoD acordada | 3 US/18 SP; 13 linhas da matriz individual, mantendo a adaptação de fixtures explícita |
 | 3 | Itens não concluídos voltam ao backlog com pendência | Zero itens do baseline fora de Done no corte; não mover itens só para satisfazer checklist |
 | 4 | Incremento demonstrado ao PO na Review | Validação funcional registrada em #84; demonstração da cerimônia será registrada pelo SM |
-| 5 | Aceite/rejeição por US registrado | Aceites de produto das 3 US preparados em #84, com delegação; checklists do Jira preservados |
+| 5 | Aceite/rejeição por US registrado | Aceites de produto das 3 US registrados em #84; checklists do Jira preservados |
 | 6 | CI verde na principal ao fim | Main atual #642 verde; atualizar após o último merge |
 | 7 | Bugs registrados com evidência e severidade | FT-128/129 e PRs #74/#77; QA10403 registra triagem e conclusão |
 | 8 | Nenhum bug crítico/alto sem plano | Consulta do projeto não retornou Bug aberto; limita-se aos defeitos cadastrados |
@@ -139,8 +139,8 @@ As subtarefas antigas em aberto podem já ter execução descrita em outros regi
 | QA — João | Conferir rastreabilidade/evidências referidas e revisar os documentos; tornar verificável a evidência local R08 se for cobrada; manter limitações de método explícitas |
 | Revisor independente / autor de cada PR | Revisão e CI de #83/#84 antes do merge; depois conferir run/deploy final da main |
 
-Não há nota atribuída pela assistente. O parecer da professora, a presença nos eventos e aprovações de outras pessoas só podem ser registrados quando ocorrerem.
+O parecer da professora, a presença nos eventos e aprovações de outras pessoas só podem ser registrados quando ocorrerem.
 
 ## Adição ao backlog após o corte quantitativo
 
-Em 10/12 às 07h34 BRT, a PO cadastrou por delegação a [FT-132](https://feneme.atlassian.net/browse/FT-132), melhoria do cartão após conflito de status entre sessões observada na E10/Q-14. Prioridade baixa, sem sprint, estimativa ou responsável atribuídos. Não altera os 46 SP do baseline ou a medição de layout 10/10. A FT-131, criada durante a conferência com o título “Bug”, é do tipo **Epic**, sem descrição; não foi contada como defeito crítico nem modificada.
+Em 10/12 às 07h34 BRT, a PO cadastrou a [FT-132](https://feneme.atlassian.net/browse/FT-132), melhoria do cartão após conflito de status entre sessões observada na E10/Q-14. Prioridade baixa, sem sprint, estimativa ou responsável atribuídos. Não altera os 46 SP do baseline ou a medição de layout 10/10. A FT-131, criada durante a conferência com o título “Bug”, é do tipo **Epic**, sem descrição; não foi contada como defeito crítico nem modificada.

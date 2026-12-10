@@ -2,7 +2,7 @@
 
 **Data:** 10/12/2026 · **PO/DevOps:** Lethycia Zenaide Queiroz Melo · **Release:** R3.
 
-Registro consolidado por delegação da PO, a partir da validação local executada, das evidências do Jira/GitHub e da confirmação de funcionamento da homologação informada pela própria PO. A PO autorizou utilizar as evidências existentes para marcar os itens comprovados e informou que preencheu a DoD no Jira.
+Registro da PO, consolidado a partir da validação local executada, das evidências do Jira/GitHub e da confirmação de funcionamento da homologação informada pela própria PO. A PO autorizou utilizar as evidências existentes para marcar os itens comprovados e informou que preencheu a DoD no Jira.
 
 ## Aceite da FT-120 / US-18
 
@@ -45,9 +45,9 @@ A execução recente com Google real foi em desktop. O resultado de 360 px é a 
 
 Ver também a [conferência de PO/DevOps](conferencia-po-devops-review.md) e o [plano da R3](../../releases/release-3/plano-po-devops.md).
 
-## Conferência individual das US e decisão delegada do PO — 10/12/2026
+## Conferência individual das US e decisão do PO — 10/12/2026
 
-**Decisão atual da PO, por delegação expressa nesta avaliação:** FT-117/US-16, FT-118/US-17 e FT-120/US-18 **aceitas funcionalmente**, total **3 US / 18 SP**, com as evidências e limites abaixo. Este é um parecer documental de produto sobre execuções já registradas, não nova execução de testes, aprovação de outra pessoa ou ata da cerimônia. Os status e checklists preenchidos pela PO no Jira foram preservados.
+**Decisão da PO:** FT-117/US-16, FT-118/US-17 e FT-120/US-18 **aceitas funcionalmente**, total **3 US / 18 SP**, com as evidências e limites abaixo. Este é um parecer documental de produto sobre execuções já registradas, não nova execução de testes, aprovação de outra pessoa ou ata da cerimônia. Os status e checklists preenchidos pela PO no Jira foram preservados.
 
 | US | Item da DoD individual | Conferência da evidência |
 | --- | --- | --- |

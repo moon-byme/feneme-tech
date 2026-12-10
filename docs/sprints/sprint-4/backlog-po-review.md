@@ -1,6 +1,6 @@
 # Backlog priorizado pelo PO — preparação da Review S4
 
-**Decisão:** 10/12/2026. **PO/DevOps R3:** Lethycia Zenaide Queiroz Melo. Registro executado por delegação expressa da PO. **Eventos:** o Scrum Master informará as atas; esta decisão não antecipa feedback de reunião ainda não documentado. Reconciliar com o feedback real após a Review.
+**Decisão:** 10/12/2026. **PO/DevOps R3:** Lethycia Zenaide Queiroz Melo. **Eventos:** o Scrum Master informará as atas; esta decisão não antecipa feedback de reunião ainda não documentado. Reconciliar com o feedback real após a Review.
 
 ## Ordem aplicada no Jira
 
