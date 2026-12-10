@@ -1,5 +1,7 @@
 # Pendências por integrante para a apresentação de 01/12
 
+> Registro posterior do PO em 10/12: [conferência consolidada](conferencia-po-devops-review.md), [aceite funcional da FT-120](aceite-po-sprint-4.md) e [validação de rotas/mapa](roteiro-validacao-mapa-real.md). O quadro abaixo preserva o contexto histórico da Planning.
+
 **Conferência:** 30/11/2026. **Sprint 4:** 01 a 10/12. Este quadro trata da preparação exigida para a Planning e dos encaminhamentos da sprint. Código e medições previstos para os dez dias não precisam estar concluídos antes da Planning.
 
 ## Exigências da professora

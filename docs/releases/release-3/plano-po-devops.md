@@ -108,3 +108,7 @@ Os documentos históricos da R1/R2 não são reescritos para parecerem entregas 
 Antes do fechamento, preencher: versão/tag acordada; commit exato e CI; funcionalidades aceitas e valor ao Gestor/Motorista; correções; migrações e compatibilidade; limitações; URL de homologação; pendências e destino.
 
 A tag e a GitHub Release da R3 só devem ser criadas depois da Review, dos aceites aplicáveis, da DoD e da validação do commit final. Não foi publicada uma R3 antecipada.
+
+## Registro funcional do PO da Sprint 4 — 10/12/2026
+
+O [registro funcional e aceite](../../sprints/sprint-4/aceite-po-sprint-4.md), a [conferência de PO/DevOps](../../sprints/sprint-4/conferencia-po-devops-review.md) e a [validação do mapa](../../sprints/sprint-4/roteiro-validacao-mapa-real.md) consolidam as evidências da Sprint 4. A FT-120 foi aceita com mapa real em desktop e evidência anterior com mocks em 360 px. A PO confirmou o funcionamento da homologação e informou o preenchimento da DoD no Jira. A organização do produto permanece alinhada à PR #80: comparação térmica na S5 e registro da escolha/resumo na sequência da S6.
