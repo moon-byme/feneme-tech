@@ -29,7 +29,7 @@
 | FT-117 — tipo de carga e saída | PR #73 / main 10bb9e57 | Preencher | Preencher |
 | FT-118 — rotas automáticas | PR #68 / main 5fb80e42 | Preencher | Preencher |
 | FT-120 — mapa | PR #76 / main 4921b4c6 | Preencher | Preencher |
-| FT-121 — resiliência Google | PR #69 (base feature, não main no corte) | Demonstrar somente se branch/ambiente confirmado | Registrar limitação |
+| FT-121 — resiliência Google | PR #79 / main `650086cd4af5` | Demonstrar tratamento de falhas e continuidade, se executado | QA registrou o tratamento; preencher o resultado observado na reunião |
 | FT-119 — retirada fluxo manual | PR #78 / main 31558184 | Preencher | QA marcou FT-119 concluída; registrar demonstração real |
 | FT-37/FT-68 — mobile 360 px | PRs #65/#72 | Preencher | 10/10 cenários reportados; registrar feedback |
 | FT-67 — R08 | PR #75 | Apresentar medição 4/5 | Registrar reavaliação do risco |
@@ -48,12 +48,12 @@
 
 - Baseline: 15 itens / 46 SP.
 - Baseline aprovado: 15 itens / 46 SP.
-- Acompanhamento mais recente informado antes da cerimônia: 14/15 itens e 44/46 SP em Done no Jira; FT-126 (2 SP) permanece pendente no baseline.
-- Integração comprovada em main no corte anterior: 42/46 SP; FT-125 foi entregue no Google Doc oficial, não por PR na main. Atualizar o corte e validar PRs/commits antes de apresentar percentual final.
+- Corte atual do Jira informado pela PO: 15/15 itens e 46/46 SP concluídos no baseline (100%); FT-126 está concluída. Com FT-128 e FT-129, bugs adicionais fora do baseline e com 1 SP cada, o escopo atual registra 17/17 itens e 48/48 SP.
+- Métrica GitHub atual: 39 SP / 11 itens no recorte de integração comprovada em `main`. Os 7 SP fora dessa curva são FT-115 (2), FT-116 (1), FT-125 (2) e FT-126 (2); FT-125 foi entregue no Google Doc oficial. Não comparar esse recorte técnico com os 46 SP concluídos por status no Jira.
 - FT-121 foi integrada à main pela PR #79; corrigir qualquer registro antigo que ainda a trate como pendente de integração.
 - FT-128 e FT-129 são bugs adicionais fora do baseline; ambas foram concluídas.
-- QA reportou 14/14 CT aprovados (CT-33–42 e CT-49–52), 43/43 testes backend, Q-14 10/10 e regressões CI verdes; plano de teste v2.7 revisado.
-- DoD/aceite do PO: não presumir pelo status; confirmar decisão por US e conferir a planilha atualizada.
+- QA reportou 14/14 CT aprovados (CT-33–42 e CT-49–52), 43/43 testes backend focados, Q-14 10/10 e plano de teste v2.7 revisado. No recorte GitHub, foram apuradas 18/18 PRs com aprovação independente pré-merge e 18/18 execuções de CI de push na `main` com sucesso; CI #642 também aprovado.
+- A PO registrou aceite funcional das três US (FT-117, FT-118 e FT-120), total de 3 US / 18 SP, e conferiu suas DoD individuais. Não estender esse aceite às demais tarefas; a planilha oficial permanece sob atualização da PO.
 - Burndown/velocity nativos Jira: anexar captura/exportação no corte final.
 
 ## 6. Decisões de backlog e encaminhamentos
