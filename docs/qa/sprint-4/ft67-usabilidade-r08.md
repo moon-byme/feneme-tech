@@ -48,7 +48,7 @@ O condutor lê o cartão em voz alta (ou o envia por escrito), responde só a d�
 
 ## 5. Ficha de coleta
 
-Data: 04/12/2026 (18h10–18h55) · Ambiente: Homologação (Render) · Commit: `[inserir hash de /api/health/]` · Condutor: `QA` · Observador: `PO/DevOps`
+Data: 04/12/2026 (18h10–18h55) · Ambiente: Homologação (Render) · Commit: `COLE_O_HASH_AQUI` (deploy ativo no Render durante a medição) · Condutor: `QA` · Observador: `PO/DevOps`
 
 | Participante | Concluiu corretamente? | Sem ajuda? | Tempo (mm:ss) | Sucesso? | Observações (erros, hesitações, campo com dificuldade) |
 | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Data: 04/12/2026 (18h10–18h55) · Ambiente: Homologação (Render) · Commit: 
 
 **Resultado:** 4/5 sucessos · Meta (≥ 4/5): ☑ atingida ☐ não atingida · Forma de cronometragem: ☑ gravação ☐ cronômetro
 
-**Evidências das gravações:** gravações de tela (com relógio do sistema visível, sem rosto/áudio) salvas localmente na pasta `evidencias-ft67-04-12` (`P1.mp4` a `P5.mp4`).
+**Evidências das gravações:** gravações de tela (com relógio do sistema visível, sem rosto/áudio) disponíveis em [evidencias-ft67-04-12](evidencias-ft67-04-12/) (`P1.mp4` a `P5.mp4`).
 
 ## 6. Depois da medição
 
