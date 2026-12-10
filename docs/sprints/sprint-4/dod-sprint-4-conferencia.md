@@ -1,5 +1,8 @@
 # Conferência da Definition of Done — Sprint 4
 
+> **Nota de atualização — 10/12/2026:** este documento preserva o corte histórico de 09/12. A integração da FT-121 foi comprovada pela PR #79; os 15 itens / 46 SP do baseline estão concluídos no Jira no corte atual. Consulte a [avaliação atualizada](avaliacao-review-s4.md), as [métricas do GitHub](metricas-github-sprint-4.md), o [aceite individual das US](aceite-po-sprint-4.md) e a [priorização do PO](backlog-po-review.md). As atas estão sendo registradas pelo SM; as fontes oficiais de DoD, qualidade, riscos e testes serão atualizadas diretamente pela PO. Os resultados históricos abaixo não foram reescritos.
+
+
 **Data do corte:** 09/12/2026. **SM:** José Araújo Agra Neto. **QA:** João Paulo de Araujo. **PO/DevOps:** Lethycia Zenaide Queiroz Melo.
 
 A DoD coletiva vigente já foi aprovada; esta conferência não reabre sua aprovação. A planilha oficial não foi anexada a esta revisão e não foi localizada na biblioteca acessível. Esta matriz usa os 25 critérios transcritos na ata da Planning 4 e deve ser reconciliada com a planilha oficial antes do fechamento.
