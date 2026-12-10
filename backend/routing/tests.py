@@ -150,10 +150,19 @@ class RoutesIntegrationTests(APITestCase):
         response = self.client.post(self.url)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.data["routes"]), 1)
-        self.assertIn("apenas 1", response.data["notice"])
+        self.assertEqual(response.data["notice"],
+                         "Foi encontrada apenas 1 rota significativamente diferente.")
         self.assertEqual(fetch.call_count, 4)
         self.assertIsNone(fetch.call_args_list[0].kwargs["via"])
         self.assertTrue(all(c.kwargs["via"] is not None for c in fetch.call_args_list[1:]))
+        cached = RouteCache.objects.get()
+        cached.payload["notice"] = "Foram encontradas apenas 1 rotas significativamente diferentes."
+        cached.save(update_fields=["payload"])
+        response = self.client.post(self.url)
+        self.assertTrue(response.data["cached"])
+        self.assertEqual(response.data["notice"],
+                         "Foi encontrada apenas 1 rota significativamente diferente.")
+        self.assertEqual(fetch.call_count, 4)
 
     @patch("routing.service.compute_routes")
     def test_cache_expires_exactly_at_24_hours(self, fetch):

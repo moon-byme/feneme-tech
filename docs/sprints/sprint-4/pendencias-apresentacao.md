@@ -121,6 +121,6 @@ Mensagem pronta para o grupo, não enviada automaticamente:
 
 ## O que permanece para a execução e o fechamento
 
-PR por alteração de código, revisão por outro integrante, CI verde, board atualizado, bugs no modelo e impedimentos acompanhados são práticas durante a sprint. Resultados da DoD, QA, aceites, release notes R3, tag e relatório final devem refletir o incremento realmente entregue até o fechamento da R3. A evolução do pipeline está planejada na FT-127/S5.
+PR por alteração de código, revisão por outro integrante, CI verde, board atualizado, bugs no modelo e impedimentos acompanhados são práticas durante a sprint. Resultados da DoD, QA, aceites, release notes R3, tag e relatório final devem refletir o incremento realmente entregue até o fechamento da R3. A previsão original era FT-127/S5; o alinhamento de 09/12/2026 mantém a automação na FT-127/S6/R4. A medição de qualidade Q-08 da R3 continua necessária em FT-76/FT-9.
 
 **Situação honesta:** a preparação delegada de PO/DevOps foi adiantada e publicada em PR. Evidência do console Google, atualização/revisão de QA, revisão independente e registros da cerimônia dependem das pessoas indicadas; não foram declarados concluídos.

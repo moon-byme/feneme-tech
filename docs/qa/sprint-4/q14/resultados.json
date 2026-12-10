@@ -1,0 +1,130 @@
+{
+  "viewport": "360x800",
+  "navegador": "Chromium 158.0.8127.107 (Playwright)",
+  "cenarios": [
+    {
+      "id": "E01a",
+      "cenario": "Tela de login em 360 px",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 1,
+      "fora_do_viewport": [],
+      "observacao": "Campos e botão Entrar visíveis antes da autenticação.",
+      "aprovado": true,
+      "captura": "capturas/q14-E01a.png"
+    },
+    {
+      "id": "E01",
+      "cenario": "Área do Motorista sem entregas (estado vazio)",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 3,
+      "fora_do_viewport": [],
+      "observacao": "Cabeçalho com papel, usuário e Sair; botão Atualizar e estado vazio visíveis.",
+      "aprovado": true,
+      "captura": "capturas/q14-E01.png"
+    },
+    {
+      "id": "E02",
+      "cenario": "Lista com seis entregas em estados diferentes",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 20,
+      "fora_do_viewport": [],
+      "observacao": "Botão Atualizar recarrega a lista; contador, cartões, chips de status e botões dentro do viewport.",
+      "aprovado": true,
+      "captura": "capturas/q14-E02.png"
+    },
+    {
+      "id": "E03",
+      "cenario": "Entrega Pendente exibe 'Iniciar transporte' habilitado",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 20,
+      "fora_do_viewport": [],
+      "observacao": "Controle visível e acionável.",
+      "aprovado": true,
+      "captura": "capturas/q14-E03.png"
+    },
+    {
+      "id": "E04",
+      "cenario": "Transição Pendente → Em transporte pelo botão",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 21,
+      "fora_do_viewport": [],
+      "observacao": "Mensagem de sucesso no cartão: 'Status atualizado para Em transporte.'.",
+      "aprovado": true,
+      "captura": "capturas/q14-E04.png"
+    },
+    {
+      "id": "E05",
+      "cenario": "Transição Em transporte → Entregue; 'Entrega finalizada' desabilitado",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 21,
+      "fora_do_viewport": [],
+      "observacao": "Estado final sem controle acionável, conforme regra da US-11.",
+      "aprovado": true,
+      "captura": "capturas/q14-E05.png"
+    },
+    {
+      "id": "E06",
+      "cenario": "Entrega Em transporte exibe 'Confirmar entrega'",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 21,
+      "fora_do_viewport": [],
+      "observacao": "Controle visível e habilitado.",
+      "aprovado": true,
+      "captura": "capturas/q14-E06.png"
+    },
+    {
+      "id": "E07",
+      "cenario": "Descrição longa (cerca de 230 caracteres)",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 21,
+      "fora_do_viewport": [],
+      "observacao": "Texto quebra dentro do cartão; botão permanece visível.",
+      "aprovado": true,
+      "captura": "capturas/q14-E07.png"
+    },
+    {
+      "id": "E08",
+      "cenario": "Identificação extensa sem espaços",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 21,
+      "fora_do_viewport": [],
+      "observacao": "Quebra forçada (break-anywhere) evita estouro lateral.",
+      "aprovado": true,
+      "captura": "capturas/q14-E08.png"
+    },
+    {
+      "id": "E09",
+      "cenario": "Acentos, símbolos, aspas e sinais < >",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 21,
+      "fora_do_viewport": [],
+      "observacao": "Texto exibido literalmente, sem quebrar o layout.",
+      "aprovado": true,
+      "captura": "capturas/q14-E09.png"
+    },
+    {
+      "id": "E10",
+      "cenario": "Erro de transição exibido em 360 px (status alterado em outra sessão)",
+      "doc_scrollWidth": 360,
+      "body_scrollWidth": 360,
+      "controles_medidos": 22,
+      "fora_do_viewport": [],
+      "observacao": "Alerta no cartão: 'Transição não permitida. Siga Pendente → Em transporte → Entregue; Entregue é final.'.",
+      "aprovado": true,
+      "captura": "capturas/q14-E10.png"
+    }
+  ],
+  "aprovados": 10,
+  "total": 10,
+  "indicador_percentual": 100
+}
