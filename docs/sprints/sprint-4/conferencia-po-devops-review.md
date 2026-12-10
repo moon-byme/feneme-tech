@@ -46,3 +46,9 @@ A PO confirmou que Paulo autorizou o domínio de homologação e que ela já con
 O [alinhamento integrado pela #80](../sprint-5/alinhamento-sprints-5-6.md) mantém FT-57 como prioridade da S5 e FT-101 nas telas disponíveis. Na S6/R4, FT-122 precede FT-100, com FT-123, FT-130 e automação FT-127 na sequência documentada. FT-94/FT-97 estão classificadas como desejáveis.
 
 O fundamento da ordem é entregar a comparação térmica antes da persistência da escolha e do resumo. A conferência de produto, o [registro de aceite](aceite-po-sprint-4.md) e o [plano de PO/DevOps da R3](../../releases/release-3/plano-po-devops.md) compartilham essa rastreabilidade.
+
+## Avaliação refeita e material da Review
+
+Conferência atualizada em 10/12: [avaliação e pendências](avaliacao-review-s4.md), [métricas calculadas a partir do GitHub](metricas-github-sprint-4.md), [burndown](burndown-integracao-github.svg), [velocity](velocity-integracao-github.svg), [backlog priorizado](backlog-po-review.md) e [conferência individual/aceite das três US](aceite-po-sprint-4.md).
+
+Baseline Jira atual: 15/15 itens, 46/46 SP concluídos; com os dois bugs adicionais, 17/17 e 48/48 SP. O recorte GitHub tem 11 itens/39 SP e não substitui o total Jira. Revisão pré-merge no head final: 18/18 PRs; CI push main: 18/18 em sucesso no período observado. As atas estão com o SM; as quatro fontes oficiais de DoD, qualidade, riscos e testes serão atualizadas diretamente pela PO, conforme sua orientação de 10/12.

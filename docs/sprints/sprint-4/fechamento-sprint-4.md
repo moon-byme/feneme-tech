@@ -1,5 +1,8 @@
 # Fechamento quantitativo da Sprint 4 — R3
 
+> **Nota de atualização — 10/12/2026:** este documento preserva o corte histórico de 09/12. A integração da FT-121 foi comprovada pela PR #79; os 15 itens / 46 SP do baseline estão concluídos no Jira no corte atual. Consulte a [avaliação atualizada](avaliacao-review-s4.md), as [métricas do GitHub](metricas-github-sprint-4.md), o [aceite individual das US](aceite-po-sprint-4.md) e a [priorização do PO](backlog-po-review.md). As atas estão sendo registradas pelo SM; as fontes oficiais de DoD, qualidade, riscos e testes serão atualizadas diretamente pela PO. Os resultados históricos abaixo não foram reescritos.
+
+
 **Corte da consulta:** 09/12/2026, 19h43 (America/Sao_Paulo).  
 **Período planejado:** 01 a 10/12/2026.  
 **Fonte primária:** Jira FT, Sprint 4, Story Points e histórico de transições de status.  
