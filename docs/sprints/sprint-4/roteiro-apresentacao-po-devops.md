@@ -38,7 +38,7 @@ Registrar na ata apenas dúvidas, ajustes documentais e decisões novas da Plann
 
 Abrir o [CI de referência](https://github.com/moon-byme/feneme-tech/actions/runs/45910164567), a [homologação](https://feneme-homologacao.onrender.com) e o [health check](https://feneme-homologacao.onrender.com/api/health/).
 
-“O CI de referência passou por build, testes, segurança e deploy. A homologação foi conferida em 30/11 e responde com o mesmo commit da main. Na amostra das 20 últimas execuções da main, 18 passaram e 2 falharam; não vamos apresentar esse recorte como 100% de estabilidade. Na Sprint 5, a FT-127 evolui a cobertura, com meta e universo combinados antes de criar uma trava.”
+“O CI de referência passou por build, testes, segurança e deploy. A homologação foi conferida em 30/11 e responde com o mesmo commit da main. Na amostra das 20 últimas execuções da main, 18 passaram e 2 falharam; não vamos apresentar esse recorte como 100% de estabilidade. A previsão original de evolução da cobertura na S5 foi alinhada em 09/12 para FT-127/S6. A R3 mantém a medição Q-08 com evidências e limitações; meta e universo serão combinados antes de criar uma trava.”
 
 “Nas integrações, exigiremos revisão de outro integrante e CI verde. As APIs externas serão simuladas nos testes, sem chaves ou chamadas pagas no CI. Vou acompanhar falhas até a recuperação e conferir o SHA implantado.”
 

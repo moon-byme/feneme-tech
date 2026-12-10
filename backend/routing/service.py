@@ -13,6 +13,7 @@ from routing.client import RoutesUnavailable, compute_routes
 from routing.geometry import decode_polyline, overlap, sample, waypoints
 from routing.models import RouteCache
 
+SINGLE_ROUTE_NOTICE = "Foi encontrada apenas 1 rota significativamente diferente."
 SHORT_NOTICE = "Trajeto curto: condições térmicas equivalentes."
 UNAVAILABLE_NOTICE = "Não foi possível obter as rotas agora; tente novamente."
 
@@ -48,7 +49,7 @@ def normalize(raw, rules):
         except (KeyError, TypeError, ValueError, OverflowError):
             continue
     if raw and not result:
-        raise RoutesUnavailable()
+        raise RoutesUnavailable("invalid_response")
     return result
 
 
@@ -101,7 +102,11 @@ def generate(origin, destination):
         key=key, created_at__gt=now - timedelta(hours=rules["cache_hours"]),
     ).first()
     if cached:
-        return {**cached.payload, "cached": True}
+        payload = cached.payload
+        # Corrige a mensagem já armazenada sem invalidar o cache nem consumir cota.
+        if payload.get("notice") == "Foram encontradas apenas 1 rotas significativamente diferentes.":
+            payload = {**payload, "notice": SINGLE_ROUTE_NOTICE}
+        return {**payload, "cached": True}
     deadline = monotonic() + rules["total_budget_seconds"]
     start = (origin.latitude, origin.longitude)
     end = (destination.latitude, destination.longitude)
@@ -109,16 +114,16 @@ def generate(origin, destination):
     def fetch(via=None):
         remaining = deadline - monotonic()
         if remaining <= 0:
-            raise RoutesUnavailable()
+            raise RoutesUnavailable("deadline")
         raw = compute_routes(start, end, via=via,
                              timeout=min(rules["request_timeout"], remaining))
         if monotonic() > deadline:
-            raise RoutesUnavailable()
+            raise RoutesUnavailable("deadline")
         return normalize(raw, rules)
 
     candidates = fetch()
     if not candidates:
-        raise RoutesUnavailable()
+        raise RoutesUnavailable("unavailable")
     standard = next((r for r in candidates if r["default"]), candidates[0])
     if standard["meters"] / 1000 < rules["short_km"]:
         payload = serialize([standard], SHORT_NOTICE)
@@ -132,10 +137,11 @@ def generate(origin, destination):
                 if len(selected) >= rules["max_routes"]:
                     break
         notice = ("" if len(selected) >= rules["max_routes"] else
-                  f"Foram encontradas apenas {len(selected)} rotas significativamente diferentes.")
+                  (SINGLE_ROUTE_NOTICE if len(selected) == 1 else
+                   f"Foram encontradas apenas {len(selected)} rotas significativamente diferentes."))
         payload = serialize(selected, notice)
     if monotonic() > deadline:
-        raise RoutesUnavailable()
+        raise RoutesUnavailable("deadline")
     RouteCache.objects.update_or_create(
         key=key, defaults={"payload": payload, "created_at": timezone.now()},
     )

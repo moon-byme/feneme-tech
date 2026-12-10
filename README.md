@@ -130,7 +130,7 @@ Execução, decisões e evidências da FT-48: [PR #41](https://github.com/moon-b
 ### Geração automática de rotas — FT-118 / US-17
 
 - O Gestor solicita até três rotas distintas para as cidades da entrega; distância, duração, rodovias e polilinha são retornadas pelo backend.
-- Configuração e testes: [rotas automáticas (FT-118)](docs/devops/rotas-automaticas.md). O mapa das rotas foi integrado pela FT-120. O fluxo manual foi retirado na FT-119; os registros históricos permanecem arquivados no banco e acessíveis pela administração.
+- Configuração e testes: [rotas automáticas (FT-118)](docs/devops/rotas-automaticas.md). O isolamento de transporte, cache e falhas está descrito na [matriz da FT-121](docs/devops/ft-121-confiabilidade-routes.md). O mapa das rotas foi integrado pela FT-120. O fluxo manual foi retirado na FT-119; os registros históricos permanecem arquivados no banco e acessíveis pela administração.
 
 ## Funcionalidades previstas ou ainda não disponíveis
 
@@ -141,8 +141,12 @@ As funcionalidades abaixo permanecem **planejadas, não implementadas**:
 | Funcionalidade | Jira | Sprint |
 | --- | --- | --- |
 | Comparação da exposição ao calor por rota, com destaque da menor | FT-57 (US-09) | 5 |
-| Registro da rota escolhida pelo Gestor | FT-122 (US-19) | 5 |
+| Registro da rota escolhida pelo Gestor | FT-122 (US-19) | 6 |
 | Comparação de horários de saída | FT-123 (US-20) | 6 |
+| Resumo completo da entrega, após o registro da escolha | FT-100 | 6 |
+| Acessibilidade de login, cadastro, mapa e comparação térmica | FT-101 | 5 |
+| Extensão de acessibilidade à escolha, resumo e horários | FT-130 | 6 |
+| Automação da cobertura do backend no CI | FT-127 | 6 |
 
 **Fluxo manual substituído (FT-119):** o cadastro e a comparação manual de trajetos (`RouteAlternative`, FT-46/FT-56) foram removidos da interface e da API. Os registros existentes, seus vínculos e datas foram preservados e arquivados; não são apagados.
 
@@ -516,6 +520,7 @@ Todos os integrantes podem colaborar com o desenvolvimento, revisão e validaç�
 - [`docs/sprints/`](docs/sprints/): registros de planejamento, revisão, retrospectiva, Definition of Done, métricas e impedimentos das sprints.
 - [Sprint 0](docs/sprints/sprint-0/): [criação do projeto em 09/10](docs/sprints/sprint-0/ata-criacao-projeto-09-10-2026.md) e [avaliação das pendências do planejamento em 19/10](docs/sprints/sprint-0/ata-retrospectiva-19-10-2026.md). A sprint foi dedicada ao planejamento e à estruturação do projeto, sem implementação de funcionalidades.
 - [Sprint 1](docs/sprints/sprint-1/): [preparação em 19/10](docs/sprints/sprint-1/ata-planejamento-retrospectiva-sprint-1.md), [Review](docs/sprints/sprint-1/ata-review.md), [Retrospectiva](docs/sprints/sprint-1/ata-retrospectiva.md), [conferência da DoD](docs/sprints/sprint-1/dod-sprint-1.md) e [métricas e impedimentos](docs/sprints/sprint-1/metricas-e-impedimentos.md).
+- [Sprint 4 — documentos do PO](docs/sprints/sprint-4/conferencia-po-devops-review.md): [registro funcional e aceite](docs/sprints/sprint-4/aceite-po-sprint-4.md) e [validação de rotas/mapa](docs/sprints/sprint-4/roteiro-validacao-mapa-real.md).
 - [Sprint 2](docs/sprints/sprint-2/): [retrospectiva](docs/sprints/sprint-2/fontes/ata-retrospectiva.typ), [Review](docs/sprints/sprint-2/fontes/ata-review.typ) e [métricas e impedimentos](docs/sprints/sprint-2/fontes/metricas-e-impedimentos.typ) em fontes Typst.
 - [Retrospectiva da Release 1](docs/releases/release-1/ata-retrospectiva-release-1-feneme.md): registro retrospectivo da reunião de 03/11/2026, elaborado em 10/11/2026, com avaliação do feedback e encaminhamentos para a Release 2.
 - [Relatório do pipeline da Release 1](docs/releases/release-1/relatorio-pipeline.md): histórico do CI de 06 a 29/10/2026, com execuções, limitações, situação da proteção da `main` e dos PRs, e comparação com a R2.

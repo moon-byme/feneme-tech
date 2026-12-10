@@ -1,0 +1,111 @@
+# Ata da Sprint Review 4 — Feneme
+
+**Data:** 10/12/2026. **Horário previsto:** 07h30 (início; registrar término real). **Sprint:** FT Sprint 4 · Release 3. **Facilitador:** José Araújo Agra Neto — Scrum Master.  
+**Status:** modelo para preenchimento durante/após a reunião; não representa evento realizado.
+
+> Preencher apenas com fatos observados na Review. Não antecipar aceite, rejeição, feedback ou decisão de backlog.
+
+## 1. Participantes
+
+| Integrante | Papel na R3 | Presença |
+|---|---|---|
+| Lethycia Zenaide Queiroz Melo | PO / DevOps | Preencher |
+| José Araújo Agra Neto | Scrum Master | Preencher |
+| João Paulo de Araujo | QA | Preencher |
+| Professora / convidada | Stakeholder | Preencher se participar |
+
+**Horário início/término:** preencher com horários reais. **Ambiente e versão demonstrada:** URL, SHA da main, versão/deploy e dados usados.
+
+## 2. Sprint Goal
+
+**Redação aprovada na Planning 4:** transcrever da ata regularizada.  
+**Resultado:** Atingido / Parcialmente atingido / Não atingido — selecionar após discussão.  
+**Justificativa e desvios:** preencher.
+
+## 3. Incremento demonstrado
+
+| Funcionalidade / issue | Versão/PR/SHA demonstrado | Demonstração realizada | Resultado observado |
+|---|---|---|---|
+| FT-117 — tipo de carga e saída | PR #73 / main 10bb9e57 | Preencher | Preencher |
+| FT-118 — rotas automáticas | PR #68 / main 5fb80e42 | Preencher | Preencher |
+| FT-120 — mapa | PR #76 / main 4921b4c6 | Preencher | Preencher |
+| FT-121 — resiliência Google | PR #69 (base feature, não main no corte) | Demonstrar somente se branch/ambiente confirmado | Registrar limitação |
+| FT-119 — retirada fluxo manual | PR #78 / main 31558184 | Preencher | QA marcou FT-119 concluída; registrar demonstração real |
+| FT-37/FT-68 — mobile 360 px | PRs #65/#72 | Preencher | 10/10 cenários reportados; registrar feedback |
+| FT-67 — R08 | PR #75 | Apresentar medição 4/5 | Registrar reavaliação do risco |
+
+## 4. Resultados, feedback e decisões do PO
+
+| Issue / US | Decisão | Feedback do PO/stakeholder | Evidência / comentário Jira |
+|---|---|---|---|
+| FT-117 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
+| FT-118 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
+| FT-120 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
+| FT-119 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
+| Demais itens concluídos | Preencher por issue | Preencher | Preencher |
+
+## 5. Indicadores e qualidade
+
+- Baseline: 15 itens / 46 SP.
+- Baseline aprovado: 15 itens / 46 SP.
+- Acompanhamento mais recente informado antes da cerimônia: 14/15 itens e 44/46 SP em Done no Jira; FT-126 (2 SP) permanece pendente no baseline.
+- Integração comprovada em main no corte anterior: 42/46 SP; FT-125 foi entregue no Google Doc oficial, não por PR na main. Atualizar o corte e validar PRs/commits antes de apresentar percentual final.
+- FT-121 foi integrada à main pela PR #79; corrigir qualquer registro antigo que ainda a trate como pendente de integração.
+- FT-128 e FT-129 são bugs adicionais fora do baseline; ambas foram concluídas.
+- QA reportou 14/14 CT aprovados (CT-33–42 e CT-49–52), 43/43 testes backend, Q-14 10/10 e regressões CI verdes; plano de teste v2.7 revisado.
+- DoD/aceite do PO: não presumir pelo status; confirmar decisão por US e conferir a planilha atualizada.
+- Burndown/velocity nativos Jira: anexar captura/exportação no corte final.
+
+## 6. Decisões de backlog e encaminhamentos
+
+| Decisão | Issue(s) | Responsável | Prazo | Registro |
+|---|---|---|---|---|
+| Carryover / retorno ao backlog | Preencher após decisão | PO/SM | Preencher | Jira |
+| Ajuste de prioridade | Preencher após decisão | PO | Preencher | Jira |
+| Risco ou impedimento aceito | Preencher após decisão | PO/equipe | Preencher | FT-8 |
+
+## 7. Encerramento
+
+**Resultado geral:** preencher. **Pendências para Retrospectiva:** preencher. **Ata revisada pelos participantes em:** preencher.  
+Links: [Board Jira](https://feneme.atlassian.net/jira/software/projects/FT/boards/1) · [GitHub](https://github.com/moon-byme/feneme-tech).
+
+
+## Roteiro de condução — preparação anterior à reunião
+
+**Horário previsto de início: 07h30.** Registrar o horário real de encerramento e eventuais atrasos.
+
+1. Confirmar participantes, ambiente de homologação, URL, commit/versão e dados de demonstração.
+2. Ler o Sprint Goal aprovado na Planning 4 (transcrever a redação final da ata da Planning; não usar a proposta como se fosse aprovação).
+3. Apresentar apenas funcionalidades efetivamente demonstradas. Para FT-121, confirmar que a versão demonstrada contém a integração da PR #79 na main.
+4. Solicitar feedback da PO/stakeholder e registrar decisão explícita de aceite, rejeição ou aceite condicionado por história/issue.
+5. Conferir indicadores com consulta atualizada do Jira e evidências de CI; distinguir Done, integração em main, aceite funcional e DoD.
+6. Registrar decisões de prioridade, carryover, riscos aceitos, responsáveis e prazos.
+7. Encerrar listando pendências que serão levadas à Retrospectiva, sem transformar sugestões em decisões.
+
+### Checklist rápido para a demonstração
+
+- [ ] Homologação acessível; registrar URL, commit e resultado do health check.
+- [ ] FT-117: demonstrar tipo de carga e data/hora de saída, se disponível no ambiente.
+- [ ] FT-118/FT-121: demonstrar geração de rotas e tratamento de falhas somente se a integração estiver disponível e estável.
+- [ ] FT-120: demonstrar visualização das rotas no mapa.
+- [ ] FT-119: demonstrar substituição do fluxo manual e preservação dos registros legados.
+- [ ] FT-37/FT-68/FT-82: apresentar verificação móvel 360 px e evidência QA, sem alegar teste ao vivo se não for executado.
+- [ ] FT-67: apresentar resultado da medição R08 4/5 e solicitar decisão/avaliação da PO.
+- [ ] Demais itens concluídos: listar por issue e abrir evidências correspondentes.
+
+### Registro de decisão por história
+
+Duplicar linhas conforme necessário; preencher na reunião, com decisão e feedback literais/resumidos fielmente.
+
+| Issue | Demonstrada? | Decisão do PO | Feedback / condição | Responsável e prazo | Link do registro Jira |
+|---|---|---|---|---|---|
+| FT-117 | A preencher | A preencher | A preencher | A preencher | A preencher |
+| FT-118 | A preencher | A preencher | A preencher | A preencher | A preencher |
+| FT-120 | A preencher | A preencher | A preencher | A preencher | A preencher |
+| FT-121 | A preencher | A preencher | A preencher | A preencher | A preencher |
+| FT-119 | A preencher | A preencher | A preencher | A preencher | A preencher |
+| FT-33 | A preencher | A preencher | A preencher | A preencher | A preencher |
+| FT-37 / FT-68 / FT-82 | A preencher | A preencher | A preencher | A preencher | A preencher |
+| FT-67 | A preencher | A preencher | A preencher | A preencher | A preencher |
+| Outras US/itens concluídos | A preencher por issue | A preencher | A preencher | A preencher | A preencher |
+

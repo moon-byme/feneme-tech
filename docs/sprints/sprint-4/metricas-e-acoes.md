@@ -83,7 +83,7 @@ A equipe ratificou as avaliações qualitativas da retrospectiva em 26/11. A rev
 | 7 | Manter a rastreabilidade do driver de segurança e revalidar novos fluxos quando estiverem disponíveis | José; QA por João | S4 para conferência do escopo existente; novo fluxo quando FT-57 estiver disponível na S5 | Evidências Q-06 existentes preservadas; nenhuma exposição indevida; não declarar verificação da US-09 antes de sua implementação | FT-33 / FT-57 |
 | 8 | Concluir a atualização da matriz/fixtures e formalizar defeitos e retestes | João (QA); acompanhamento de José | Durante S4, conforme integração do código | CT vinculados às issues, fixtures sanitizadas, bugs com severidade e reteste rastreável | FT-125 / FT-10 |
 | 9 | Acompanhar a dependência Google antes da integração de rotas e preservar o tratamento do risco residual | João (conta Google/QA) e Lethycia (DevOps); José monitora | Evidência antes da integração; testes funcionais após FT-118/FT-120 | Orçamento/alertas, acesso e cota comprovados; falhas/cache testados; risco R10 reavaliado na FT-8 | FT-115 / FT-116 / FT-121 |
-| 10 | Evoluir a medição de cobertura do pipeline, conforme escopo planejado | Lethycia (DevOps), com QA/PO | Sprint 5 | Universo, ferramenta e meta acordados antes de transformar percentual em bloqueio | FT-127 |
+| 10 | Automatizar a medição de cobertura do pipeline; manter coleta Q-08 na R3 | Lethycia (responsável atual da FT-127), com QA/PO da release | Sprint 6 / R4 (alinhado em 09/12; previsão original S5) | Universo, ferramenta e meta acordados antes de transformar percentual em bloqueio | FT-127 |
 
 ### 3.1. Ações que dependem de ratificação na Planning
 
@@ -141,3 +141,43 @@ Não publicar percentuais sem denominador e recorte explícitos. Não tratar “
 | Data | Versão | Alteração |
 | --- | --- | --- |
 | 30/11/2026 | 0.1 | Linha de base comparativa R1/R2 e plano de ações proposto para ratificação na Planning 4 |
+
+
+## 6. Acompanhamento factual e situação ao final da Sprint 4 — atualização de 10/12/2026
+
+A Scrum Master confirmou que a Sprint Planning 4 ocorreu em 01/12/2026. A ata da Planning ainda contém campos em aberto; por isso, esta confirmação não substitui o registro de participantes, horários, decisões finais e eventual ratificação das ações. A Review e a Retrospectiva estão previstas para 10/12/2026; seus resultados só devem ser incorporados após as reuniões.
+
+### 6.1. Situação das dez ações propostas
+
+| # | Ação | Situação no corte de preparação do fechamento | Evidência / ressalva |
+| --- | --- | --- | --- |
+| 1 | Atualizar issue, PR, evidências e documentação durante a execução | Parcialmente evidenciada | Há atualizações de issues, PRs e documentos ao longo da S4. A fotografia diária desta seção 4.1 continua sem preenchimento; não afirmar acompanhamento diário completo sem reconstruir os registros. |
+| 2 | Acompanhar baseline e registrar mudanças de escopo | Parcialmente evidenciada | O baseline original foi de 15 itens / 46 SP. FT-128 e FT-129 foram adicionadas como bugs fora do baseline. O acompanhamento posterior registra FT-82 e FT-125 concluídas e FT-126 como pendência de 2 SP; reconciliar o corte final com o Jira e documentar carryover. |
+| 3 | Manter revisão independente e CI antes de cada merge | Não consolidada como percentual final | Há PRs aprovadas e checks verdes, mas falta fechar o denominador de todas as PRs da S4 e comprovar aprovação externa pré-merge em cada uma. Não declarar 100% sem essa conferência. |
+| 4 | Acompanhar progresso e impedimentos por blocos | Parcialmente evidenciada | Há registros na FT-124, FT-8, planilha de riscos e issues. A tabela diária e o registro consolidado de impedimentos desta página não foram preenchidos integralmente; reconciliar responsáveis, prazos, estados e resoluções. |
+| 5 | Validar a sequência de substituição do fluxo manual | Concluída para FT-119 | FT-119 foi concluída; a sequência acordada com QA preservou/arquivou os dados legados e condicionou a retirada do fluxo manual à existência do substituto utilizável. Ver FT-119 e PRs #71/#78. |
+| 6 | Conferir a experiência móvel de consulta/atualização de status | Concluída conforme evidência QA | FT-37/FT-68: verificação reportada de 10/10 cenários em viewport 360 px; evidências vinculadas às issues e PRs da S4. |
+| 7 | Manter rastreabilidade do driver de segurança | Concluída no escopo S4 comprovado | FT-33 foi concluída e a evidência Q-06/CI foi registrada. Não estender esta conclusão à US-09/FT-57, que pertence ao escopo posterior. |
+| 8 | Atualizar matriz/fixtures e formalizar defeitos e retestes | Concluída conforme QA | FT-125 foi concluída; QA reportou 14/14 CT aprovados, 43/43 testes de backend, Q-14 10/10 e plano de teste v2.7 revisado. Bugs FT-128/FT-129 foram registrados com severidade e concluídos. |
+| 9 | Acompanhar dependência Google e risco residual | Parcialmente evidenciada | FT-121 foi integrada à main pela PR #79. Isso resolve a pendência de integração técnica indicada no corte anterior, mas não substitui a reavaliação e o registro final do risco R10 na FT-8/planilha. |
+| 10 | Automatizar cobertura e manter coleta Q-08 | Replanejada | A decisão de PO de 09/12 encaminhou FT-127 para Sprint 6 / Release 4. A coleta Q-08 permanece acompanhada pelas referências FT-76/FT-9; registrar limites e decisão no encerramento. |
+
+### 6.2. Métricas e limites do fechamento
+
+- Comparação histórica: R1 = 64 SP por status em uma sprint; R2 = 84 SP por status em duas sprints (36 SP na S2 e 48 SP na S3; média operacional de 42 SP/sprint). Históricos não são automaticamente velocity validada pela DoD.
+- Sprint 4: o baseline aprovado foi 15 itens / 46 SP. O acompanhamento posterior ao corte de 09/12 registra 14/15 itens e 44/46 SP em Done, restando FT-126 (2 SP). Confirmar esse número em nova consulta Jira no fechamento; não reutilizar como corte final sem timestamp.
+- Integração técnica deve ser medida separadamente do status Jira. FT-121 passou a ter integração em main pela PR #79; atualizar a contagem de SP integrados somente após validar o commit/branch de destino e reconciliar o restante do baseline.
+- Aceite funcional do PO e cumprimento integral da DoD continuam sem total consolidado nesta análise. Não inferir esses números de Done, merge ou testes aprovados.
+- FT-128 e FT-129 são bugs adicionais, sem SP no baseline; mantê-los fora do denominador de 46 SP.
+- A Review deve registrar demonstração, feedback, decisões do PO e aceite/rejeição por US. A Retrospectiva deve confirmar o estado das ações da R2, aprovar novas ações com responsáveis/prazos/critério de verificação e decidir carryovers.
+
+### 6.3. Pendências objetivas para concluir a FT-126
+
+1. Completar a ata da Planning com os fatos efetivos e confirmar se as dez ações propostas foram ratificadas ou alteradas.
+2. Após a Review, registrar resultados demonstrados, feedback e decisão do PO por US.
+3. Após a Retrospectiva, preencher o estado das ações R2 e as novas ações aprovadas, com responsáveis, prazos e critérios verificáveis.
+4. Atualizar o corte final do Jira: baseline, status, SP, mudanças de escopo, carryovers e burndown/velocity disponíveis.
+5. Reconciliar riscos R07–R10 com FT-8 e a planilha; não duplicar nem declarar concluída a revisão que ainda dependa de PO/QA.
+6. Vincular as atas e o relatório final à FT-126; somente então avaliar os quatro itens da DoD da issue.
+
+
