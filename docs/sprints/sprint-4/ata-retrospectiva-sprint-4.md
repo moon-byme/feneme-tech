@@ -9,9 +9,9 @@
 
 | Integrante | Papel na R3 | Presença |
 |---|---|---|
-| José Araújo Agra Neto | Scrum Master | Não confirmado individualmente |
-| João Paulo de Araujo | QA | Não confirmado individualmente |
-| Lethycia Zenaide Queiroz Melo | PO / DevOps | Não confirmado individualmente |
+| José Araújo Agra Neto | Scrum Master | Presente |
+| João Paulo de Araujo | QA | Presente |
+| Lethycia Zenaide Queiroz Melo | PO / DevOps | Presente |
 
 **Horário início/término:** não registrado. **Presenças individuais:** ainda não confirmadas.
 
