@@ -1,7 +1,7 @@
 # Ata da Sprint Review 4 — Feneme
 
-**Data:** 10/12/2026. **Horário previsto:** 07h30 (início; registrar término real). **Sprint:** FT Sprint 4 · Release 3. **Facilitador:** José Araújo Agra Neto — Scrum Master.  
-**Status:** modelo para preenchimento durante/após a reunião; não representa evento realizado.
+**Data:** 10/12/2026. **Horário:** reunião realizada; horário efetivo de início e término não recuperado (07h30 era o horário previsto). **Sprint:** FT Sprint 4 · Release 3. **Facilitador:** José Araújo Agra Neto — Scrum Master.  
+**Status:** reunião realizada. Registro reconstruído a partir das confirmações disponíveis; campos sem evidência permanecem identificados como não registrados.
 
 > Preencher apenas com fatos observados na Review. Não antecipar aceite, rejeição, feedback ou decisão de backlog.
 
@@ -9,12 +9,12 @@
 
 | Integrante | Papel na R3 | Presença |
 |---|---|---|
-| Lethycia Zenaide Queiroz Melo | PO / DevOps | Preencher |
-| José Araújo Agra Neto | Scrum Master | Preencher |
-| João Paulo de Araujo | QA | Preencher |
-| Professora / convidada | Stakeholder | Preencher se participar |
+| Lethycia Zenaide Queiroz Melo | PO / DevOps | Presente |
+| José Araújo Agra Neto | Scrum Master | Presente |
+| João Paulo de Araujo | QA | Presente |
+| Professora da disciplina (nome não recuperado) | Stakeholder | Presente |
 
-**Horário início/término:** preencher com horários reais. **Ambiente e versão demonstrada:** URL, SHA da main, versão/deploy e dados usados.
+**Horário início/término:** não registrado; 07h30 era o horário previsto. **Ambiente:** homologação (lembrança provável, não confirmada). **Versão/deploy, URL, SHA e dados utilizados:** não registrados.
 
 ## 2. Sprint Goal
 
@@ -26,9 +26,9 @@
 
 | Funcionalidade / issue | Versão/PR/SHA demonstrado | Demonstração realizada | Resultado observado |
 |---|---|---|---|
-| FT-117 — tipo de carga e saída | PR #73 / main 10bb9e57 | Preencher | Preencher |
-| FT-118 — rotas automáticas | PR #68 / main 5fb80e42 | Preencher | Preencher |
-| FT-120 — mapa | PR #76 / main 4921b4c6 | Preencher | Preencher |
+| FT-117 — tipo de carga e saída | PR #73 / main 10bb9e57 | **Demonstrada na Review** | Detalhes específicos da execução não registrados |
+| FT-118 — rotas automáticas | PR #68 / main 5fb80e42 | **Demonstrada na Review** | Detalhes específicos da execução não registrados |
+| FT-120 — mapa | PR #76 / main 4921b4c6 | **Demonstrada na Review** | Detalhes específicos da execução não registrados |
 | FT-121 — resiliência Google | PR #79 / main `650086cd4af5` | Demonstrar tratamento de falhas e continuidade, se executado | QA registrou o tratamento; preencher o resultado observado na reunião |
 | FT-119 — retirada fluxo manual | PR #78 / main 31558184 | Preencher | QA marcou FT-119 concluída; registrar demonstração real |
 | FT-37/FT-68 — mobile 360 px | PRs #65/#72 | Preencher | 10/10 cenários reportados; registrar feedback |
@@ -70,9 +70,13 @@
 Links: [Board Jira](https://feneme.atlassian.net/jira/software/projects/FT/boards/1) · [GitHub](https://github.com/moon-byme/feneme-tech).
 
 
-## Roteiro de condução — preparação anterior à reunião
+## Registro complementar
 
-**Horário previsto de início: 07h30.** Registrar o horário real de encerramento e eventuais atrasos.
+A equipe confirmou que FT-117, FT-118 e FT-120 foram demonstradas durante a reunião. Não foram recuperados detalhes suficientes para descrever os passos executados, resultados observados, feedback, decisões adicionais ou encaminhamentos. O ambiente de homologação é uma lembrança provável do participante, ainda sem confirmação documental.
+
+## Roteiro de condução — referência do modelo original
+
+O roteiro abaixo é mantido como referência de conferência, não como evidência de que cada etapa ocorreu exatamente dessa forma.
 
 1. Confirmar participantes, ambiente de homologação, URL, commit/versão e dados de demonstração.
 2. Ler o Sprint Goal aprovado na Planning 4 (transcrever a redação final da ata da Planning; não usar a proposta como se fosse aprovação).
