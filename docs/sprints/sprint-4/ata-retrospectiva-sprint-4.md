@@ -1,7 +1,7 @@
 # Ata da Sprint Retrospectiva 4 — Feneme
 
-**Data:** 10/12/2026. **Horário previsto:** 07h30 (início; registrar término real). **Sprint:** FT Sprint 4 · Release 3. **Facilitador:** José Araújo Agra Neto — Scrum Master.  
-**Status:** modelo para preenchimento após a reunião real; não representa evento realizado.
+**Data:** 10/12/2026. **Horário:** reunião realizada; horários efetivos não recuperados (07h30 era o horário previsto). **Sprint:** FT Sprint 4 · Release 3. **Facilitador:** José Araújo Agra Neto — Scrum Master.  
+**Status:** reunião realizada. Registro reconstruído a partir das confirmações disponíveis; informações não lembradas ou não documentadas permanecem identificadas como não registradas.
 
 > Registrar fatos e avaliações discutidos pela equipe. Não transformar propostas em decisões aprovadas sem confirmação coletiva.
 
@@ -9,17 +9,21 @@
 
 | Integrante | Papel na R3 | Presença |
 |---|---|---|
-| José Araújo Agra Neto | Scrum Master | Preencher |
-| João Paulo de Araujo | QA | Preencher |
-| Lethycia Zenaide Queiroz Melo | PO / DevOps | Preencher |
+| José Araújo Agra Neto | Scrum Master | Não confirmado individualmente |
+| João Paulo de Araujo | QA | Não confirmado individualmente |
+| Lethycia Zenaide Queiroz Melo | PO / DevOps | Não confirmado individualmente |
 
-**Horário início/término:** preencher. **Facilitador/anotador:** preencher se diferente do SM.
+**Horário início/término:** não registrado. **Presenças individuais:** ainda não confirmadas.
 
 ## 2. O que funcionou bem
 
 | Observação | Evidência / exemplo | Impacto |
 |---|---|---|
-| Preencher durante a reunião | Preencher | Preencher |
+| Colaboração da equipe | Avaliação compartilhada pelo participante após a retrospectiva | Favoreceu o trabalho conjunto e a resolução de tarefas |
+| Comunicação | Avaliação compartilhada pelo participante após a retrospectiva | Ajudou no alinhamento entre os integrantes |
+| Organização das tarefas | Avaliação compartilhada pelo participante após a retrospectiva | Contribuiu para acompanhar e executar o trabalho planejado |
+| Qualidade dos testes | Avaliação compartilhada pelo participante após a retrospectiva | Deu maior segurança às entregas |
+| Cumprimento do planejamento | Avaliação compartilhada pelo participante após a retrospectiva | Ajudou a equipe a alcançar os objetivos da Sprint |
 
 ## 3. O que prejudicou ou deve melhorar
 
