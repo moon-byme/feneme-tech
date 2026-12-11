@@ -67,18 +67,18 @@ O conteúdo abaixo serve como referência de rastreabilidade para a ata já real
 
 A equipe confirmou a revisão das dez ações e concordou com a avaliação abaixo, consolidada em `metricas-e-acoes.md`. A tabela preserva as evidências e ressalvas documentais:
 
-| # | Ação acompanhada na S4 | Responsável previsto | Evidência a consultar | Situação real / decisão da equipe |
+| # | Ação acompanhada na S4 | Responsável previsto | Evidência consultada | Situação concordada pela equipe |
 |---:|---|---|---|---|
-| 1 | Atualizar issues, PRs e evidências durante a execução | Todos; SM acompanha | Histórico Jira, PRs e documentos | Preencher |
-| 2 | Acompanhar baseline e mudanças de escopo | SM, PO e equipe | Baseline 15 itens/46 SP; histórico Jira; FT-124 | Preencher |
-| 3 | Revisão independente e CI antes de merge | Autores/revisores; SM acompanha | PRs S4 e checks de CI | Preencher |
-| 4 | Acompanhar progresso e impedimentos por blocos | SM e responsáveis | Board, FT-124, FT-8 e registros diários disponíveis | Preencher |
-| 5 | Substituir fluxo manual preservando dados legados | José e QA; decisão PO | FT-119 e PR #78 | Preencher |
-| 6 | Validar experiência móvel em 360 px | José e QA | FT-37, FT-68, FT-82; evidência 10/10 | Preencher |
-| 7 | Manter rastreabilidade do driver de segurança | José; QA | FT-33 e evidências Q-06 | Preencher |
-| 8 | Atualizar matriz/fixtures e formalizar defeitos/retestes | QA | FT-125, plano v2.7, CT e bugs FT-128/129 | Preencher |
-| 9 | Acompanhar dependência Google e risco residual | QA/DevOps; SM acompanha | FT-115, FT-116, FT-121, PR #79 e FT-8 | Preencher |
-| 10 | Automatizar cobertura e manter coleta Q-08 | PO/DevOps com QA | FT-127 (replanejada para S6/R4), FT-76/FT-9 | Preencher |
+| 1 | Atualizar issues, PRs e evidências durante a execução | Todos; SM acompanha | Histórico Jira, PRs e documentos | Parcialmente evidenciada |
+| 2 | Acompanhar baseline e mudanças de escopo | SM, PO e equipe | Baseline 15 itens/46 SP; histórico Jira; FT-124 | Concluída quanto à reconciliação do escopo |
+| 3 | Revisão independente e CI antes de merge | Autores/revisores; SM acompanha | PRs S4 e checks de CI | Concluída no recorte apurado |
+| 4 | Acompanhar progresso e impedimentos por blocos | SM e responsáveis | Board, FT-124, FT-8 e registros disponíveis | Parcialmente evidenciada |
+| 5 | Substituir fluxo manual preservando dados legados | José e QA; decisão PO | FT-119 e PRs #71/#78 | Concluída para FT-119 |
+| 6 | Validar experiência móvel em 360 px | José e QA | FT-37/FT-68; evidência 10/10 | Concluída conforme evidência QA |
+| 7 | Manter rastreabilidade do driver de segurança | José; QA | FT-33 e evidências Q-06 | Concluída no escopo S4 comprovado |
+| 8 | Atualizar matriz/fixtures e formalizar defeitos/retestes | QA | FT-125, plano v2.7, CT e bugs FT-128/129 | Concluída conforme QA |
+| 9 | Acompanhar dependência Google e risco residual | QA/DevOps; SM acompanha | FT-121, PR #79 e FT-8 | Concluída tecnicamente; risco residual registrado |
+| 10 | Automatizar cobertura e manter coleta Q-08 | PO/DevOps com QA | FT-127, FT-76/FT-9 | Replanejada para S6/R4 |
 
 ### 2. Referência de tópicos para consulta
 
@@ -106,11 +106,11 @@ A ata não atribui decisões de carryover à Retrospectiva, pois não foram recu
 
 | Referência | Ponto a revisar | Decisão / responsável / prazo |
 |---|---|---|
-| FT-126 | Concluir a análise comparativa e o acompanhamento das ações, vinculando evidências e carryovers | Preencher |
+| FT-126 | Concluída no Jira em 10/12/2026; não reabrir apenas para completar esta ata | Não foi recuperada decisão de carryover na reunião |
 | FT-8 — R07/R08/R09/R10 | Ratificar probabilidade, severidade, residual, evidência e dono; preservar histórico | Preencher |
-| FT-121 | Confirmar integração PR #79 na main e revisar o residual Google, sem duplicar a evidência técnica | Preencher |
-| FT-127 / Q-08 | Cobertura automatizada foi encaminhada para S6/R4; manter a coleta acordada para R3 | Preencher |
-| FT-57 | Escopo térmico planejado para Sprint 5; respeitar dependências e limites | Preencher |
+| FT-121 | Integrada à main pela PR #79; residual R10 P3/S4=12 documentado | Não foi recuperada decisão específica da Retrospectiva |
+| FT-127 / Q-08 | FT-127 replanejada para S6/R4; consultar FT-76/FT-9 para coleta | Não foi recuperada decisão específica da Retrospectiva |
+| FT-57 | Escopo térmico planejado para Sprint 5 | Não foi recuperada decisão específica da Retrospectiva |
 | Outros itens não concluídos | Conferir status Jira, SP, motivo e decisão de carryover | Preencher |
 
 ### 5. Encerramento e validação
