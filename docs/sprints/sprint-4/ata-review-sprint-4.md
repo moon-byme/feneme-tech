@@ -18,9 +18,12 @@
 
 ## 2. Sprint Goal
 
-**Redação aprovada na Planning 4:** transcrever da ata regularizada.  
-**Resultado:** Atingido / Parcialmente atingido / Não atingido — selecionar após discussão.  
-**Justificativa e desvios:** preencher.
+**Redação registrada na ata da Planning 4:**
+
+> Permitir que o Gestor cadastre a entrega com cidades, tipo de carga e horário de saída e consulte até três rotas reais e distintas no mapa, com tratamento de falhas e substituição coordenada do cadastro manual de trajetos.
+
+**Resultado do Sprint Goal:** não recuperado nas confirmações disponíveis. A demonstração de FT-117, FT-118 e FT-120 e o aceite dessas três US não são suficientes, isoladamente, para classificar o Sprint Goal completo como atingido.  
+**Justificativa e desvios:** não registrados.
 
 ## 3. Incremento demonstrado
 
@@ -29,10 +32,7 @@
 | FT-117 — tipo de carga e saída | PR #73 / main 10bb9e57 | **Demonstrada na Review** | Detalhes específicos da execução não registrados |
 | FT-118 — rotas automáticas | PR #68 / main 5fb80e42 | **Demonstrada na Review** | Detalhes específicos da execução não registrados |
 | FT-120 — mapa | PR #76 / main 4921b4c6 | **Demonstrada na Review** | Detalhes específicos da execução não registrados |
-| FT-121 — resiliência Google | PR #79 / main `650086cd4af5` | Demonstrar tratamento de falhas e continuidade, se executado | QA registrou o tratamento; preencher o resultado observado na reunião |
-| FT-119 — retirada fluxo manual | PR #78 / main 31558184 | Preencher | QA marcou FT-119 concluída; registrar demonstração real |
-| FT-37/FT-68 — mobile 360 px | PRs #65/#72 | Preencher | 10/10 cenários reportados; registrar feedback |
-| FT-67 — R08 | PR #75 | Apresentar medição 4/5 | Registrar reavaliação do risco |
+**Limite do registro:** não há confirmação suficiente para afirmar que FT-121, FT-119, FT-37/FT-68 ou FT-67 foram demonstradas nesta reunião. Seus resultados técnicos permanecem documentados nas issues, PRs, evidências de QA e planilha de riscos; não foram incluídos como demonstrações confirmadas da Review.
 
 ## 4. Resultados, feedback e decisões do PO
 
