@@ -13,7 +13,7 @@
 | João Paulo de Araujo | QA | Presente |
 | Lethycia Zenaide Queiroz Melo | PO / DevOps | Presente |
 
-**Horário início/término:** não registrado. **Presenças individuais:** ainda não confirmadas.
+**Horário início/término:** não registrado. **Presenças:** os três integrantes acima foram confirmados como presentes.
 
 ## 2. O que funcionou bem
 
@@ -32,48 +32,40 @@
 | Dependências entre tarefas/funcionalidades | Dificuldade lembrada pelo participante; não foram recuperados exemplos específicos ou datas | Podem bloquear ou condicionar o avanço de atividades dependentes |
 | Concentração da documentação no final da Sprint | Dificuldade lembrada pelo participante; não foram identificados documentos ou responsáveis específicos | Aumenta a carga de fechamento e reduz a atualização contínua dos registros |
 
-## 4. Ações anteriores da retrospectiva R2
+## 4. Revisão das ações da retrospectiva R2
 
-Conferir as ações listadas em metricas-e-acoes.md e ft126-metricas-acoes-melhoria.md. Registrar estado real, evidência e decisão da equipe.
+A equipe confirmou que revisou, durante a retrospectiva de 10/12/2026, as dez ações de melhoria acompanhadas na Sprint 4 e concordou com a avaliação documental registrada na seção 6.1 de `metricas-e-acoes.md`. A situação abaixo reflete as evidências consolidadas nesse documento; não representa uma transcrição de falas individuais.
 
-| Ação anterior | Responsável | Situação | Evidência | Encaminhamento |
-|---|---|---|---|---|
-| Atualizar issue, PR e evidência durante execução | Todos; SM acompanha | Preencher | Preencher | Preencher |
-| Preservar revisão independente e CI antes do merge | Autores/revisores | Preencher | Preencher | Preencher |
-| Acompanhar dependências Google e riscos | QA/DevOps; SM acompanha | Preencher | Preencher | Preencher |
-| Atualizar matriz de testes e fixtures | QA | Preencher | Preencher | Preencher |
-| Registrar métricas e mudanças de escopo ao longo da sprint | SM/PO | Preencher | Preencher | Preencher |
+| Resultado da revisão | Quantidade de ações | Observação |
+|---|---:|---|
+| Concluídas no escopo/evidência apurados | 7 | Ações 2, 3, 5, 6, 7, 8 e 9 |
+| Parcialmente evidenciadas | 2 | Ações 1 e 4; há registros, mas não comprovação integral do acompanhamento contínuo |
+| Replanejada | 1 | Ação 10; FT-127 encaminhada para Sprint 6 / Release 4 |
+
+**Decisão da equipe:** concordância com a avaliação apresentada no documento de métricas. A concordância foi confirmada pelo usuário; não foram recuperados comentários individuais nem alterações propostas à classificação.
 
 ## 5. Novas ações de melhoria
 
-| Ação | Responsável | Prazo | Critério de verificação |
-|---|---|---|---|
-| Preencher após decisão coletiva | Preencher | Preencher | Preencher |
+O participante não se recorda de novas ações de melhoria aprovadas durante a reunião. Portanto, nenhuma ação nova foi registrada nesta ata. Isso não afirma que a equipe tenha deliberado formalmente pela inexistência de ações; indica apenas que não há lembrança ou evidência suficiente para registrar uma decisão coletiva.
 
 ## 6. Impedimentos e riscos para a Sprint 5
 
-| Impedimento / risco | Impacto | Tratamento / próximo passo | Responsável | Prazo |
-|---|---|---|---|---|
-| FT-121 — confirmar integração em main | Tratamento específico não comprovado na main no corte | Confirmar branch/PR e manter R10=12 até decisão fundamentada | Lethycia / João; José acompanha | Antes de usar como evidência |
-| R07 — divergência P/S | Score histórico diferente entre Jira e planilha | PO/equipe ratificam P/S sem apagar valores anteriores | Lethycia / João / José | Review/Planning seguinte |
-| R08 — medição 4/5 | Residual depende de avaliação da equipe | Apresentar ficha e registrar decisão | QA / PO | Review S4 |
-| R09 — residual 6 | Sincronização central/planilha | Conferir P4/S3=6 e preservar P3/S3=9 original | SM / QA / PO | Fechamento S4 |
-| FT-82 / FT-125 / FT-126 | Trabalho não concluído no corte | Decidir carryover, prioridade e responsável | PO / SM / QA | Review S4 |
+Não foram recuperadas lembranças ou registros suficientes de decisões específicas sobre impedimentos, riscos ou carryovers discutidos na Retrospectiva. Os riscos e estados técnicos documentados devem continuar sendo consultados nas fontes oficiais (Jira e planilha de riscos), sem atribuir à reunião decisões que não foram confirmadas.
 
 ## 7. Síntese e validação
 
-**Principal aprendizado:** preencher. **Ações aprovadas pela equipe:** preencher. **Data de revisão da ata:** preencher. **Confirmação dos participantes:** preencher.
+**Principal aprendizado registrado:** antecipar a identificação e o tratamento de dependências e distribuir a atualização da documentação ao longo da Sprint, evitando concentração no fechamento. **Novas ações aprovadas:** nenhuma foi lembrada pelo participante; não há ação nova registrada. **Revisão das ações R2:** equipe confirmou a revisão e concordou com a avaliação documental. **Data da reunião:** 10/12/2026. **Horários efetivos:** não recuperados.
 
 Links: [Board Jira](https://feneme.atlassian.net/jira/software/projects/FT/boards/1) · [FT-126](https://feneme.atlassian.net/browse/FT-126) · [FT-8 — riscos](https://feneme.atlassian.net/browse/FT-8).
 
 
-## Roteiro de condução — preparação anterior à reunião
+## Referência de evidências utilizada na consolidação da ata
 
-**Horário previsto de início: 07h30.** Registrar o término real, participantes e eventuais ausências.
+O conteúdo abaixo serve como referência de rastreabilidade para a ata já realizada; não é pauta futura nem comprova, por si só, o que foi verbalizado na reunião.
 
 ### 1. Revisão das ações da retrospectiva R2
 
-Usar a tabela de ações detalhada em `metricas-e-acoes.md`. A tabela abaixo resume os dez compromissos propostos para a R3; a equipe deve classificar cada um com evidência: concluída, parcialmente concluída, não iniciada ou replanejada. A proposta de ação não equivale a decisão ratificada.
+A equipe confirmou a revisão das dez ações e concordou com a avaliação abaixo, consolidada em `metricas-e-acoes.md`. A tabela preserva as evidências e ressalvas documentais:
 
 | # | Ação acompanhada na S4 | Responsável previsto | Evidência a consultar | Situação real / decisão da equipe |
 |---:|---|---|---|---|
@@ -88,7 +80,9 @@ Usar a tabela de ações detalhada em `metricas-e-acoes.md`. A tabela abaixo res
 | 9 | Acompanhar dependência Google e risco residual | QA/DevOps; SM acompanha | FT-115, FT-116, FT-121, PR #79 e FT-8 | Preencher |
 | 10 | Automatizar cobertura e manter coleta Q-08 | PO/DevOps com QA | FT-127 (replanejada para S6/R4), FT-76/FT-9 | Preencher |
 
-### 2. Perguntas para facilitar a conversa
+### 2. Referência de tópicos para consulta
+
+Os tópicos abaixo não são registro de decisões da reunião. Permanecem sem confirmação específica nesta consolidação.
 
 - O que funcionou bem e deve ser repetido na próxima sprint? Citar um exemplo concreto.
 - O que gerou atraso, retrabalho, bloqueio ou falta de clareza? Qual foi o impacto?
@@ -98,19 +92,17 @@ Usar a tabela de ações detalhada em `metricas-e-acoes.md`. A tabela abaixo res
 - As dependências Google, fixtures e validações QA foram antecipadas suficientemente?
 - O que devemos mudar já na Sprint 5, e como vamos medir se a mudança funcionou?
 
-### 3. Modelo para novas ações aprovadas
+### 3. Novas ações
 
-Criar uma linha por decisão coletiva. A ação deve ser específica, ter um único responsável direto (a equipe pode apoiar), prazo e critério observável.
+Nenhuma nova ação foi lembrada pelo participante. Não preencher responsáveis, prazos ou critérios sem confirmação.
 
 | ID | Ação aprovada | Responsável direto | Prazo | Critério de verificação | Issue/registro |
 |---|---|---|---|---|---|
-| R4-A01 | Preencher após decisão coletiva | Preencher | Preencher | Preencher | Preencher |
-| R4-A02 | Preencher após decisão coletiva | Preencher | Preencher | Preencher | Preencher |
-| R4-A03 | Preencher após decisão coletiva | Preencher | Preencher | Preencher | Preencher |
+
 
 ### 4. Carryovers e riscos para a Sprint 5
 
-Conferir com PO/QA o estado atualizado de cada item antes de registrar encaminhamento. Não copiar automaticamente os estados históricos desta tabela.
+A ata não atribui decisões de carryover à Retrospectiva, pois não foram recuperadas confirmações sobre esse ponto. Consultar o estado atualizado no Jira e na planilha oficial antes de registrar encaminhamentos.
 
 | Referência | Ponto a revisar | Decisão / responsável / prazo |
 |---|---|---|
@@ -123,5 +115,5 @@ Conferir com PO/QA o estado atualizado de cada item antes de registrar encaminha
 
 ### 5. Encerramento e validação
 
-Registrar o principal aprendizado, as ações aprovadas, quem revisará a ata e quando. Compartilhar o registro com a equipe para correções. Só marcar como aprovada a ação que recebeu concordância explícita.
+Esta consolidação registra apenas os fatos confirmados. Horários efetivos e decisões adicionais não recuperadas permanecem em aberto para eventual correção pelos participantes.
 
