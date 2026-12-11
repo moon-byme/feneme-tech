@@ -38,9 +38,9 @@
 
 | Issue / US | Decisão | Feedback do PO/stakeholder | Evidência / comentário Jira |
 |---|---|---|---|
-| FT-117 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
-| FT-118 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
-| FT-120 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
+| FT-117 | **Aceita** | PO confirmou o aceite durante a Sprint Review | Registro de aceite funcional também consta nos registros da Sprint 4 |
+| FT-118 | **Aceita** | PO confirmou o aceite durante a Sprint Review | Registro de aceite funcional também consta nos registros da Sprint 4 |
+| FT-120 | **Aceita** | PO confirmou o aceite durante a Sprint Review | Registro de aceite funcional também consta nos registros da Sprint 4 |
 
 **Feedback futuro da professora:** foi sugerida a possibilidade de, em uma etapa futura, exportar a viagem/rota para que o motorista possa utilizá-la pelo Google Maps. A sugestão foi condicionada à implementação da funcionalidade de característica térmica. Não foi registrada como requisito já implementado nem como compromisso de entrega nesta Sprint.
 | FT-119 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
