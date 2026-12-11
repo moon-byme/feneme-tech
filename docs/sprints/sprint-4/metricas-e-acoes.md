@@ -170,7 +170,8 @@ A Scrum Master confirmou que a Sprint Planning 4 ocorreu em 01/12/2026. A ata da
 - Revisão e CI: 18/18 PRs com aprovação independente pré-merge e 18/18 CI de push na `main` com sucesso, no universo definido no relatório GitHub. CI #642 aprovado.
 - Aceite funcional: a PO aceitou FT-117, FT-118 e FT-120 (3 US / 18 SP) e conferiu suas DoD individuais. Não extrapolar o aceite para todas as tarefas nem converter automaticamente status Jira ou merge em velocity formal por DoD.
 - FT-128 e FT-129 são bugs adicionais, sem SP no baseline; mantê-los fora do denominador de 46 SP.
-- A Review deve registrar demonstração, feedback, decisões do PO e aceite/rejeição por US. A Retrospectiva deve confirmar o estado das ações da R2, aprovar novas ações com responsáveis/prazos/critério de verificação e decidir carryovers.
+- A Review de 10/12/2026 ocorreu: FT-117, FT-118 e FT-120 foram demonstradas e aceitas pela PO. A professora sugeriu, como possibilidade futura condicionada à implementação da característica térmica, exportar a viagem/rota para uso do motorista no Google Maps. Não foram recuperados resultado formal do Sprint Goal, horário efetivo, versão/deploy ou decisões adicionais de backlog.
+- A Retrospectiva de 10/12/2026 ocorreu com os três integrantes. A equipe revisou e concordou com a avaliação das dez ações da R2 apresentada na seção 6.1: sete concluídas no escopo/evidência apurados, duas parcialmente evidenciadas e uma replanejada para S6/R4. O participante não se recorda de novas ações aprovadas; isso não equivale a uma deliberação formal de que nenhuma ação seria necessária. Dependências entre tarefas e concentração da documentação no fim da Sprint foram lembradas como dificuldades. Não foram recuperadas decisões específicas de carryover ou riscos na reunião.
 
 ### 6.3. Fechamento da FT-126 e registros das cerimônias
 
@@ -178,10 +179,10 @@ A FT-126 está **Concluída no Jira desde 10/12/2026**, com os quatro critérios
 
 Permanecem como trabalho documental do fechamento da Sprint 4, sem reclassificar a FT-126 como aberta:
 
-1. Completar a ata da Planning com participantes, horários, Sprint Goal final e ratificação real das ações, conforme o que foi discutido em 01/12.
-2. Completar a ata da Review com demonstrações, feedback, decisões por US e encaminhamentos efetivamente ocorridos; confrontar com o aceite funcional da PO já registrado para FT-117, FT-118 e FT-120.
-3. Completar a ata da Retrospectiva com o estado real das ações R2, novas ações aprovadas, responsáveis, prazos e critérios verificáveis.
+1. A ata da Planning foi regularizada com os dados recuperados; presenças individuais, horários e modalidade continuam não registrados.
+2. A ata da Review registra as três demonstrações confirmadas, os aceites da PO e a sugestão futura da professora. Detalhes de execução, versão/deploy, resultado do Sprint Goal e decisões adicionais não foram recuperados.
+3. A ata da Retrospectiva registra participantes, pontos positivos e dificuldades lembrados, revisão concordada das dez ações da R2 e ausência de lembrança de novas ações aprovadas.
 4. Manter DoD, Plano de Qualidade, Análise de Riscos e Plano de Teste nas fontes oficiais atualizadas pela PO, evitando cópias divergentes neste documento.
-5. Registrar no Jira os carryovers e encaminhamentos que tenham sido efetivamente decididos, sem presumir decisões a partir de propostas.
+5. Não atribuir à Review ou à Retrospectiva decisões de carryover que não foram confirmadas; consultar o Jira para o estado operacional dos itens.
 
 
