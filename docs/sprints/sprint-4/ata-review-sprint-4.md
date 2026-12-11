@@ -41,6 +41,8 @@
 | FT-117 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
 | FT-118 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
 | FT-120 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
+
+**Feedback futuro da professora:** foi sugerida a possibilidade de, em uma etapa futura, exportar a viagem/rota para que o motorista possa utilizá-la pelo Google Maps. A sugestão foi condicionada à implementação da funcionalidade de característica térmica. Não foi registrada como requisito já implementado nem como compromisso de entrega nesta Sprint.
 | FT-119 | Aceita / Rejeitada / Condicionada | Preencher | Preencher |
 | Demais itens concluídos | Preencher por issue | Preencher | Preencher |
 
