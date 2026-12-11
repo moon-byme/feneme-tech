@@ -29,7 +29,8 @@
 
 | Observação | Evidência / exemplo | Impacto |
 |---|---|---|
-| Preencher durante a reunião | Preencher | Preencher |
+| Dependências entre tarefas/funcionalidades | Dificuldade lembrada pelo participante; não foram recuperados exemplos específicos ou datas | Podem bloquear ou condicionar o avanço de atividades dependentes |
+| Concentração da documentação no final da Sprint | Dificuldade lembrada pelo participante; não foram identificados documentos ou responsáveis específicos | Aumenta a carga de fechamento e reduz a atualização contínua dos registros |
 
 ## 4. Ações anteriores da retrospectiva R2
 
