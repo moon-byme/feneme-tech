@@ -39,6 +39,12 @@ class LogoutView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
+        if not isinstance(request.data, dict):
+            return Response(
+                {"detail": "Informe um refresh token válido."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         raw_refresh = request.data.get("refresh")
         if not isinstance(raw_refresh, str) or not raw_refresh.strip():
             return Response(
