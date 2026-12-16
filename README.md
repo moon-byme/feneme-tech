@@ -68,7 +68,7 @@ As funcionalidades abaixo foram identificadas no código disponível no reposit�
 - Consulta das entregas cadastradas.
 - Exibição dos dados da entrega e de seu status.
 - Consulta de contas ativas com perfil Motorista.
-- Atribuição e reatribuição de uma entrega a um Motorista válido.
+- Atribuição e reatribuição de uma entrega a um Motorista válido enquanto ela não estiver `ENTREGUE` (FT-139).
 
 ### Consulta de entregas — Motorista
 
@@ -368,7 +368,7 @@ As rotas abaixo correspondem à implementação identificada no backend atual.
 | `GET` | `/api/cidades/` | Gestor e Motorista | Lista as 26 cidades da lista única (nome, UF, rótulo, slug e coordenadas), somente leitura. |
 | `GET` | `/api/tipos-carga/` | Gestor e Motorista | Lista os tipos de carga com limite de temperatura, referência e fonte (somente leitura). |
 | `GET` | `/api/deliveries/{id}/status-history/` | Gestor | Retorna `delivery_id`, `current_status` e `history` (eventos em ordem cronológica), sem permitir alteração. |
-| `POST` | `/api/deliveries/{id}/assign-driver/` | Gestor | Atribui ou reatribui um Motorista à entrega. |
+| `POST` | `/api/deliveries/{id}/assign-driver/` | Gestor | Atribui ou reatribui um Motorista à entrega; recusa com 400 se ela já estiver `ENTREGUE`. |
 
 ### Exemplo de cadastro de entrega
 

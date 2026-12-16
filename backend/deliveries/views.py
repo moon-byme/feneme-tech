@@ -93,12 +93,20 @@ class DeliveryViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=["post"], url_path="assign-driver")
     def assign_driver(self, request, pk=None):
-        delivery = self.get_object()
+        self.get_object()  # 404/permissões antes de qualquer trava
         serializer = AssignDriverSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         driver = serializer.validated_data["driver_id"]
-        delivery.assigned_driver = driver
-        delivery.save(update_fields=["assigned_driver", "updated_at"])
+        with transaction.atomic():
+            # FT-139: o status é relido sob a trava para não reatribuir uma
+            # entrega concluída ao mesmo tempo pelo Motorista.
+            delivery = get_object_or_404(Delivery.objects.select_for_update(), pk=pk)
+            if delivery.status == Delivery.Status.ENTREGUE:
+                raise ValidationError({
+                    "driver_id": "Entrega já concluída: o motorista responsável não pode ser alterado.",
+                })
+            delivery.assigned_driver = driver
+            delivery.save(update_fields=["assigned_driver", "updated_at"])
         return Response(
             DeliverySerializer(delivery, context={"request": request}).data,
             status=status.HTTP_200_OK,

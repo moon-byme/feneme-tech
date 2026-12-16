@@ -47,14 +47,14 @@ class DatabaseUrlTests(TestCase):
 
 class SeedHomologacaoTests(TestCase):
     def test_creates_demo_accounts_from_environment(self):
-        env = {"HOMOLOG_GESTOR_PASSWORD": "Gestor-Demo-123!", "HOMOLOG_MOTORISTA_PASSWORD": "Motorista-Demo-123!"}
+        env = {"HOMOLOG_GESTOR_PASSWORD": "Laranja-Ponte-Hml9!", "HOMOLOG_MOTORISTA_PASSWORD": "Caju-Estrada-Hml9!"}
         with mock.patch.dict(os.environ, env):
             call_command("seed_homologacao", stdout=StringIO())
             call_command("seed_homologacao", stdout=StringIO())  # idempotente
         User = get_user_model()
         gestor = User.objects.get(username="gestor_demo")
         motorista = User.objects.get(username="motorista_demo")
-        self.assertTrue(gestor.check_password("Gestor-Demo-123!"))
+        self.assertTrue(gestor.check_password("Laranja-Ponte-Hml9!"))
         self.assertEqual(gestor.profile.role, UserProfile.Role.GESTOR)
         self.assertEqual(motorista.profile.role, UserProfile.Role.MOTORISTA)
         self.assertEqual(User.objects.filter(username__endswith="_demo").count(), 2)
