@@ -54,7 +54,12 @@ async function request<T>(path: string, token?: string, init: RequestInit = {}):
 }
 
 export const api = {
-  logout(access: string, refresh: string) {\n    return request<void>("/auth/logout/", access, {\n      method: "POST",\n      body: JSON.stringify({ refresh }),\n    });\n  },\n  login(username: string, password: string) {
+  logout(access: string, refresh: string) {
+    return request<void>("/auth/logout/", access, {
+      method: "POST",
+      body: JSON.stringify({ refresh }),
+    });
+  },\n  login(username: string, password: string) {
     return request<LoginResponse>("/auth/login/", undefined, {
       method: "POST",
       body: JSON.stringify({ username, password }),
