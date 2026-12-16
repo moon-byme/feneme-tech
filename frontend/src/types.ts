@@ -109,10 +109,28 @@ export interface AutomaticRoute {
   duration_minutes: number;
   description: string;
   encoded_polyline: string;
+  /** FT-57: nulo quando a previsão necessária não está disponível. */
+  thermal: RouteThermal | null;
+}
+
+export interface RouteThermal {
+  max_c: number;
+  average_c: number;
+  minutes_above_limit: number;
+  degree_hours: number;
+}
+
+export interface ThermalComparison {
+  limit_c: number | null;
+  source: string;
+  notice: string;
+  comparison_notice: string;
+  highlighted_route_id: number | null;
 }
 
 export interface AutomaticRoutesResponse {
   routes: AutomaticRoute[];
   notice: string;
+  thermal: ThermalComparison;
   cached: boolean;
 }
