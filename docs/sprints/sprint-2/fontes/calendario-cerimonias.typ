@@ -1,6 +1,6 @@
 // FENEME | CALENDARIO DE CERIMONIAS - SPRINT 2
 // Edite os dados abaixo no VS Code e exporte com Tinymist: Typst: Export PDF.
-// Datas e horarios futuros sao PROPOSTAS; atualizar apos confirmacao da equipe.
+// Agenda reconciliada com as atas e com a confirmação do PO; eventos sem evidência permanecem como não confirmados.
 
 #let ink = rgb("#1b3041")
 #let muted = rgb("#425a6f")
@@ -82,7 +82,7 @@
 #text(fill: muted)[Acompanhamento das tarefas pelo Jira durante a Sprint 2, com identificação de bloqueios e atualização das issues ao longo da execução. Caso a equipe combine reuniões rápidas ou horários fixos adicionais, registrá-los após confirmação. Atualizações por mensagens não devem ser descritas como reuniões realizadas.]
 
 #sec[Observações e validação]
-#text(fill: muted)[A reunião de 03/11 foi informada como realizada pelos três integrantes via WhatsApp. As reuniões futuras são previsões, não evidências de realização. Horários, plataforma e participantes dos encontros de 06 e 12/11 deverão ser confirmados pela equipe.]
+#text(fill: muted)[A Planning de 03/11 foi realizada pelos três integrantes via WhatsApp, das 19h às 22h. A Review ocorreu em 11/11, das 20h às 22h, remotamente por mensagens, conforme a ata correspondente. A Retrospectiva ocorreu em 12/11, das 19h às 19h30, presencialmente. O alinhamento complementar previsto para 06/11 permanece sem confirmação documental e não é contabilizado como reunião realizada.]
 
 #v(4pt)
 #text(fill: muted)[Responsáveis da Release 2: Scrum Master — Lethycia Zenaide Queiroz Melo; PO/DevOps — João Paulo de Araujo; QA — José Araújo Agra Neto.]
