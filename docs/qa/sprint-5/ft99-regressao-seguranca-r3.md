@@ -102,18 +102,20 @@ Sondagem exploratória executada no mesmo ambiente (não incorporada à suíte, 
 
 ## 4. Achados
 
-### A1 — `seed_homologacao` aceita senha fraca (defeito)
+### A1 — `seed_homologacao` aceita senha fraca (defeito → [FT-138](https://feneme.atlassian.net/browse/FT-138))
 
 - **Severidade:** Média. **Prioridade sugerida:** Alta (correção pequena, ambiente público).
 - O comando que cria `gestor_demo` e `motorista_demo` na partida da homologação (`render.yaml`) chama `set_password` sem `validate_password`. Com `HOMOLOG_GESTOR_PASSWORD=123` a conta foi criada e a senha aceita.
 - A FT-96 corrigiu o `create_feneme_user` e previa "avaliar outros caminhos de provisionamento"; este caminho ficou de fora. Não há indício de que a senha atual da homologação seja fraca; o defeito é a falta da barreira.
 - O mesmo vale para `seed_e2e_users`, que só roda com `DEBUG=True` ou `E2E_ALLOW_SEED=1` (risco baixo).
 - **Correção sugerida:** chamar `validate_password(password, user=user)` antes de `set_password` e falhar a partida com mensagem clara, mais teste de regressão.
+- **Decisão (PO, 15/12/2026):** corrigir na Sprint 5. Correção na branch `fix/ft-138-seed-politica-senhas`.
 
-### A2 — Gestor reatribui entrega `EM_TRANSPORTE` ou `ENTREGUE` (decisão de produto)
+### A2 — Gestor reatribui entrega `EM_TRANSPORTE` ou `ENTREGUE` (decisão de produto → [FT-139](https://feneme.atlassian.net/browse/FT-139))
 
 - `POST /assign-driver/` não verifica o status: uma entrega já `ENTREGUE` passou para outro Motorista (HTTP 200). O histórico de status mantém quem alterou cada etapa, mas a entrega concluída passa a aparecer para quem não a fez e some para quem fez.
-- O README documenta "atribuição e reatribuição" sem restringir por status. Precisa de decisão do PO: bloquear a reatribuição após `ENTREGUE` (e talvez em `EM_TRANSPORTE`) ou registrar como comportamento aceito.
+- O README documentava "atribuição e reatribuição" sem restringir por status.
+- **Decisão (PO, 15/12/2026):** bloquear a reatribuição **somente** em `ENTREGUE`, na Sprint 5. Em `PENDENTE` e `EM_TRANSPORTE` continua permitida, porque trocar o motorista durante a viagem é uma situação operacional real e o histórico de status mantém quem registrou cada etapa. Correção na branch `fix/ft-139-bloquear-reatribuicao-entregue`.
 
 ### A3 — Claim `role` de usuário sem perfil sai como `MOTORISTA` (observação, baixa)
 
@@ -121,7 +123,7 @@ Sondagem exploratória executada no mesmo ambiente (não incorporada à suíte, 
 
 ## 5. Conclusão
 
-Os controles de autorização, acesso cruzado, transição de status, JWT e não exposição de dados implementados até a R3 **não regrediram**. Há um defeito de provisionamento (A1), uma decisão de produto pendente (A2) e três controles planejados ainda ausentes (FT-95, FT-97, FT-98), registrados como risco residual. A FT-99 só pode receber aceite depois da decisão de tratamento de A1 e A2 (Gherkin Cenário 3).
+Os controles de autorização, acesso cruzado, transição de status, JWT e não exposição de dados implementados até a R3 **não regrediram**. Os achados A1 e A2 viraram FT-138 e FT-139, ambos com decisão de corrigir na Sprint 5. Três controles planejados continuam ausentes (FT-95, FT-97, FT-98) e ficam registrados como risco residual. A verificação das correções pelo QA e a reexecução após a FT-98 completam o Gherkin Cenário 3.
 
 ## 6. Como reproduzir
 
