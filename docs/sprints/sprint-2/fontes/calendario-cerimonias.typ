@@ -62,20 +62,20 @@
    Validar pendências da Planning, acordos de trabalho, impedimentos e próximos passos.],
   [Prevista\
    Plataforma a confirmar],
-  [12/11/2026\
-   Quinta-feira],
-  [A confirmar],
+  [11/11/2026\
+   Quarta-feira],
+  [20h–22h],
   [*Sprint Review 2*\
    Demonstrar o incremento e registrar feedback e aceite do PO.],
-  [Prevista\
-   Modalidade a confirmar],
+  [#text(fill: teal, weight: "bold")[Realizada]\
+   Reunião remota por mensagens],
   [12/11/2026\
    Quinta-feira],
-  [A confirmar],
+  [19h–19h30],
   [*Sprint Retrospective 2*\
    Avaliar o processo, revisar impedimentos e definir melhorias para a Sprint 3.],
-  [Prevista\
-   Modalidade a confirmar],
+  [#text(fill: teal, weight: "bold")[Realizada]\
+   Presencial],
 )
 
 #sec[Acompanhamento durante a sprint]
