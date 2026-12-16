@@ -59,7 +59,8 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ refresh }),
     });
-  },\n  login(username: string, password: string) {
+  },
+  login(username: string, password: string) {
     return request<LoginResponse>("/auth/login/", undefined, {
       method: "POST",
       body: JSON.stringify({ username, password }),
