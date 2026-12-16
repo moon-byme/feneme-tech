@@ -428,6 +428,9 @@ function App() {
                     ) : (
                       <p className="muted">Ainda sem motorista atribuído.</p>
                     )}
+                    {delivery.status === "ENTREGUE" ? (
+                      <p className="muted" data-cy="assign-locked">Entrega concluída: o motorista responsável não pode ser alterado.</p>
+                    ) : (
                     <form onSubmit={(event) => void handleAssign(event, delivery.id)} className="assign-form">
                       <label htmlFor={`driver-${delivery.id}`}>Motorista cadastrado</label>
                       <div className="assign-controls">
@@ -446,6 +449,7 @@ function App() {
                       </div>
                       {drivers.length === 0 && <small className="muted">Cadastre um usuário com perfil Motorista no Admin para habilitar a atribuição.</small>}
                     </form>
+                    )}
                   </div>
                   <DeliveryStatusHistory
                     deliveryId={delivery.id}
