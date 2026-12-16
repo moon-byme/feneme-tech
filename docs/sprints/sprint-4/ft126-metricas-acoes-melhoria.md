@@ -68,3 +68,16 @@ As propostas abaixo decorrem dos padrões observados. Permanecem **propostas**, 
 - GitHub: [PR #65](https://github.com/moon-byme/feneme-tech/pull/65), [PR #72](https://github.com/moon-byme/feneme-tech/pull/72) e [CI da main após a integração](https://github.com/moon-byme/feneme-tech/actions/runs/46928840708).
 
 **Limitação:** este documento consolida registros existentes; não executa novamente testes históricos nem substitui a ratificação da equipe, a revisão da DoD ou a Review da Sprint 4. Valores por status e estimativas são mantidos com seus universos e ressalvas originais.
+
+
+## Fechamento quantitativo e consolidação S4 — 09/12/2026
+
+O corte quantitativo da Sprint 4 foi reconstruído a partir do histórico de status e dos Story Points das 15 issues do baseline. No corte de 09/12: 41/46 SP em Done no Jira (89,1%); 38/46 SP com integração comprovada em main (82,6%); 5 SP ainda não concluídos. A FT-121 representa 3 SP em Done, mas a PR #69 foi integrada à branch feature da FT-118, não à main, e não foi localizada outra integração que leve esses arquivos à main. O total de DoD/aceite ainda não foi apurado.
+
+- [Fechamento quantitativo S4 — burndown, velocity e tabela de origem](fechamento-sprint-4.md)
+- [Conferência dos 25 critérios da DoD S4](dod-sprint-4-conferencia.md)
+- [Revisão de riscos S4](revisao-riscos-s4.md)
+- [Ata da Review 4 — modelo](ata-review-sprint-4.md)
+- [Ata da Retrospectiva 4 — modelo](ata-retrospectiva-sprint-4.md)
+
+**Limites:** as atas de Review/Retrospectiva são modelos a preencher após as reuniões reais. A ata de Planning 4 ainda precisa ser regularizada caso a cerimônia tenha ocorrido. A planilha oficial da DoD não foi localizada; a matriz Markdown não a substitui. O corte final, os relatórios nativos do Jira e as decisões do PO/QA devem ser atualizados em 10/12.

@@ -1,22 +1,22 @@
 # Ata da Sprint Planning 4 — Feneme
 
-**Data prevista:** 01/12/2026  
-**Sprint:** FT Sprint 4 · 01 a 10/12/2026 · Release 3  
-**Facilitador:** José Araújo Agra Neto — Scrum Master  
-**Modalidade:** preencher durante a reunião  
-**Horário de início/término:** preencher com os horários reais  
-**Status do documento:** modelo de registro; completar durante/após a Planning. Não representa uma reunião já realizada.
+**Data:** 01/12/2026  
+**Sprint:** FT Sprint 4 · 01 a 10/12/2026 · Release 3 (Jira Sprint ID 5)  
+**Facilitador previsto:** José Araújo Agra Neto — Scrum Master. A presença/facilitação efetiva não foi registrada nas fontes recuperadas.  
+**Modalidade:** não registrada.  
+**Horário da reunião:** início e término não registrados. O Jira registra o início da sprint às 11h18min30s BRT; esse horário é o início da sprint, não deve ser interpretado como horário de início da Planning.  
+**Status do documento:** registro de reunião realizada em 01/12/2026, conforme confirmação do Scrum Master na FT-126 (comentário Jira 10407) e metadados da Sprint 4 no Jira.
 
-> Esta ata deve registrar somente o que for efetivamente discutido e decidido em 01/12. Campos em branco não devem ser preenchidos por suposição.
+> A realização da Planning está confirmada. A ata foi regularizada com as informações documentadas; não se atribuem presenças individuais, falas ou decisões adicionais sem evidência.
 
 ## 1. Participantes
 
-| Integrante | Papel na R3 | Presença |
+| Integrante da equipe R3 | Papel | Registro de presença |
 | --- | --- | --- |
-| José Araújo Agra Neto | Scrum Master | A confirmar na reunião |
-| Lethycia Zenaide Queiroz Melo | PO / DevOps | A confirmar na reunião |
-| João Paulo de Araujo | QA | A confirmar na reunião |
-| Professora / convidada (se houver) | — | Registrar somente se participar |
+| José Araújo Agra Neto | Scrum Master | Presença individual não registrada na ata/fonte recuperada |
+| Lethycia Zenaide Queiroz Melo | PO / DevOps | Presença individual não registrada na ata/fonte recuperada |
+| João Paulo de Araujo | QA | Presença individual não registrada na ata/fonte recuperada |
+| Professora / convidada | Stakeholder | Não há registro recuperado de participação |
 
 ## 2. Objetivo da Planning
 
@@ -24,17 +24,11 @@ Validar o backlog preparado para a Sprint 4, esclarecer dependências ainda aber
 
 ## 3. Sprint Goal
 
-**Proposta preparada pela PO:**
+**Objetivo registrado no Jira para a Sprint 4 (ID 5):**
 
 > Permitir que o Gestor cadastre a entrega com cidades, tipo de carga e horário de saída e consulte até três rotas reais e distintas no mapa, com tratamento de falhas e substituição coordenada do cadastro manual de trajetos.
 
-**Decisão efetiva do time:** preencher após discussão.
-
-- [ ] Aprovado sem alterações.
-- [ ] Aprovado com alterações descritas abaixo.
-- [ ] Não aprovado; registrar encaminhamento.
-
-**Redação final aprovada:** preencher.
+Os metadados da Sprint 4 registram que o objetivo foi preparado pela PO em 30/11/2026 e formalizado com o time na Planning de 01/12. Não foi recuperada uma ata contemporânea que registre alterações de redação ou ressalvas individuais; por isso, esta é a redação final que consta no campo Goal do Jira, sem atribuir falas ou votação específica aos participantes.
 
 ## 4. Baseline do backlog
 
@@ -49,13 +43,13 @@ A preparação consultada em 30/11 registra **15 itens / 46 SP** na Sprint 4. A 
 
 **Estado na preparação:** 12 itens em “Pronto para a sprint” e 3 em andamento (FT-115, FT-116 e FT-67). Manter os estados reais; não reiniciar trabalho já iniciado.
 
-**Confirmação na reunião:** registrar se o grupo confirma o baseline ou se houve mudança aprovada. Qualquer alteração deve registrar issue, motivo, impacto em SP, responsável e decisão do PO/time.
+**Resultado documentado:** o baseline da Sprint 4 foi mantido em 15 itens / 46 SP. A preparação da PO registra que a equipe havia confirmado capacidade para assumir as tarefas atribuídas no período de 01 a 10/12. Não foi localizada uma ata contemporânea com registro de votação ou alteração do baseline na reunião; não há mudança de escopo da Planning documentada nas fontes consultadas.
 
 ## 5. Capacidade e compromisso
 
 A PO informou em 30/11 que o grupo já confirmou que consegue assumir o trabalho atribuído para o período de 01 a 10/12. O registro desta reunião deve documentar esse alinhamento, sem solicitar nova coleta de horas ou presumir agendas individuais.
 
-**Confirmação/ressalvas comunicadas na Planning:** preencher com o resultado real.
+**Registro disponível:** em 30/11, a PO informou que a equipe já havia confirmado capacidade para assumir os 15 itens / 46 SP atribuídos. Não foram recuperadas ressalvas individuais, redistribuições ou uma nova deliberação de capacidade feita durante a reunião de 01/12.
 
 ## 6. Dependências e limites de escopo
 
@@ -67,7 +61,7 @@ A PO informou em 30/11 que o grupo já confirmou que consegue assumir o trabalho
 | FT-31 / FT-63 | Permanecem na Sprint 5, totalizando 7 SP, para verificação integral após FT-118 e FT-57; não fazem parte do baseline de 15 itens / 46 SP da Sprint 4 |
 
 **Resultado do alinhamento técnico FT-119 entre executor e QA:** confirmado: o QA concordou com a sequência proposta. A execução deve preservar/arquivar os dados legados e manter o fluxo manual até que o substituto por rotas automáticas esteja utilizável.  
-**Responsável por cada encaminhamento e prazo acordado:** preencher.
+**Registro disponível:** a concordância do QA com a sequência de preservação/arquivamento dos dados legados e manutenção do fluxo manual até que o substituto automático estivesse utilizável foi confirmada pelo Scrum Master. Não foram recuperados prazo adicional ou responsável nominal acordado durante a Planning, além das atribuições já existentes no backlog.
 
 ## 7. Definition of Done (DoD)
 
@@ -143,13 +137,13 @@ Registrar somente impedimentos reais. Para cada um, identificar impacto, respons
 | 2 |  |  |  |  |
 | 3 |  |  |  |  |
 
-## 10. Início da Sprint
+## 10. Início da Sprint — conferência posterior dos metadados Jira
 
-- Sprint 4 iniciada no Jira após as decisões da Planning? preencher Sim/Não.
-- Horário real de início: preencher.
-- Sprint Goal final registrado no Jira? preencher.
-- Baseline final conferido: preencher quantidade de issues e SP.
-- Alterações aprovadas em relação ao baseline: listar ou registrar “nenhuma”.
+- Sprint 4 iniciada no Jira: **Sim**.
+- Horário registrado pelo Jira: **01/12/2026 às 11h18min30s BRT** (14h18min30s UTC). Esse é o início formal da sprint, não o horário da reunião Planning.
+- Sprint Goal registrado no Jira: **Sim**, com a redação reproduzida na seção 3; o campo informa formalização com o time na Planning de 01/12.
+- Baseline: **15 itens / 46 SP**.
+- Alterações documentadas no baseline durante a Planning: **nenhuma alteração registrada**. Os bugs FT-128 e FT-129 foram adicionados posteriormente como escopo adicional, fora do baseline.
 - Link do board / Sprint: https://feneme.atlassian.net/jira/software/projects/FT/boards/1
 
 ## 11. Encaminhamentos pós-Planning
@@ -162,11 +156,17 @@ Registrar somente impedimentos reais. Para cada um, identificar impacto, respons
 | Vincular matriz/fixtures e plano de execução de QA | João — QA | Conforme FT-125 | Pendente |
 | Acompanhar board, dependências e impedimentos até a Review | José — SM | Durante a S4 | Pendente |
 
-## 12. Validação do registro
+## 12. Validação e limitações do registro
 
-**Revisão pelos participantes:** preencher após a ata ser compartilhada.  
-**Observações/correções solicitadas:** preencher.  
-**Versão final e data de publicação:** preencher.
+- **Realização da Planning:** confirmada pelo Scrum Master na FT-126, comentário 10407, em 10/12/2026; a Sprint 4 também possui metadados de início/Goal no Jira.
+- **Horário de início e término da reunião, modalidade e lista de presença:** não recuperados nas fontes consultadas. Não foram inferidos a partir do horário de início da sprint.
+- **Sprint Goal:** redação final conforme campo Goal da Sprint 4 no Jira; os metadados registram formalização com o time na Planning.
+- **Capacidade:** confirmação de 15 itens / 46 SP informada pela PO em 30/11 e preservada no baseline.
+- **DoD:** aprovação coletiva já confirmada em 26/11/2026; esta ata não a reapresenta como votação ocorrida na Planning.
+- **Sequência FT-119:** concordância do QA confirmada pelo Scrum Master; detalhes e horário da conversa não recuperados.
+- **Revisão pelos participantes e correções solicitadas:** não há registro recuperado de validação posterior da ata. Solicitar conferência da equipe antes de marcar o documento como ratificado.
+
+**Versão:** regularização documental em 10/12/2026. Fontes: Jira FT-126, comentário 10407; metadados da Sprint 4 (ID 5); preparação PO/DevOps de 30/11; confirmação de aprovação coletiva da DoD e concordância QA/FT-119 já registradas no planejamento.
 
 ---
 
