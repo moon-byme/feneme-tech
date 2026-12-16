@@ -153,8 +153,18 @@ class RoutesReliabilityTests(APITestCase):
         http.__enter__.return_value.read.return_value = json.dumps({"routes": three_routes()[:1]}).encode()
         opener.return_value.open.side_effect = [http, HTTPError("https://example.invalid", 503, SECRET, {}, None)]
         with patch("routing.service.waypoints", return_value=[(-7.5, -35.5)]):
-            self.assert_failure("upstream")
-        self.assertFalse(RouteCache.objects.exists())
+            with self.assertLogs("feneme.routing", level="WARNING") as logs:
+                response = self.client.post(self.url)
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(len(response.data["routes"]), 1)
+        self.assertEqual(
+            response.data["notice"],
+            "Rota única encontrada; não foi possível comparar alternativas.",
+        )
+        self.assertIn("Rota alternativa indisponível: upstream", "\n".join(logs.output))
+        self.assertNotIn(SECRET, response.content.decode())
+        self.assertNotIn(SECRET, "\n".join(logs.output))
+        self.assertTrue(RouteCache.objects.exists())
 
     @patch("routing.client.build_opener")
     def test_saturated_transport_rejects_without_waiting(self, opener):
