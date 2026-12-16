@@ -40,7 +40,7 @@ Em homologação, `DJANGO_DEBUG=False`: cookies só por HTTPS, `ALLOWED_HOSTS` e
 
 1. Entrar em <https://dashboard.render.com> com a conta GitHub e autorizar o repositório `moon-byme/feneme-tech`.
 2. **New → Blueprint** → escolher o repositório, branch `main`. O Render lê o `render.yaml` e cria `feneme-homologacao` e `feneme-homologacao-db`.
-3. Informar `HOMOLOG_GESTOR_PASSWORD` e `HOMOLOG_MOTORISTA_PASSWORD` quando o Render pedir (senhas fortes; compartilhar com a equipe só por mensagem privada).
+3. Informar `HOMOLOG_GESTOR_PASSWORD` e `HOMOLOG_MOTORISTA_PASSWORD` quando o Render pedir (senhas fortes; compartilhar com a equipe só por mensagem privada). Desde a FT-138, `seed_homologacao` aplica a política de senhas do Django: no mínimo 8 caracteres, não comum, não só números e **não parecida com o nome da conta** (ex.: `Gestor-Demo-123!` é recusada para `gestor_demo`). Senha fora da política interrompe a partida do serviço, sem alterar as contas.
 4. Aguardar o primeiro deploy e abrir `https://<serviço>.onrender.com/api/health/`.
 5. No serviço: **Settings → Deploy Hook → copiar** a URL.
 6. No GitHub: criar o secret `RENDER_DEPLOY_HOOK_URL` (Deploy Hook) e a variável `HOMOLOGACAO_URL` (URL pública).

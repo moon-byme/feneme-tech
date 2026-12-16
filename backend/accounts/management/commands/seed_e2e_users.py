@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 
 from accounts.models import UserProfile
+from accounts.password_policy import ensure_valid_password
 
 E2E_USERS = (("gestor_e2e", "GESTOR"), ("motorista_e2e", "MOTORISTA"), ("motorista_outro_e2e", "MOTORISTA"))
 
@@ -22,6 +23,9 @@ class Command(BaseCommand):
         password = os.getenv("E2E_PASSWORD")
         if not password:
             raise CommandError("Defina E2E_PASSWORD com a senha das contas de teste.")
+
+        for username, _ in E2E_USERS:
+            ensure_valid_password(password, username, origin="E2E_PASSWORD")
 
         User = get_user_model()
         for username, role in E2E_USERS:
