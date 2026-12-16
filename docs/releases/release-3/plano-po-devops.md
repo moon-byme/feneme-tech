@@ -1,6 +1,6 @@
 # Plano de trabalho de PO e DevOps da Release 3
 
-**Responsável:** Lethycia Zenaide Queiroz Melo · **R3:** 01 a 22/12/2026 · **Sprints:** 4 e 5 · **Preparado em:** 30/11/2026.
+**Responsável:** Lethycia Zenaide Queiroz Melo · **R3:** 01 a 22/12/2026 · **Sprints:** 4 e 5 · **Preparado em:** 30/11/2026 · **Alinhamento S5/S6:** 09/12/2026.
 
 A R3 deve permitir consultar rotas reais e comparar sua exposição prevista ao calor, com decisão final do Gestor. PO mantém escopo, prioridades e aceites; DevOps mantém integração, homologação, versionamento e evidências. Os papéis de SM e QA continuam separados: José Araújo Agra Neto e João Paulo de Araujo, respectivamente.
 
@@ -13,9 +13,10 @@ A R3 deve permitir consultar rotas reais e comparar sua exposição prevista ao 
 | Substituição coordenada | FT-119 | Remover o fluxo manual junto da entrada do substituto, preservando dados conforme decisão de migração |
 | Qualidade S4 | FT-121, FT-33, FT-67, FT-125 | Confiabilidade, regras, segurança, usabilidade e preparação dos testes |
 | Acompanhamento S4 | FT-126 e FT-124 | Métricas, impedimentos e DoD com SM |
-| Diferencial S5 | FT-57 e FT-122 | Comparação térmica e registro da decisão do Gestor |
+| Diferencial S5 | FT-57 | Comparação térmica e destaque de menor exposição; persistência da escolha FT-122 na S6 |
 | Verificação S5 | FT-31 e FT-63 | Determinismo e risco R04 após FT-118 e FT-57, com todos os critérios de seleção e cálculo térmico |
-| Operação S5 | FT-127 e FT-76 | Cobertura recorrente do backend, artefatos e comparação com a meta acordada |
+| Acessibilidade S5 | FT-101 | Login, cadastro, mapa e comparação térmica disponíveis; extensão das telas da S6 na FT-130 |
+| Qualidade R3 | FT-76 e FT-9 | Medição Q-08 reproduzível, com universo, resultado e limitações; automação FT-127 na S6/R4 |
 
 O [registro da Planning 4](../../sprints/sprint-4/preparacao-po-devops.md) reúne os 15 itens / 46 SP atribuídos e assumidos pelo time, conforme confirmação informada pela PO em 30/11. A execução será organizada por blocos de trabalho de 01 a 10/12. Se a Sprint 4 atrasar, proteger FT-57 na Sprint 5 e discutir o replanejamento de FT-98/FT-99, conforme [Release 3 no Jira e FT-112](https://feneme.atlassian.net/browse/FT-112). O escopo atual segue a decisão da PO de manter na S4 os itens concluíveis com as dependências disponíveis nessa sprint.
 
@@ -47,19 +48,21 @@ Aplicar a DoD vigente, sem alteração dos critérios nesta preparação. Os res
 
 Essas pendências devem ser acompanhadas na FT-124/FT-126. Esta lista não afirma que as planilhas externas já foram preenchidas.
 
-## Evolução do pipeline na R3
+## Pipeline da R3 e evolução na R4
 
 Reutilizar o [workflow existente](../../../.github/workflows/ci.yml) e o [guia de homologação](../../devops/homologacao.md).
 
 1. Manter backend, build frontend, E2E e segurança como pré-requisitos do deploy em push na main.
 2. Usar mocks de Google Routes, Maps e Open-Meteo; versionar apenas fixtures sanitizadas. A retirada dos cenários manuais na FT-119 deve entrar junto dos testes do novo fluxo.
-3. Na FT-127, combinar com QA/PO ferramenta, módulos elegíveis, exclusões e meta de cobertura. A referência proposta é ≥70%; não criar bloqueio por percentual sem decisão registrada.
-4. Publicar relatório de cobertura e resumo com linhas cobertas/elegíveis. Um passo de testes frontend ignorado por ausência de script não equivale a teste unitário aprovado.
+3. Na FT-127 (Sprint 6 / R4), combinar com QA/PO ferramenta, módulos elegíveis, exclusões e meta de cobertura. A referência proposta é ≥70%; não criar bloqueio por percentual sem decisão registrada.
+4. Na R3, registrar a medição reproduzível da Q-08 (FT-76/FT-9), com linhas cobertas/elegíveis e limitações; a publicação recorrente automática no CI será entregue pela FT-127 na S6. Um passo de testes frontend ignorado por ausência de script não equivale a teste unitário aprovado.
 5. Confirmar disponibilidade e validade do banco, variáveis, cotas e restrições da hospedagem antes das demonstrações.
 6. Reproduzir deploy e conferir o health check do SHA esperado. Rollback de código não desfaz automaticamente migração de banco.
 7. Preservar segredos nos locais previstos no guia; não publicar chaves, senhas, URL de banco ou Deploy Hook em issues, evidências ou arquivos.
 
-A implementação da FT-127 permanece planejada para a Sprint 5, antes da regressão e do fechamento. Este plano não a declara executada.
+A implementação da FT-127 fica planejada para a Sprint 6 / Release 4, conforme alinhamento de 09/12/2026. A medição Q-08 da R3 permanece necessária; a ausência de automação recorrente deve constar como limitação, com evidência da forma de medição disponível. O registro não declara implementação ou aceite.
+
+A escolha persistida FT-122 e o resumo FT-100 também ficam na S6; a FT-101 cobre as telas disponíveis na S5, com extensão FT-130 na S6. FT-94/FT-97 ficam no backlog desejável. Ver [alinhamento das sprints](../../sprints/sprint-5/alinhamento-sprints-5-6.md).
 
 ### Registro de resposta a falhas
 
@@ -95,8 +98,8 @@ Usar uma decisão por item e manter o histórico de rejeições/condições. Ace
 | --- | --- | --- | --- |
 | R1 | Backlog, prioridades, objetivo, DoD e notas | Repositório, templates, CI e ambiente documentado | [v1.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v1.0.0); manter ressalvas e conferência histórica |
 | R2 | Refinamento pós-Review, aceites, objetivos S2/S3 e notas | Homologação automatizada, relatório, tag e release | [v2.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v2.0.0); carryovers Google/R10 encaminhados à R3 |
-| R3 | Repriorização motivada, backlog preparado para S5, aceite e notas do incremento real | Cobertura ou análise equivalente, deploy repetível, resposta a falhas e release versionada | Execução e fechamento pendentes das Sprints 4/5 |
-| R4 | Backlog final, notas finais e comunicação do valor no Demo Day | Homologação final estável, infraestrutura reproduzível e relatório final | Preparar conforme FT-102 a FT-105, na Sprint 6 |
+| R3 | Repriorização motivada, comparação térmica, aceite e notas do incremento real | Medição Q-08 reproduzível com limitações, deploy repetível, resposta a falhas e release versionada | Execução e fechamento pendentes das Sprints 4/5 |
+| R4 | Registro da escolha, resumo, horários, extensão de acessibilidade e comunicação do valor no Demo Day | Automação Q-08 (FT-127), homologação estável, infraestrutura reproduzível e relatório final | Preparar conforme FT-102 a FT-105, na Sprint 6 |
 
 Os documentos históricos da R1/R2 não são reescritos para parecerem entregas da R3. Fontes: [aceite do PO da S3](../release-2/aceite-po-sprint-3.md), [pipeline R2](../release-2/relatorio-pipeline.md), [FT-50](https://feneme.atlassian.net/browse/FT-50), [FT-112](https://feneme.atlassian.net/browse/FT-112) e [FT-124](https://feneme.atlassian.net/browse/FT-124).
 
@@ -105,3 +108,7 @@ Os documentos históricos da R1/R2 não são reescritos para parecerem entregas 
 Antes do fechamento, preencher: versão/tag acordada; commit exato e CI; funcionalidades aceitas e valor ao Gestor/Motorista; correções; migrações e compatibilidade; limitações; URL de homologação; pendências e destino.
 
 A tag e a GitHub Release da R3 só devem ser criadas depois da Review, dos aceites aplicáveis, da DoD e da validação do commit final. Não foi publicada uma R3 antecipada.
+
+## Registro funcional do PO da Sprint 4 — 10/12/2026
+
+O [registro funcional e aceite](../../sprints/sprint-4/aceite-po-sprint-4.md), a [conferência de PO/DevOps](../../sprints/sprint-4/conferencia-po-devops-review.md) e a [validação do mapa](../../sprints/sprint-4/roteiro-validacao-mapa-real.md) consolidam as evidências da Sprint 4. A FT-120 foi aceita com mapa real em desktop e evidência anterior com mocks em 360 px. A PO confirmou o funcionamento da homologação e informou o preenchimento da DoD no Jira. A organização do produto permanece alinhada à PR #80: comparação térmica na S5 e registro da escolha/resumo na sequência da S6.

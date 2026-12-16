@@ -76,3 +76,9 @@ José e Lethycia entram no projeto com papel de leitura, para acompanhar uso, co
 ## Contingência
 
 Se a conta ou a API ficarem indisponíveis, o sistema usa o cache de rotas (RN-07) quando houver e mostra aviso quando não houver; os demais fluxos continuam funcionando ([DA-CON-JP-02, FT-121](https://feneme.atlassian.net/browse/FT-121); risco [R10, FT-116](https://feneme.atlassian.net/browse/FT-116)).
+
+## Configuração validada para a conferência do PO — 10/12/2026
+
+A [validação local de rotas e mapa](../sprints/sprint-4/roteiro-validacao-mapa-real.md) registrou sucesso com Google real em desktop, seleção de rota e cache. A PO confirmou o funcionamento da homologação após a autorização do domínio por João.
+
+No desenvolvimento, a chave do servidor fica em GOOGLE_MAPS_API_KEY no .env da raiz; a chave do navegador fica em VITE_GOOGLE_MAPS_JS_KEY no frontend/.env ou no ambiente do build. No Render, o campo VALUE contém somente o valor da chave. O frontend deve ser reconstruído após alterar sua chave, e o backend reiniciado após alterar a chave do servidor. Cada endereço/porta usado pelo navegador deve constar das restrições correspondentes. As configurações locais permanecem ignoradas pelo Git.

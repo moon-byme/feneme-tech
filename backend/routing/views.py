@@ -1,3 +1,5 @@
+import logging
+
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -23,6 +25,8 @@ def automatic_routes(request, pk):
                         status=status.HTTP_400_BAD_REQUEST)
     try:
         return Response(generate(delivery.origin_city, delivery.destination_city))
-    except RoutesUnavailable:
+    except RoutesUnavailable as exc:
+        # Categoria fechada, sem traceback, chave, headers ou resposta externa.
+        logging.getLogger("feneme.routing").warning("Rotas indisponíveis: %s", exc.reason)
         return Response({"detail": UNAVAILABLE_NOTICE},
                         status=status.HTTP_503_SERVICE_UNAVAILABLE)

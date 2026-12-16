@@ -20,7 +20,7 @@ A rotação consta no [README](../../../README.md#release-3) e na versão Releas
 
 > Permitir que o Gestor cadastre a entrega com cidades, tipo de carga e horário de saída e consulte até três rotas reais e distintas no mapa, com tratamento de falhas e sem depender do cadastro manual de trajetos.
 
-A comparação de exposição térmica e o registro da rota escolhida permanecem na Sprint 5: [FT-57](https://feneme.atlassian.net/browse/FT-57) e [FT-122](https://feneme.atlassian.net/browse/FT-122). GPS, temperatura medida da carga e refrigeração continuam fora do escopo.
+Na previsão original de 30/11, comparação térmica e registro da escolha estavam na S5. **Alinhamento de 09/12:** [FT-57](https://feneme.atlassian.net/browse/FT-57) permanece na S5; [FT-122](https://feneme.atlassian.net/browse/FT-122) fica na S6/R4, antes do resumo FT-100. GPS, temperatura medida da carga e refrigeração continuam fora do escopo.
 
 ## Backlog atribuído e assumido pelo time
 
@@ -125,7 +125,7 @@ A DoD apresentada não substitui os critérios de aceite das histórias. Revisã
 - R1 e R2 têm GitHub Releases publicadas: [v1.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v1.0.0) e [v2.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v2.0.0).
 - O [último CI da main consultado](https://github.com/moon-byme/feneme-tech/actions/runs/45910164567) terminou com backend, frontend, E2E, segurança e deploy aprovados.
 - Em 30/11, o health check respondeu HTTP 200, status e banco OK, no commit a3ceec34250b0c72ab5bbbb95456b74f01a6ce7d, igual à main. Houve timeout na primeira tentativa e sucesso na segunda; abrir a homologação antes da apresentação.
-- A evolução de cobertura já está na [FT-127](https://feneme.atlassian.net/browse/FT-127), Sprint 5 / R3. Ferramenta, universo e meta precisam de acordo com QA/PO antes de criar bloqueio por percentual.
+- A evolução de cobertura já está na [FT-127](https://feneme.atlassian.net/browse/FT-127), Sprint 6 / R4 conforme alinhamento de 09/12, preservando a medição Q-08 da R3 em FT-76/FT-9. Ferramenta, universo e meta precisam de acordo com QA/PO antes de criar bloqueio por percentual.
 - Proteção da main revalidada por API com autenticação Git existente: uma aprovação obrigatória, checks de backend/frontend/E2E, branch atualizada e regras também para administradores. Force push e exclusão desabilitados.
 
 Detalhes no [plano de PO e DevOps da R3](../../releases/release-3/plano-po-devops.md) e na [linha de base de DevOps](../../releases/release-3/linha-base-devops.md).

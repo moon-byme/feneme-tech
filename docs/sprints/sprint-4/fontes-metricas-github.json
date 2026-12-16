@@ -1,0 +1,642 @@
+{
+  "cutoffBRT": "2026-12-10T07:30:00-03:00",
+  "period": {
+    "start": "2026-12-01T11:18:30-03:00",
+    "scheduledEnd": "2026-12-10T23:30:00-03:00"
+  },
+  "main_sha": "05acd84541a340cacc4e7bfbc922ca07abe07726",
+  "githubEligibleBaseline": {
+    "items": 11,
+    "sp": 39,
+    "method": "Um item contado uma vez, na integração main que completa o escopo verificado; SP são pesos do Jira, datas e SHAs do GitHub. FT-118 usa #79 devido às correções finais."
+  },
+  "jiraBaseline": {
+    "items": 15,
+    "sp": 46,
+    "doneItems": 15,
+    "doneSP": 46
+  },
+  "additionalBugs": [
+    {
+      "key": "FT-128",
+      "spAtCutoff": 1,
+      "pr": 74
+    },
+    {
+      "key": "FT-129",
+      "spAtCutoff": 1,
+      "pr": 77
+    }
+  ],
+  "outsideGitHubSeries": [
+    {
+      "key": "FT-115",
+      "sp": 2,
+      "reason": "Configuração Google; documentação antecedente #48, conclusão fora do GitHub."
+    },
+    {
+      "key": "FT-116",
+      "sp": 1,
+      "reason": "Reavaliação de risco registrada no Jira/planilha."
+    },
+    {
+      "key": "FT-125",
+      "sp": 2,
+      "reason": "Plano de testes oficial no Google Doc, QA10403/10405."
+    },
+    {
+      "key": "FT-126",
+      "sp": 2,
+      "reason": "Análise inicial em main #66; acompanhamento final no PR83 ainda draft no corte."
+    }
+  ],
+  "deliveries": [
+    {
+      "key": "FT-33",
+      "sp": 3,
+      "pr": 70,
+      "merged_at": "2026-12-08T21:20:08Z",
+      "merge_sha": "d276a760aaab7dc0c5642c7fa1ff0510f5e1dac0",
+      "pr_head": "f8ea23c1daddce60edb84957b01fee109011ff32",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/70",
+      "dayBRT": "2026-12-08"
+    },
+    {
+      "key": "FT-37",
+      "sp": 5,
+      "pr": 72,
+      "merged_at": "2026-12-03T01:06:38Z",
+      "merge_sha": "258e9e18b7a0453d4389a096f749a60daf134f2f",
+      "pr_head": "53d96f75e2e188c0f3c38d6fb255a51f25fab689",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/72",
+      "dayBRT": "2026-12-02"
+    },
+    {
+      "key": "FT-67",
+      "sp": 2,
+      "pr": 75,
+      "merged_at": "2026-12-07T16:28:07Z",
+      "merge_sha": "491a0953d1d04d9ac812ca21dec2639e3efb2b37",
+      "pr_head": "94c0f24dc284053fb8168b94ecb76e6be34c0bc7",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/75",
+      "dayBRT": "2026-12-07"
+    },
+    {
+      "key": "FT-68",
+      "sp": 2,
+      "pr": 72,
+      "merged_at": "2026-12-03T01:06:38Z",
+      "merge_sha": "258e9e18b7a0453d4389a096f749a60daf134f2f",
+      "pr_head": "53d96f75e2e188c0f3c38d6fb255a51f25fab689",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/72",
+      "dayBRT": "2026-12-02"
+    },
+    {
+      "key": "FT-82",
+      "sp": 1,
+      "pr": 81,
+      "merged_at": "2026-12-09T22:55:04Z",
+      "merge_sha": "3a95ac496d51967fe779d1ce1a4a57baecbebf56",
+      "pr_head": "36560ad876f5d6b654a31e93f253abcff5487b22",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/81",
+      "dayBRT": "2026-12-09"
+    },
+    {
+      "key": "FT-96",
+      "sp": 2,
+      "pr": 67,
+      "merged_at": "2026-12-01T23:44:42Z",
+      "merge_sha": "d7ec1a90786366b06eb6fe6b3595264862831cd5",
+      "pr_head": "3d9e8e83ca65e2bc2cfd6b724b6b4987fff243d8",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/67",
+      "dayBRT": "2026-12-01"
+    },
+    {
+      "key": "FT-117",
+      "sp": 5,
+      "pr": 73,
+      "merged_at": "2026-12-04T00:13:31Z",
+      "merge_sha": "10bb9e5791ac9e021d41095f9908b221c582824a",
+      "pr_head": "5a8016d9d608bcb2473e480217ad5501d8669d85",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/73",
+      "dayBRT": "2026-12-03"
+    },
+    {
+      "key": "FT-118",
+      "sp": 8,
+      "pr": 79,
+      "merged_at": "2026-12-09T23:06:32Z",
+      "merge_sha": "650086cd4af5dfa8ab7c55726b4fa0492f5c5aae",
+      "pr_head": "74b1017f90b811e484441130c742169ea4d7e49e",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/79",
+      "dayBRT": "2026-12-09"
+    },
+    {
+      "key": "FT-119",
+      "sp": 3,
+      "pr": 78,
+      "merged_at": "2026-12-09T00:07:31Z",
+      "merge_sha": "31558184f31dff3df3797df40988a9790a22bbd2",
+      "pr_head": "8a4df9cafddff5015911d65ed7799e62bdaefb3b",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/78",
+      "dayBRT": "2026-12-08"
+    },
+    {
+      "key": "FT-120",
+      "sp": 5,
+      "pr": 76,
+      "merged_at": "2026-12-08T22:54:59Z",
+      "merge_sha": "4921b4c62261f7f671399b6d64edf1992beb5696",
+      "pr_head": "348e2ee7e33c2a72a1b7fac85e4b16932acd18d2",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/76",
+      "dayBRT": "2026-12-08"
+    },
+    {
+      "key": "FT-121",
+      "sp": 3,
+      "pr": 79,
+      "merged_at": "2026-12-09T23:06:32Z",
+      "merge_sha": "650086cd4af5dfa8ab7c55726b4fa0492f5c5aae",
+      "pr_head": "74b1017f90b811e484441130c742169ea4d7e49e",
+      "url": "https://github.com/moon-byme/feneme-tech/pull/79",
+      "dayBRT": "2026-12-09"
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-12-01",
+      "integrated": 2,
+      "remaining": 37,
+      "idealRemaining": 39
+    },
+    {
+      "date": "2026-12-02",
+      "integrated": 9,
+      "remaining": 30,
+      "idealRemaining": 34.67
+    },
+    {
+      "date": "2026-12-03",
+      "integrated": 14,
+      "remaining": 25,
+      "idealRemaining": 30.33
+    },
+    {
+      "date": "2026-12-04",
+      "integrated": 14,
+      "remaining": 25,
+      "idealRemaining": 26
+    },
+    {
+      "date": "2026-12-05",
+      "integrated": 14,
+      "remaining": 25,
+      "idealRemaining": 21.67
+    },
+    {
+      "date": "2026-12-06",
+      "integrated": 14,
+      "remaining": 25,
+      "idealRemaining": 17.33
+    },
+    {
+      "date": "2026-12-07",
+      "integrated": 16,
+      "remaining": 23,
+      "idealRemaining": 13
+    },
+    {
+      "date": "2026-12-08",
+      "integrated": 27,
+      "remaining": 12,
+      "idealRemaining": 8.67
+    },
+    {
+      "date": "2026-12-09",
+      "integrated": 39,
+      "remaining": 0,
+      "idealRemaining": 4.33
+    },
+    {
+      "date": "2026-12-10",
+      "integrated": 39,
+      "remaining": 0,
+      "idealRemaining": 0
+    }
+  ],
+  "reviewEvidence": [
+    {
+      "pr": 82,
+      "author": "LittleNeto",
+      "head": "9c07e2377bae5577be3005846689bebd19891f0b",
+      "merge": "2026-12-10T00:24:22Z",
+      "approvals": [
+        {
+          "by": "moon-byme",
+          "commit": "9c07e2377bae5577be3005846689bebd19891f0b",
+          "at": "2026-12-10T00:18:28Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 79,
+      "author": "moon-byme",
+      "head": "74b1017f90b811e484441130c742169ea4d7e49e",
+      "merge": "2026-12-09T23:06:32Z",
+      "approvals": [
+        {
+          "by": "jpauloaraujo",
+          "commit": "74b1017f90b811e484441130c742169ea4d7e49e",
+          "at": "2026-12-09T23:06:23Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 80,
+      "author": "moon-byme",
+      "head": "6133b3f315c61f4b9dae85a92fe0988e359c0f26",
+      "merge": "2026-12-09T23:21:23Z",
+      "approvals": [
+        {
+          "by": "jpauloaraujo",
+          "commit": "6133b3f315c61f4b9dae85a92fe0988e359c0f26",
+          "at": "2026-12-09T23:21:12Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 81,
+      "author": "jpauloaraujo",
+      "head": "36560ad876f5d6b654a31e93f253abcff5487b22",
+      "merge": "2026-12-09T22:55:04Z",
+      "approvals": [
+        {
+          "by": "moon-byme",
+          "commit": "36560ad876f5d6b654a31e93f253abcff5487b22",
+          "at": "2026-12-09T22:54:56Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 78,
+      "author": "LittleNeto",
+      "head": "8a4df9cafddff5015911d65ed7799e62bdaefb3b",
+      "merge": "2026-12-09T00:07:31Z",
+      "approvals": [
+        {
+          "by": "jpauloaraujo",
+          "commit": "8a4df9cafddff5015911d65ed7799e62bdaefb3b",
+          "at": "2026-12-09T00:07:12Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 77,
+      "author": "jpauloaraujo",
+      "head": "682b95687cfef3daa0782a44459f53af3776a513",
+      "merge": "2026-12-08T23:09:40Z",
+      "approvals": [
+        {
+          "by": "LittleNeto",
+          "commit": "682b95687cfef3daa0782a44459f53af3776a513",
+          "at": "2026-12-08T23:09:16Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 76,
+      "author": "jpauloaraujo",
+      "head": "348e2ee7e33c2a72a1b7fac85e4b16932acd18d2",
+      "merge": "2026-12-08T22:54:59Z",
+      "approvals": [
+        {
+          "by": "LittleNeto",
+          "commit": "348e2ee7e33c2a72a1b7fac85e4b16932acd18d2",
+          "at": "2026-12-08T22:52:01Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 70,
+      "author": "LittleNeto",
+      "head": "f8ea23c1daddce60edb84957b01fee109011ff32",
+      "merge": "2026-12-08T21:20:08Z",
+      "approvals": [
+        {
+          "by": "moon-byme",
+          "commit": "d8f6c0c43223bfd03daa780cb5c7f845b110d024",
+          "at": "2026-12-08T20:52:26Z",
+          "headMatch": false
+        },
+        {
+          "by": "jpauloaraujo",
+          "commit": "f8ea23c1daddce60edb84957b01fee109011ff32",
+          "at": "2026-12-08T21:07:18Z",
+          "headMatch": true
+        },
+        {
+          "by": "moon-byme",
+          "commit": "f8ea23c1daddce60edb84957b01fee109011ff32",
+          "at": "2026-12-08T21:10:05Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 66,
+      "author": "LittleNeto",
+      "head": "788d15d6a2d2e0120cfdf399822b2e68aec9962d",
+      "merge": "2026-12-08T21:09:41Z",
+      "approvals": [
+        {
+          "by": "moon-byme",
+          "commit": "788d15d6a2d2e0120cfdf399822b2e68aec9962d",
+          "at": "2026-12-08T21:09:24Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 71,
+      "author": "LittleNeto",
+      "head": "3b5197972918d9ecde1f44ee7e44378b293087d2",
+      "merge": "2026-12-08T21:00:36Z",
+      "approvals": [
+        {
+          "by": "moon-byme",
+          "commit": "3b5197972918d9ecde1f44ee7e44378b293087d2",
+          "at": "2026-12-08T15:09:49Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 75,
+      "author": "jpauloaraujo",
+      "head": "94c0f24dc284053fb8168b94ecb76e6be34c0bc7",
+      "merge": "2026-12-07T16:28:07Z",
+      "approvals": [
+        {
+          "by": "moon-byme",
+          "commit": "94c0f24dc284053fb8168b94ecb76e6be34c0bc7",
+          "at": "2026-12-07T16:27:58Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 74,
+      "author": "moon-byme",
+      "head": "73b4784ab31bc0f4e68821415d03fdb05dbc017b",
+      "merge": "2026-12-04T23:49:31Z",
+      "approvals": [
+        {
+          "by": "jpauloaraujo",
+          "commit": "73b4784ab31bc0f4e68821415d03fdb05dbc017b",
+          "at": "2026-12-04T23:49:18Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 73,
+      "author": "jpauloaraujo",
+      "head": "5a8016d9d608bcb2473e480217ad5501d8669d85",
+      "merge": "2026-12-04T00:13:31Z",
+      "approvals": [
+        {
+          "by": "moon-byme",
+          "commit": "5a8016d9d608bcb2473e480217ad5501d8669d85",
+          "at": "2026-12-04T00:13:22Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 72,
+      "author": "jpauloaraujo",
+      "head": "53d96f75e2e188c0f3c38d6fb255a51f25fab689",
+      "merge": "2026-12-03T01:06:38Z",
+      "approvals": [
+        {
+          "by": "LittleNeto",
+          "commit": "53d96f75e2e188c0f3c38d6fb255a51f25fab689",
+          "at": "2026-12-03T01:04:43Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 65,
+      "author": "LittleNeto",
+      "head": "ed594f31344714bc7ce9db6f70a77e34ba1d70bd",
+      "merge": "2026-12-02T16:48:33Z",
+      "approvals": [
+        {
+          "by": "jpauloaraujo",
+          "commit": "ed594f31344714bc7ce9db6f70a77e34ba1d70bd",
+          "at": "2026-12-02T16:46:25Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 68,
+      "author": "moon-byme",
+      "head": "cffc601a4a4fdcf970988f40541f99ffc67d64ce",
+      "merge": "2026-12-02T00:32:05Z",
+      "approvals": [
+        {
+          "by": "LittleNeto",
+          "commit": "cffc601a4a4fdcf970988f40541f99ffc67d64ce",
+          "at": "2026-12-02T00:19:35Z",
+          "headMatch": true
+        },
+        {
+          "by": "jpauloaraujo",
+          "commit": "cffc601a4a4fdcf970988f40541f99ffc67d64ce",
+          "at": "2026-12-02T00:31:47Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 67,
+      "author": "moon-byme",
+      "head": "3d9e8e83ca65e2bc2cfd6b724b6b4987fff243d8",
+      "merge": "2026-12-01T23:44:42Z",
+      "approvals": [
+        {
+          "by": "jpauloaraujo",
+          "commit": "3d9e8e83ca65e2bc2cfd6b724b6b4987fff243d8",
+          "at": "2026-12-01T23:44:32Z",
+          "headMatch": true
+        }
+      ]
+    },
+    {
+      "pr": 64,
+      "author": "moon-byme",
+      "head": "da67bc038b048918a63aca229bc7d6e5188e6ba5",
+      "merge": "2026-12-01T15:17:36Z",
+      "approvals": [
+        {
+          "by": "jpauloaraujo",
+          "commit": "da67bc038b048918a63aca229bc7d6e5188e6ba5",
+          "at": "2026-12-01T13:16:32Z",
+          "headMatch": true
+        },
+        {
+          "by": "LittleNeto",
+          "commit": "da67bc038b048918a63aca229bc7d6e5188e6ba5",
+          "at": "2026-12-01T14:46:53Z",
+          "headMatch": true
+        }
+      ]
+    }
+  ],
+  "mainRuns": [
+    {
+      "id": 48439441616,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48439441616",
+      "sha": "05acd84541a340cacc4e7bfbc922ca07abe07726",
+      "created": "2026-12-10T00:24:25Z",
+      "result": "success"
+    },
+    {
+      "id": 48429654752,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48429654752",
+      "sha": "02209470eb00a97122948548484b51993ad7e588",
+      "created": "2026-12-09T23:21:25Z",
+      "result": "success"
+    },
+    {
+      "id": 48427167257,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48427167257",
+      "sha": "650086cd4af5dfa8ab7c55726b4fa0492f5c5aae",
+      "created": "2026-12-09T23:06:35Z",
+      "result": "success"
+    },
+    {
+      "id": 48425228515,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48425228515",
+      "sha": "3a95ac496d51967fe779d1ce1a4a57baecbebf56",
+      "created": "2026-12-09T22:55:07Z",
+      "result": "success"
+    },
+    {
+      "id": 48193126438,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48193126438",
+      "sha": "31558184f31dff3df3797df40988a9790a22bbd2",
+      "created": "2026-12-09T00:07:34Z",
+      "result": "success"
+    },
+    {
+      "id": 48183895752,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48183895752",
+      "sha": "af50e61dbb1c3bbfd9a96add19db62b8683b2a35",
+      "created": "2026-12-08T23:09:43Z",
+      "result": "success"
+    },
+    {
+      "id": 48181399686,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48181399686",
+      "sha": "4921b4c62261f7f671399b6d64edf1992beb5696",
+      "created": "2026-12-08T22:55:01Z",
+      "result": "success"
+    },
+    {
+      "id": 48164005844,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48164005844",
+      "sha": "d276a760aaab7dc0c5642c7fa1ff0510f5e1dac0",
+      "created": "2026-12-08T21:20:11Z",
+      "result": "success"
+    },
+    {
+      "id": 48162003763,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48162003763",
+      "sha": "2815ed627da2986883bfd84ae97ac8109a868bbf",
+      "created": "2026-12-08T21:09:44Z",
+      "result": "success"
+    },
+    {
+      "id": 48160257840,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/48160257840",
+      "sha": "f33a7c6043fceab084a6bd939981d41422112b35",
+      "created": "2026-12-08T21:00:39Z",
+      "result": "success"
+    },
+    {
+      "id": 47866807852,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/47866807852",
+      "sha": "491a0953d1d04d9ac812ca21dec2639e3efb2b37",
+      "created": "2026-12-07T16:28:10Z",
+      "result": "success"
+    },
+    {
+      "id": 47449778919,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/47449778919",
+      "sha": "0d8d38b59bd78f3786883fe624798e6c373aa661",
+      "created": "2026-12-04T23:49:34Z",
+      "result": "success"
+    },
+    {
+      "id": 47234429008,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/47234429008",
+      "sha": "10bb9e5791ac9e021d41095f9908b221c582824a",
+      "created": "2026-12-04T00:13:34Z",
+      "result": "success"
+    },
+    {
+      "id": 47008788472,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/47008788472",
+      "sha": "258e9e18b7a0453d4389a096f749a60daf134f2f",
+      "created": "2026-12-03T01:06:41Z",
+      "result": "success"
+    },
+    {
+      "id": 46928840708,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/46928840708",
+      "sha": "d25bdb7bb37bfc80b09e9554da24920545aec64d",
+      "created": "2026-12-02T16:48:38Z",
+      "result": "success"
+    },
+    {
+      "id": 46779709246,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/46779709246",
+      "sha": "5fb80e42943a27a262988a3d9e835d541eb54f21",
+      "created": "2026-12-02T00:32:08Z",
+      "result": "success"
+    },
+    {
+      "id": 46772651691,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/46772651691",
+      "sha": "d7ec1a90786366b06eb6fe6b3595264862831cd5",
+      "created": "2026-12-01T23:44:45Z",
+      "result": "success"
+    },
+    {
+      "id": 46677341823,
+      "url": "https://github.com/moon-byme/feneme-tech/actions/runs/46677341823",
+      "sha": "938a2d6505e47953772335282890ea8d7e75f03f",
+      "created": "2026-12-01T15:17:41Z",
+      "result": "success"
+    }
+  ],
+  "endpoints": [
+    "https://api.github.com/repos/moon-byme/feneme-tech/pulls?state=all&sort=updated&direction=desc&per_page=100",
+    "https://api.github.com/repos/moon-byme/feneme-tech/actions/runs?branch=main&per_page=100"
+  ],
+  "notes": [
+    "Snapshot operacional antes do encerramento real. Não constitui velocity por DoD nem avaliação docente.",
+    "Bugs tiveram estimativas adicionadas em 10/12; não retroagir seus pontos ao baseline de 46.",
+    "As quatro fontes oficiais de planilhas/documentos serão atualizadas diretamente pela PO, conforme orientação desta conversa."
+  ]
+}

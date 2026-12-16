@@ -12,7 +12,7 @@
 | Deploy desse run | Disparo e espera da nova versão concluídos com sucesso, sem tratar etapas ignoradas como implantação |
 | Health check em 30/11 | HTTP 200; status ok; database ok; SHA igual à main |
 | Releases publicadas | v1.0.0 e v2.0.0 |
-| Próxima evolução | FT-127, cobertura de linhas do backend no CI, planejada para a Sprint 5 |
+| Próxima evolução | Previsão original de 30/11: FT-127 na S5; alinhamento de 09/12: Sprint 6 / R4. A medição Q-08 da R3 permanece em FT-76/FT-9 |
 | Proteção da main | Revalidada por API com autenticação Git existente: uma aprovação, descarte de aprovações antigas, checks backend/frontend/E2E, base atualizada e regras para administradores; force push e exclusão desabilitados |
 
 Health check consultado: https://feneme-homologacao.onrender.com/api/health/ . A primeira tentativa atingiu timeout de 50 s; a segunda retornou em aproximadamente 7 s:
