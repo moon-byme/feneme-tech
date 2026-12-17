@@ -66,14 +66,24 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
         <div className="automatic-routes-result" aria-live="polite">
           <p className="muted">Fonte: Google Maps{result.cached ? " · Resultado em cache" : ""}</p>
           {result.notice && <p className="message" role="status" data-cy="automatic-route-notice">{result.notice}</p>}
-          {result.thermal?.limit_c !== null && result.thermal?.limit_c !== undefined && (
+          {result.thermal && (
             <div className="thermal-summary" data-cy="thermal-summary">
               <strong>Recomendação térmica</strong>
-              <span>Limite da carga: {formatNumber(result.thermal.limit_c)} °C · fonte: {result.thermal.source}</span>
+              {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
+                <span>Limite da carga: {formatNumber(result.thermal.limit_c)} °C · fonte: {result.thermal.source}</span>
+              )}
+              <span className="thermal-notice" data-cy="thermal-notice">{result.thermal.notice}</span>
               {result.thermal.highlighted_route_id !== null && (
                 <span className="thermal-recommendation" data-cy="thermal-recommendation">
                   Escolha a Rota {result.thermal.highlighted_route_id}: menor exposição ao calor.
                 </span>
+              )}
+              {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
+                <div className="thermal-explanation" data-cy="thermal-explanation">
+                  <strong>Como interpretar</strong>
+                  <span>Máx. e média são temperaturas previstas no trajeto; minutos acima do limite e grau-hora medem a exposição acima do limite.</span>
+                  <span>A rota indicada tem menor grau-hora. Se a diferença for menor que 0,5 grau-hora, a mais rápida vence; se todas ficarem dentro do limite, vence a menor média.</span>
+                </div>
               )}
               {result.thermal.comparison_notice && (
                 <span className="message" role="status" data-cy="thermal-comparison-notice">

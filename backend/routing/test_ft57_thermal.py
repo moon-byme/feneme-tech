@@ -15,6 +15,8 @@ from catalog.models import CargoType, City
 from deliveries.models import Delivery
 from routing.tests import three_routes
 from routing.thermal import (
+    MISSING_INPUT_NOTICE,
+    THERMAL_NOTICE,
     calculate_route_thermal,
     highlight_route,
     sample_route_points,
@@ -179,6 +181,7 @@ class ThermalComparisonApiTests(APITestCase):
         self.assertEqual(response.status_code, 200, response.data)
         self.assertEqual(len(response.data["routes"]), 3)
         self.assertEqual(response.data["thermal"]["limit_c"], 23.0)
+        self.assertEqual(response.data["thermal"]["notice"], THERMAL_NOTICE)
         self.assertEqual(response.data["thermal"]["highlighted_route_id"], 2)
         self.assertEqual(response.data["thermal"]["comparison_notice"], "")
         for route in response.data["routes"]:
@@ -200,3 +203,18 @@ class ThermalComparisonApiTests(APITestCase):
         self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
         fetch_routes.assert_called_once()
         fetch_weather.assert_called_once()
+
+    @patch("routing.service.compute_routes", return_value=three_routes())
+    def test_missing_thermal_inputs_keep_routes_and_expose_notice(self, fetch_routes):
+        self.delivery.cargo_type = None
+        self.delivery.departure_at = None
+        self.delivery.save(update_fields=["cargo_type", "departure_at"])
+
+        response = self.client.post(self.url)
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["thermal"]["limit_c"], None)
+        self.assertEqual(response.data["thermal"]["notice"], MISSING_INPUT_NOTICE)
+        self.assertEqual(response.data["thermal"]["comparison_notice"], "")
+        self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
+        fetch_routes.assert_called_once()

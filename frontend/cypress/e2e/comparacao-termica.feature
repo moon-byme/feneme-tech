@@ -24,3 +24,9 @@ Funcionalidade: Comparar a exposição térmica das rotas
     Quando o Gestor abre a comparação
     Então o painel informa que a comparação térmica está incompleta
     E nenhuma rota recebe o selo de menor exposição ao calor
+
+  @US-09 @excecao
+  Cenário: Informar ausência de dados para comparação térmica
+    Dado que a comparação térmica não tem tipo de carga ou horário de saída
+    Quando o Gestor abre a comparação
+    Então o painel térmico informa que faltam dados para a comparação
