@@ -533,6 +533,7 @@ Todos os integrantes podem colaborar com o desenvolvimento, revisão e validaç�
 - [Spikes das rotas e da comparação térmica](docs/produto/spikes-rotas-google.md): resultados de 13–14/11/2026 e scripts em [`scripts/spikes/`](scripts/spikes/).
 - [Google Maps Platform](docs/devops/google-maps-platform.md): chaves, cotas, alertas e uso no CI.
 - [Homologação](docs/devops/homologacao.md): deploy automatizado no Render, segredos, rollback e limitações do plano gratuito.
+- [Consolidação da FT-135](docs/devops/ft-135-consolidacao-evidencias.md): fontes, métricas Q-08/Q-09, publicação da R2 e registro de incidentes sem misturar universos.
 
 As atas de 09/10 e os dois registros da reunião de 19/10 foram **elaborados retrospectivamente em 10/11/2026**. Os registros de 19/10 descrevem o mesmo encontro, com referências cruzadas: avaliação das pendências da Sprint 0 e preparação da Sprint 1, sem afirmar uma cerimônia independente de Sprint Retrospective.
 
