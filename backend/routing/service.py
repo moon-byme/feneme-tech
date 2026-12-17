@@ -23,10 +23,9 @@ from routing.thermal import (
 )
 from weather.client import ForecastUnavailable, fetch_hourly_forecasts
 
-SINGLE_ROUTE_NOTICE = "Rota única encontrada; não foi possível comparar alternativas."
+SINGLE_ROUTE_NOTICE = "Foi encontrada apenas 1 rota significativamente diferente."
 SHORT_NOTICE = "Trajeto curto: condições térmicas equivalentes."
 UNAVAILABLE_NOTICE = "Não foi possível obter as rotas agora; tente novamente."
-ROUTE_SELECTION_VERSION = 2
 
 
 def normalize(raw, rules):
@@ -85,17 +84,6 @@ def choose(routes, rules):
         if shared > rules["max_overlap"]:
             break
         chosen.append(candidates.pop(index))
-    # O provedor pode devolver alternativas válidas que compartilham grande
-    # parte do traçado. Ainda assim, quando houver até 3 opções distintas,
-    # mostre-as ao Gestor em vez de reduzir a lista a uma única rota.
-    chosen_keys = {route_key(route) for route in chosen}
-    for candidate in candidates:
-        if len(chosen) >= rules["max_routes"]:
-            break
-        if route_key(candidate) in chosen_keys:
-            continue
-        chosen.append(candidate)
-        chosen_keys.add(route_key(candidate))
     return chosen
 
 
@@ -113,7 +101,7 @@ def cache_key(origin, destination, rules):
     # pelo PO ou correção das cidades invalida automaticamente o resultado.
     data = [origin.pk, origin.latitude, origin.longitude,
             destination.pk, destination.latitude, destination.longitude,
-            ROUTE_SELECTION_VERSION, rules]
+            rules]
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 

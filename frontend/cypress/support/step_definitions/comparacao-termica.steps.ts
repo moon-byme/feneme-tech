@@ -36,7 +36,7 @@ Given("que a comparação térmica encontrou indicadores para 3 rotas", () => {
         highlighted_route_id: 2,
       },
     },
-  }).as("thermalRoutes");
+  }).as("automaticRoutes");
 });
 
 Given("que a comparação térmica está incompleta", () => {
@@ -54,7 +54,7 @@ Given("que a comparação térmica está incompleta", () => {
         highlighted_route_id: null,
       },
     },
-  }).as("thermalRoutes");
+  }).as("automaticRoutes");
 });
 
 Then("cada rota exibe seus indicadores térmicos", () => {
@@ -74,7 +74,8 @@ Then("a rota 2 recebe o selo de menor exposição ao calor", () => {
 
 Then("o painel informa que a comparação térmica está incompleta", () => {
   panel().find("[data-cy=thermal-comparison-notice]")
-    .should("be.visible").and("contain.text", "incompleta");
+    .should("be.visible").and("contain.text", "melhor rota")
+    .and("contain.text", "faltam previsões");
 });
 
 Then("nenhuma rota recebe o selo de menor exposição ao calor", () => {

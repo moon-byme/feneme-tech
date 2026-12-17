@@ -79,15 +79,6 @@ class GeometryTests(SimpleTestCase):
             for b in selected[i + 1:]:
                 self.assertLessEqual(overlap(a["samples"], b["samples"], 1), 0.6)
 
-    def test_selection_fills_provider_alternatives_when_tracings_are_similar(self):
-        raw = [
-            route(200, 7200, PATHS[0], True),
-            route(201, 7300, PATHS[0], False),
-            route(202, 7400, PATHS[0], False),
-        ]
-        selected = choose(normalize(raw, settings.ROUTE_RULES), settings.ROUTE_RULES)
-        self.assertEqual(len(selected), 3)
-
     def test_duration_limit_inclusive_and_long_route_limit(self):
         for km, factor in [(300, 1.5), (301, 1.3)]:
             with self.subTest(km=km):
@@ -160,7 +151,7 @@ class RoutesIntegrationTests(APITestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.data["routes"]), 1)
         self.assertEqual(response.data["notice"],
-                         "Rota única encontrada; não foi possível comparar alternativas.")
+                         "Foi encontrada apenas 1 rota significativamente diferente.")
         self.assertEqual(fetch.call_count, 4)
         self.assertIsNone(fetch.call_args_list[0].kwargs["via"])
         self.assertTrue(all(c.kwargs["via"] is not None for c in fetch.call_args_list[1:]))
@@ -170,7 +161,7 @@ class RoutesIntegrationTests(APITestCase):
         response = self.client.post(self.url)
         self.assertTrue(response.data["cached"])
         self.assertEqual(response.data["notice"],
-                         "Rota única encontrada; não foi possível comparar alternativas.")
+                        "Foi encontrada apenas 1 rota significativamente diferente.")
         self.assertEqual(fetch.call_count, 4)
 
     @patch("routing.service.waypoints", return_value=[(-7.5, -35.5)])
@@ -182,7 +173,7 @@ class RoutesIntegrationTests(APITestCase):
         self.assertEqual(len(response.data["routes"]), 1)
         self.assertEqual(
             response.data["notice"],
-            "Rota única encontrada; não foi possível comparar alternativas.",
+            "Foi encontrada apenas 1 rota significativamente diferente.",
         )
 
     @patch("routing.service.compute_routes")
