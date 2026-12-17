@@ -81,8 +81,7 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
               {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
                 <div className="thermal-explanation" data-cy="thermal-explanation">
                   <strong>Como interpretar</strong>
-                  <span>Máx. e média são temperaturas previstas no trajeto; minutos acima do limite e grau-hora medem a exposição acima do limite.</span>
-                  <span>A rota indicada tem menor grau-hora. Se a diferença for menor que 0,5 grau-hora, a mais rápida vence; se todas ficarem dentro do limite, vence a menor média.</span>
+                  <span>A melhor rota é a que apresenta menor exposição ao calor. Em caso de empate, priorizamos a rota mais rápida.</span>
                 </div>
               )}
               {result.thermal.comparison_notice && (
