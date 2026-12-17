@@ -64,7 +64,7 @@ function App() {
   const [deliveryError, setDeliveryError] = useState("");
   const [notice, setNotice] = useState("");
 
-  const logout = useCallback((message = "") => {
+  const clearSession = useCallback((message = "") => {
     sessionStorage.removeItem(SESSION_KEY);
     setSession(null);
     setDeliveries([]);
@@ -73,6 +73,21 @@ function App() {
     setError(message);
     setNotice("");
   }, []);
+
+  const logout = useCallback(async (message = "") => {
+    if (!message && session) {
+      try {
+        await api.logout(session.access, session.refresh);
+      } catch (e) {
+        // A sessão local deve ser encerrada mesmo se a API estiver indisponível.
+        clearSession(e instanceof ApiError && !e.status
+          ? "Sessão encerrada neste navegador, mas não foi possível confirmar a revogação no servidor."
+          : "");
+        return;
+      }
+    }
+    clearSession(message);
+  }, [session, clearSession]);
 
   const expireSession = useCallback(() => logout(SESSION_EXPIRED), [logout]);
 
