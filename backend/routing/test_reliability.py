@@ -159,7 +159,7 @@ class RoutesReliabilityTests(APITestCase):
         self.assertEqual(len(response.data["routes"]), 1)
         self.assertEqual(
             response.data["notice"],
-            "Rota única encontrada; não foi possível comparar alternativas.",
+            "Foi encontrada apenas 1 rota significativamente diferente.",
         )
         self.assertIn("Rota alternativa indisponível: upstream", "\n".join(logs.output))
         self.assertNotIn(SECRET, response.content.decode())
