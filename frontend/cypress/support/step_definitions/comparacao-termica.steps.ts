@@ -57,6 +57,24 @@ Given("que a comparação térmica está incompleta", () => {
   }).as("automaticRoutes");
 });
 
+Given("que a comparação térmica não tem tipo de carga ou horário de saída", () => {
+  cy.intercept("POST", "**/api/deliveries/*/automatic-routes/", {
+    statusCode: 200,
+    body: {
+      routes: ROUTES.map((route) => ({ ...route, thermal: null })),
+      notice: "",
+      cached: false,
+      thermal: {
+        limit_c: null,
+        source: "Open-Meteo",
+        notice: "Informe o tipo de carga e o horário de saída para comparar a exposição térmica.",
+        comparison_notice: "",
+        highlighted_route_id: null,
+      },
+    },
+  }).as("automaticRoutes");
+});
+
 Then("cada rota exibe seus indicadores térmicos", () => {
   panel().find("[data-cy=route-thermal-metrics]").should("have.length", 3)
     .first().should("contain.text", "Máx. 26 °C")
@@ -80,4 +98,10 @@ Then("o painel informa que a comparação térmica está incompleta", () => {
 
 Then("nenhuma rota recebe o selo de menor exposição ao calor", () => {
   panel().find(".thermal-flag").should("not.exist");
+});
+
+Then("o painel térmico informa que faltam dados para a comparação", () => {
+  panel().find("[data-cy=thermal-summary]").should("be.visible")
+    .and("contain.text", "Informe o tipo de carga e o horário de saída")
+    .and("not.contain.text", "Limite da carga:");
 });
