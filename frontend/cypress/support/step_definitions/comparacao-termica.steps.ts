@@ -86,7 +86,8 @@ Given("que a comparação térmica não tem tipo de carga ou horário de saída"
 Then("cada rota exibe seus indicadores térmicos", () => {
   panel().find("[data-cy=route-thermal-metrics]").should("have.length", 3)
     .first().should("contain.text", "Máx. 26 °C")
-    .and("contain.text", "2,3 grau-hora");
+    .and("contain.text", "2,3 °C·h");
+  panel().find("[data-cy=forecast-source]").should("contain.text", "Open-Meteo");
   panel().find("[data-cy=thermal-notice]")
     .should("contain.text", "Temperatura prevista do ambiente")
     .and("contain.text", "não temperatura medida da carga");
