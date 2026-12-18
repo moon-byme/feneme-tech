@@ -49,6 +49,10 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
     setSelectedId((current) => (current === id ? null : id));
   }
 
+  function formatNumber(value: number, maximumFractionDigits = 1): string {
+    return value.toLocaleString("pt-BR", { maximumFractionDigits });
+  }
+
   return (
     <section className="route-alternatives" data-cy={`automatic-routes-${delivery.id}`} aria-label="Rotas automáticas">
       <div className="route-alternatives-heading"><small>ROTAS AUTOMÁTICAS</small></div>
@@ -62,6 +66,44 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
         <div className="automatic-routes-result" aria-live="polite">
           <p className="muted">Fonte: Google Maps{result.cached ? " · Resultado em cache" : ""}</p>
           {result.notice && <p className="message" role="status" data-cy="automatic-route-notice">{result.notice}</p>}
+          {result.thermal && (
+            <div className="thermal-summary" data-cy="thermal-summary">
+              <strong>Recomendação térmica</strong>
+              {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
+                <div className="thermal-limit" data-cy="thermal-limit">
+                  <span>Limite de referência da carga: {formatNumber(result.thermal.limit_c)} °C
+                    {result.thermal.limit_is_derived ? " (limite derivado)" : ""}.</span>
+                  {result.thermal.limit_reference && <span>{result.thermal.limit_reference}</span>}
+                  {result.thermal.limit_source_name && result.thermal.limit_source_url && (
+                    <span>Fonte do limite: <a href={result.thermal.limit_source_url} target="_blank" rel="noopener noreferrer">
+                      {result.thermal.limit_source_name}
+                    </a></span>
+                  )}
+                </div>
+              )}
+              <span className="thermal-notice" data-cy="thermal-notice">{result.thermal.notice}</span>
+              <span className="thermal-notice" data-cy="forecast-source">Fonte da previsão: {result.thermal.source}.</span>
+              {result.thermal.highlighted_route_id !== null && (
+                <span className="thermal-recommendation" data-cy="thermal-recommendation">
+                  Escolha a Rota {result.thermal.highlighted_route_id}: menor exposição ao calor.
+                </span>
+              )}
+              {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
+                <div className="thermal-explanation" data-cy="thermal-explanation">
+                  <strong>Como interpretar</strong>
+                  <span>Máxima: maior temperatura prevista nos pontos da rota. Média: temperatura média ponderada pelo tempo de percurso.</span>
+                  <span>Minutos acima do limite: tempo estimado em que a temperatura supera o limite de referência da carga.</span>
+                  <span>Grau-hora: exposição acumulada acima do limite, em °C·h; quanto menor, melhor.</span>
+                  <span>A melhor rota é a que apresenta menor exposição ao calor. Em caso de empate técnico, priorizamos a rota mais rápida.</span>
+                </div>
+              )}
+              {result.thermal.comparison_notice && (
+                <span className="message" role="status" data-cy="thermal-comparison-notice">
+                  {result.thermal.comparison_notice}
+                </span>
+              )}
+            </div>
+          )}
           {result.routes.length > 0 && (
             <RouteMap
               routes={mapRoutes}
@@ -91,11 +133,21 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
                         {route.id}
                       </span>
                       <strong>Rota {route.id}</strong>
+                      {result.thermal?.highlighted_route_id === route.id && (
+                        <span className="route-flag thermal-flag">Menor exposição ao calor</span>
+                      )}
                       {selectedId === route.id && <span className="route-flag">destacada</span>}
                     </span>
                     <span data-cy="automatic-route-distance">{route.distance_km.toLocaleString("pt-BR")} km</span>
                     <span data-cy="automatic-route-duration">{route.duration_minutes.toLocaleString("pt-BR")} min</span>
                     <span className="route-roads" data-cy="automatic-route-roads">{route.description}</span>
+                    {route.thermal && (
+                      <span className="route-thermal-metrics" data-cy="route-thermal-metrics">
+                        Máx. {formatNumber(route.thermal.max_c)} °C · média {formatNumber(route.thermal.average_c)} °C
+                        <br />
+                        Acima do limite: {formatNumber(route.thermal.minutes_above_limit)} min · {formatNumber(route.thermal.degree_hours, 2)} °C·h
+                      </span>
+                    )}
                   </button>
                 </li>
               );

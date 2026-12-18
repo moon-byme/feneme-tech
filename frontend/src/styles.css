@@ -108,6 +108,13 @@ h2 { font-size: 1.35rem; margin-bottom: 0; }
 .map-pin { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #c5221f; color: #fff; font-size: .66rem; font-weight: 800; }
 .map-unavailable { display: grid; gap: 4px; margin: 0 0 10px; padding: 12px 14px; border: 1px dashed #cfdcd5; border-radius: 10px; background: #f8faf9; color: #46605a; font-size: .84rem; line-height: 1.5; }
 .route-hint { font-size: .78rem !important; }
+.thermal-summary { display: grid; gap: 4px; margin: 10px 0; padding: 11px 12px; border: 1px solid #d7e8dc; border-radius: 10px; background: #f2f9f4; color: var(--green-dark); font-size: .83rem; line-height: 1.45; }
+.thermal-summary .muted { font-size: .74rem; margin: 0; }
+.thermal-notice { color: #46605a; font-size: .76rem; }
+.thermal-recommendation { font-weight: 800; color: var(--green); }
+.thermal-explanation { display: grid; gap: 2px; margin-top: 3px; padding-top: 5px; border-top: 1px solid #d7e8dc; color: #46605a; font-size: .76rem; }
+.thermal-explanation strong { color: var(--green-dark); }
+.thermal-summary .message { margin-top: 4px; background: #fff8e8; border: 1px solid #f0dfb8; color: #76531b; font-size: .78rem; }
 .automatic-route-list li { padding: 0; border-left: 5px solid transparent; transition: opacity .15s ease, box-shadow .15s ease; }
 .automatic-route-list li.is-active { box-shadow: 0 0 0 2px var(--green); }
 .automatic-route-list li.is-dimmed { opacity: .7; }
@@ -117,7 +124,9 @@ h2 { font-size: 1.35rem; margin-bottom: 0; }
 .route-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .route-swatch { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: .74rem; font-weight: 800; }
 .route-flag { border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: .66rem; font-weight: 800; padding: 2px 7px; text-transform: uppercase; letter-spacing: .04em; }
+.thermal-flag { background: #dcefe4; }
 .route-roads { color: var(--muted); font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere; }
+.route-thermal-metrics { color: var(--green-dark); font-size: .78rem; line-height: 1.45; }
 .forecast { border-top: 1px solid #edf1ee; padding: 13px 0; }
 .section-label { display: block; color: #809088; font-size: .64rem; letter-spacing: .1em; font-weight: 800; margin-bottom: 8px; }
 .forecast .assign-controls { align-items: flex-end; }

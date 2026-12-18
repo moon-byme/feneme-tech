@@ -1,6 +1,7 @@
 """US-17 / FT-118: geração determinística, seleção e cache de rotas."""
 import hashlib
 import json
+import logging
 import math
 from datetime import timedelta
 from time import monotonic
@@ -12,6 +13,15 @@ from catalog.models import City
 from routing.client import RoutesUnavailable, compute_routes
 from routing.geometry import decode_polyline, overlap, sample, waypoints
 from routing.models import RouteCache
+from routing.thermal import (
+    INCOMPLETE_NOTICE,
+    MISSING_INPUT_NOTICE,
+    THERMAL_NOTICE,
+    calculate_route_thermal,
+    highlight_route,
+    sample_route_points,
+)
+from weather.client import ForecastUnavailable, fetch_hourly_forecasts
 
 SINGLE_ROUTE_NOTICE = "Foi encontrada apenas 1 rota significativamente diferente."
 SHORT_NOTICE = "Trajeto curto: condições térmicas equivalentes."
@@ -90,7 +100,8 @@ def cache_key(origin, destination, rules):
     # As coordenadas e parâmetros fazem parte da identidade; recalibração
     # pelo PO ou correção das cidades invalida automaticamente o resultado.
     data = [origin.pk, origin.latitude, origin.longitude,
-            destination.pk, destination.latitude, destination.longitude, rules]
+            destination.pk, destination.latitude, destination.longitude,
+            rules]
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
@@ -132,7 +143,15 @@ def generate(origin, destination):
         if len(selected) < rules["max_routes"]:
             cities = City.objects.exclude(pk__in=[origin.pk, destination.pk])
             for via in waypoints(start, end, cities, rules):
-                candidates.extend(fetch(via))
+                try:
+                    candidates.extend(fetch(via))
+                except RoutesUnavailable as exc:
+                    # Uma alternativa lenta ou indisponível não deve apagar
+                    # as rotas diretas que já foram obtidas.
+                    logging.getLogger("feneme.routing").warning(
+                        "Rota alternativa indisponível: %s", exc.reason,
+                    )
+                    continue
                 selected = choose(candidates, rules)
                 if len(selected) >= rules["max_routes"]:
                     break
@@ -146,3 +165,66 @@ def generate(origin, destination):
         key=key, defaults={"payload": payload, "created_at": timezone.now()},
     )
     return {**payload, "cached": False}
+
+
+def add_thermal_comparison(payload, departure_at, cargo_type):
+    limit_c = cargo_type.limit_c if cargo_type is not None else None
+    """Anexa a comparação térmica sem contaminar o cache de rotas.
+
+    O cache de FT-118 é compartilhado por entregas com a mesma origem/destino,
+    enquanto a FT-57 depende do horário e do tipo de carga de cada entrega.
+    Por isso os indicadores são calculados depois que o payload de rotas é lido.
+    """
+    routes = payload.get("routes", [])
+    if departure_at is None or limit_c is None:
+        return {
+            **payload,
+            "routes": [{**route, "thermal": None} for route in routes],
+            "thermal": {
+                "limit_c": None,
+                "source": "Open-Meteo",
+                "limit_source_name": None,
+                "limit_source_url": None,
+                "limit_reference": None,
+                "limit_is_derived": None,
+                "notice": MISSING_INPUT_NOTICE,
+                "comparison_notice": "",
+                "highlighted_route_id": None,
+            },
+        }
+
+    decorated = []
+    try:
+        for route in routes:
+            points = decode_polyline(route["encoded_polyline"])
+            samples = sample_route_points(points)
+            coordinates = [(latitude, longitude) for latitude, longitude, _ in samples]
+            series = fetch_hourly_forecasts(coordinates)
+            thermal = calculate_route_thermal(
+                route, samples, series, departure_at, float(limit_c),
+            )
+            decorated.append({**route, "thermal": thermal})
+    except (ForecastUnavailable, KeyError, TypeError, ValueError):
+        # A falha meteorológica não derruba as rotas nem impede o Gestor de
+        # continuar a operação; apenas remove a indicação térmica global.
+        decorated = [{**route, "thermal": None} for route in routes]
+
+    comparison_notice = INCOMPLETE_NOTICE if any(
+        route["thermal"] is None for route in decorated
+    ) else ""
+    highlighted = highlight_route(decorated) if not comparison_notice else None
+    return {
+        **payload,
+        "routes": decorated,
+        "thermal": {
+            "limit_c": float(limit_c),
+            "source": "Open-Meteo",
+            "limit_source_name": cargo_type.source_name,
+            "limit_source_url": cargo_type.source_url,
+            "limit_reference": cargo_type.reference,
+            "limit_is_derived": cargo_type.is_derived,
+            "notice": THERMAL_NOTICE,
+            "comparison_notice": comparison_notice,
+            "highlighted_route_id": highlighted,
+        },
+    }
