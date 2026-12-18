@@ -70,7 +70,16 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
             <div className="thermal-summary" data-cy="thermal-summary">
               <strong>Recomendação térmica</strong>
               {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
-                <span>Limite da carga: {formatNumber(result.thermal.limit_c)} °C · fonte: {result.thermal.source}</span>
+                <div className="thermal-limit" data-cy="thermal-limit">
+                  <span>Limite de referência da carga: {formatNumber(result.thermal.limit_c)} °C
+                    {result.thermal.limit_is_derived ? " (limite derivado)" : ""}.</span>
+                  {result.thermal.limit_reference && <span>{result.thermal.limit_reference}</span>}
+                  {result.thermal.limit_source_name && result.thermal.limit_source_url && (
+                    <span>Fonte do limite: <a href={result.thermal.limit_source_url} target="_blank" rel="noopener noreferrer">
+                      {result.thermal.limit_source_name}
+                    </a></span>
+                  )}
+                </div>
               )}
               <span className="thermal-notice" data-cy="thermal-notice">{result.thermal.notice}</span>
               {result.thermal.highlighted_route_id !== null && (
@@ -81,7 +90,10 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
               {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
                 <div className="thermal-explanation" data-cy="thermal-explanation">
                   <strong>Como interpretar</strong>
-                  <span>A melhor rota é a que apresenta menor exposição ao calor. Em caso de empate, priorizamos a rota mais rápida.</span>
+                  <span>Máxima: maior temperatura prevista nos pontos da rota. Média: temperatura média ponderada pelo tempo de percurso.</span>
+                  <span>Minutos acima do limite: tempo estimado em que a temperatura supera o limite de referência da carga.</span>
+                  <span>Grau-hora: exposição acumulada acima do limite, em °C·h; quanto menor, melhor.</span>
+                  <span>A melhor rota é a que apresenta menor exposição ao calor. Em caso de empate técnico, priorizamos a rota mais rápida.</span>
                 </div>
               )}
               {result.thermal.comparison_notice && (
