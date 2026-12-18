@@ -82,6 +82,7 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
                 </div>
               )}
               <span className="thermal-notice" data-cy="thermal-notice">{result.thermal.notice}</span>
+              <span className="thermal-notice" data-cy="forecast-source">Fonte da previsão: {result.thermal.source}.</span>
               {result.thermal.highlighted_route_id !== null && (
                 <span className="thermal-recommendation" data-cy="thermal-recommendation">
                   Escolha a Rota {result.thermal.highlighted_route_id}: menor exposição ao calor.
@@ -144,7 +145,7 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
                       <span className="route-thermal-metrics" data-cy="route-thermal-metrics">
                         Máx. {formatNumber(route.thermal.max_c)} °C · média {formatNumber(route.thermal.average_c)} °C
                         <br />
-                        Acima do limite: {formatNumber(route.thermal.minutes_above_limit)} min · {formatNumber(route.thermal.degree_hours, 2)} grau-hora
+                        Acima do limite: {formatNumber(route.thermal.minutes_above_limit)} min · {formatNumber(route.thermal.degree_hours, 2)} °C·h
                       </span>
                     )}
                   </button>
