@@ -167,7 +167,8 @@ def generate(origin, destination):
     return {**payload, "cached": False}
 
 
-def add_thermal_comparison(payload, departure_at, limit_c):
+def add_thermal_comparison(payload, departure_at, cargo_type):
+    limit_c = cargo_type.limit_c if cargo_type is not None else None
     """Anexa a comparação térmica sem contaminar o cache de rotas.
 
     O cache de FT-118 é compartilhado por entregas com a mesma origem/destino,
@@ -182,6 +183,10 @@ def add_thermal_comparison(payload, departure_at, limit_c):
             "thermal": {
                 "limit_c": None,
                 "source": "Open-Meteo",
+                "limit_source_name": None,
+                "limit_source_url": None,
+                "limit_reference": None,
+                "limit_is_derived": None,
                 "notice": MISSING_INPUT_NOTICE,
                 "comparison_notice": "",
                 "highlighted_route_id": None,
@@ -214,6 +219,10 @@ def add_thermal_comparison(payload, departure_at, limit_c):
         "thermal": {
             "limit_c": float(limit_c),
             "source": "Open-Meteo",
+            "limit_source_name": cargo_type.source_name,
+            "limit_source_url": cargo_type.source_url,
+            "limit_reference": cargo_type.reference,
+            "limit_is_derived": cargo_type.is_derived,
             "notice": THERMAL_NOTICE,
             "comparison_notice": comparison_notice,
             "highlighted_route_id": highlighted,
