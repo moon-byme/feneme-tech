@@ -31,6 +31,10 @@ Given("que a comparação térmica encontrou indicadores para 3 rotas", () => {
       thermal: {
         limit_c: 23,
         source: "Open-Meteo",
+        limit_source_name: "Embrapa Suínos e Aves, IT 37",
+        limit_source_url: "https://example.org/fonte-limite",
+        limit_reference: "Faixa de conforto térmico de 20–23 °C",
+        limit_is_derived: false,
         notice: "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         comparison_notice: "",
         highlighted_route_id: 2,
@@ -67,6 +71,10 @@ Given("que a comparação térmica não tem tipo de carga ou horário de saída"
       thermal: {
         limit_c: null,
         source: "Open-Meteo",
+        limit_source_name: null,
+        limit_source_url: null,
+        limit_reference: null,
+        limit_is_derived: null,
         notice: "Informe o tipo de carga e o horário de saída para comparar a exposição térmica.",
         comparison_notice: "",
         highlighted_route_id: null,
@@ -84,7 +92,14 @@ Then("cada rota exibe seus indicadores térmicos", () => {
     .and("contain.text", "não temperatura medida da carga");
   panel().find("[data-cy=thermal-explanation]")
     .should("contain.text", "menor exposição ao calor")
-    .and("contain.text", "rota mais rápida");
+    .and("contain.text", "rota mais rápida")
+    .and("contain.text", "Grau-hora")
+    .and("contain.text", "Minutos acima do limite");
+  panel().find("[data-cy=thermal-limit]")
+    .should("contain.text", "23 °C")
+    .and("contain.text", "Faixa de conforto térmico de 20–23 °C")
+    .find("a").should("have.attr", "href", "https://example.org/fonte-limite")
+    .and("contain.text", "Embrapa Suínos e Aves, IT 37");
 });
 
 Then("a rota 2 recebe o selo de menor exposição ao calor", () => {
