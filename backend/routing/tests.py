@@ -161,8 +161,20 @@ class RoutesIntegrationTests(APITestCase):
         response = self.client.post(self.url)
         self.assertTrue(response.data["cached"])
         self.assertEqual(response.data["notice"],
-                         "Foi encontrada apenas 1 rota significativamente diferente.")
+                        "Foi encontrada apenas 1 rota significativamente diferente.")
         self.assertEqual(fetch.call_count, 4)
+
+    @patch("routing.service.waypoints", return_value=[(-7.5, -35.5)])
+    @patch("routing.service.compute_routes")
+    def test_failed_alternative_keeps_direct_routes(self, fetch, via):
+        fetch.side_effect = [[route()], RoutesUnavailable("timeout")]
+        response = self.client.post(self.url)
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(len(response.data["routes"]), 1)
+        self.assertEqual(
+            response.data["notice"],
+            "Foi encontrada apenas 1 rota significativamente diferente.",
+        )
 
     @patch("routing.service.compute_routes")
     def test_cache_expires_exactly_at_24_hours(self, fetch):

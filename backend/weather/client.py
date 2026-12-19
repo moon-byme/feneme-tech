@@ -10,10 +10,11 @@ import logging
 import math
 import socket
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 from django.conf import settings
 
@@ -23,6 +24,8 @@ logger = logging.getLogger("feneme.weather")
 
 FORECAST_TIMEZONE = "America/Fortaleza"
 MAX_RESPONSE_BYTES = 64 * 1024
+MAX_HOURLY_RESPONSE_BYTES = 2 * 1024 * 1024
+HOURLY_FORECAST_TIMEZONE = "America/Sao_Paulo"
 
 
 class ForecastUnavailable(Exception):
@@ -39,6 +42,14 @@ class DailyForecast:
     date: date
     temperature_max: float
     temperature_min: float
+
+
+@dataclass(frozen=True)
+class HourlyForecast:
+    """Série horária de temperatura para um ponto da rota."""
+
+    times: tuple[datetime, ...]
+    temperatures: tuple[float | None, ...]
 
 
 def _fail(location: ReferenceLocation, reason: str) -> ForecastUnavailable:
@@ -105,3 +116,91 @@ def fetch_daily_forecast(location: ReferenceLocation) -> DailyForecast:
         raise _fail(location, "dados_inconsistentes")
 
     return DailyForecast(location, forecast_date, temperature_max, temperature_min)
+
+
+def _parse_hourly_time(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=ZoneInfo(HOURLY_FORECAST_TIMEZONE))
+    return parsed.astimezone(ZoneInfo(HOURLY_FORECAST_TIMEZONE))
+
+
+def _read_hourly_series(payload: dict) -> HourlyForecast:
+    hourly = payload.get("hourly")
+    if not isinstance(hourly, dict):
+        raise ValueError("hourly")
+    raw_times = hourly.get("time")
+    raw_temperatures = hourly.get("temperature_2m")
+    if (not isinstance(raw_times, list) or not raw_times
+            or not isinstance(raw_temperatures, list)
+            or len(raw_times) != len(raw_temperatures)):
+        raise ValueError("hourly_data")
+
+    times = tuple(_parse_hourly_time(value) for value in raw_times)
+    temperatures = []
+    for value in raw_temperatures:
+        if value is None:
+            temperatures.append(None)
+        elif isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise ValueError("temperature")
+        else:
+            temperatures.append(float(value))
+    return HourlyForecast(times, tuple(temperatures))
+
+
+def fetch_hourly_forecasts(points: list[tuple[float, float]]) -> list[HourlyForecast]:
+    """Consulta séries horárias para pontos de uma ou mais rotas.
+
+    A resposta mantém a mesma ordem dos pontos enviados. Pontos com valor nulo
+    continuam representados na série para que o cálculo possa classificar uma
+    rota como incompleta, sem preencher uma lacuna com zero.
+    """
+    if not points:
+        return []
+    query = urlencode(
+        {
+            "latitude": ",".join(f"{latitude:.5f}" for latitude, _ in points),
+            "longitude": ",".join(f"{longitude:.5f}" for _, longitude in points),
+            "hourly": "temperature_2m",
+            "timezone": HOURLY_FORECAST_TIMEZONE,
+            "forecast_days": 7,
+        }
+    )
+    request = Request(
+        f"{settings.OPEN_METEO_FORECAST_URL}?{query}",
+        headers={"Accept": "application/json", "User-Agent": "feneme/1.0"},
+    )
+
+    try:
+        with urlopen(request, timeout=settings.OPEN_METEO_TIMEOUT_SECONDS) as response:
+            if response.status != 200:
+                raise _fail_batch(f"http_{response.status}")
+            body = response.read(MAX_HOURLY_RESPONSE_BYTES + 1)
+    except ForecastUnavailable:
+        raise
+    except HTTPError as error:
+        raise _fail_batch(f"http_{error.code}") from None
+    except (TimeoutError, socket.timeout):
+        raise _fail_batch("timeout") from None
+    except URLError as error:
+        reason = "timeout" if isinstance(error.reason, (TimeoutError, socket.timeout)) else "conexao"
+        raise _fail_batch(reason) from None
+    except OSError:
+        raise _fail_batch("conexao") from None
+
+    if len(body) > MAX_HOURLY_RESPONSE_BYTES:
+        raise _fail_batch("resposta_muito_grande")
+
+    try:
+        payload = json.loads(body)
+        payloads = payload if isinstance(payload, list) else [payload]
+        if len(payloads) != len(points) or not all(isinstance(item, dict) for item in payloads):
+            raise ValueError("quantidade_de_pontos")
+        return [_read_hourly_series(item) for item in payloads]
+    except (ValueError, KeyError, IndexError, TypeError, OverflowError):
+        raise _fail_batch("dados_ausentes_ou_invalidos") from None
+
+
+def _fail_batch(reason: str) -> ForecastUnavailable:
+    logger.warning("Previsão Open-Meteo indisponível: lote de pontos motivo=%s", reason)
+    return ForecastUnavailable(reason)

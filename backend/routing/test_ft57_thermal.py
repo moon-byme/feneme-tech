@@ -1,0 +1,220 @@
+"""FT-57 / US-09: comparação térmica por rota sem chamadas reais."""
+
+import json
+from datetime import datetime, timedelta
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+from django.contrib.auth import get_user_model
+from django.test import SimpleTestCase, override_settings
+from django.utils import timezone
+from rest_framework.test import APITestCase
+
+from accounts.models import UserProfile
+from catalog.models import CargoType, City
+from deliveries.models import Delivery
+from routing.tests import three_routes
+from routing.thermal import (
+    MISSING_INPUT_NOTICE,
+    THERMAL_NOTICE,
+    calculate_route_thermal,
+    highlight_route,
+    sample_route_points,
+)
+from weather.client import ForecastUnavailable, HourlyForecast, fetch_hourly_forecasts
+
+
+LOCAL_ZONE = ZoneInfo("America/Sao_Paulo")
+
+
+def hourly(value, start):
+    times = tuple(start + timedelta(hours=index) for index in range(10))
+    return HourlyForecast(times, tuple(value for _ in times))
+
+
+class HourlyForecastClientTests(SimpleTestCase):
+    @override_settings(
+        OPEN_METEO_FORECAST_URL="https://open-meteo.test/v1/forecast",
+        OPEN_METEO_TIMEOUT_SECONDS=3,
+    )
+    @patch("weather.client.urlopen")
+    def test_reads_multiple_points_and_preserves_missing_temperature(self, urlopen):
+        payload = [
+            {"hourly": {"time": ["2026-12-16T10:00", "2026-12-16T11:00"],
+                        "temperature_2m": [22.0, 23.5]}},
+            {"hourly": {"time": ["2026-12-16T10:00", "2026-12-16T11:00"],
+                        "temperature_2m": [None, 24.0]}},
+        ]
+
+        class Response:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self, _limit):
+                return json.dumps(payload).encode()
+
+        urlopen.return_value = Response()
+        result = fetch_hourly_forecasts([(-7.23, -35.88), (-8.04, -34.87)])
+
+        self.assertEqual(len(result), 2)
+        self.assertEqual(result[0].temperatures, (22.0, 23.5))
+        self.assertIsNone(result[1].temperatures[0])
+        request = urlopen.call_args.args[0]
+        self.assertIn("latitude=-7.23000%2C-8.04000", request.full_url)
+        self.assertIn("hourly=temperature_2m", request.full_url)
+        self.assertIn("forecast_days=7", request.full_url)
+        self.assertEqual(urlopen.call_args.kwargs["timeout"], 3)
+
+
+class ThermalCalculationTests(SimpleTestCase):
+    def test_samples_use_ten_km_and_cap_at_sixty_points(self):
+        regular = sample_route_points([(0.0, 0.0), (0.0, 0.1)])
+        self.assertEqual(regular[0][2], 0.0)
+        self.assertEqual(regular[-1][2], 1.0)
+        self.assertEqual(len(regular), 3)
+
+        long_route = sample_route_points([(0.0, 0.0), (0.0, 6.0)])
+        self.assertEqual(len(long_route), 60)
+        self.assertEqual(long_route[0][2], 0.0)
+        self.assertEqual(long_route[-1][2], 1.0)
+
+    def test_constant_temperature_calculates_all_indicators(self):
+        departure = datetime(2026, 12, 16, 11, tzinfo=LOCAL_ZONE)
+        samples = [(0.0, 0.0, 0.0), (0.0, 0.1, 1.0)]
+        result = calculate_route_thermal(
+            {"duration_minutes": 60}, samples,
+            [hourly(24.0, departure - timedelta(hours=1))] * 2,
+            departure, 23.0,
+        )
+        self.assertEqual(result["max_c"], 24.0)
+        self.assertEqual(result["average_c"], 24.0)
+        self.assertEqual(result["minutes_above_limit"], 60.0)
+        self.assertEqual(result["degree_hours"], 1.0)
+
+    def test_limit_is_inclusive_and_crossing_is_integrated(self):
+        departure = datetime(2026, 12, 16, 11, tzinfo=LOCAL_ZONE)
+        samples = [(0.0, 0.0, 0.0), (0.0, 0.1, 1.0)]
+        exact = calculate_route_thermal(
+            {"duration_minutes": 30}, samples,
+            [hourly(23.0, departure - timedelta(hours=1))] * 2,
+            departure, 23.0,
+        )
+        self.assertEqual(exact["minutes_above_limit"], 0.0)
+        self.assertEqual(exact["degree_hours"], 0.0)
+
+        crossing_series = [
+            HourlyForecast(
+                tuple(departure - timedelta(hours=1) + timedelta(hours=index) for index in range(4)),
+                (20.0, 22.0, 24.0, 24.0),
+            )
+        ] * 2
+        crossing = calculate_route_thermal(
+            {"duration_minutes": 60}, samples, crossing_series, departure, 23.0,
+        )
+        self.assertEqual(crossing["minutes_above_limit"], 30.0)
+        self.assertEqual(crossing["degree_hours"], 0.25)
+
+    def test_highlight_handles_zero_exposure_and_half_degree_boundary(self):
+        def route(route_id, degree_hours, average_c, duration_minutes):
+            return {
+                "id": route_id, "duration_minutes": duration_minutes,
+                "thermal": {
+                    "degree_hours": degree_hours, "average_c": average_c,
+                },
+            }
+
+        self.assertEqual(
+            highlight_route([
+                route(1, 0, 25, 100), route(2, 0, 24, 120), route(3, 0, 24, 90),
+            ]),
+            3,
+        )
+        self.assertEqual(
+            highlight_route([route(1, 1.0, 25, 100), route(2, 1.49, 24, 90)]),
+            2,
+        )
+        self.assertEqual(
+            highlight_route([route(1, 1.0, 25, 100), route(2, 1.5, 24, 90)]),
+            1,
+        )
+        self.assertIsNone(highlight_route([route(1, 1, 25, 100), {"id": 2, "thermal": None}]))
+
+
+class ThermalComparisonApiTests(APITestCase):
+    def setUp(self):
+        user = get_user_model().objects.create_user(username="ft57_gestor")
+        user.profile.role = UserProfile.Role.GESTOR
+        user.profile.save(update_fields=["role"])
+        self.client.force_authenticate(user)
+        self.cargo = CargoType.objects.get(name="Frangos de corte (5–6 semanas)")
+        self.origin = City.objects.get(slug="campina-grande")
+        self.destination = City.objects.get(slug="recife")
+        self.departure = timezone.now() + timedelta(days=2)
+        self.delivery = Delivery.objects.create(
+            origin_city=self.origin,
+            destination_city=self.destination,
+            cargo_description="Carga térmica FT-57",
+            cargo_type=self.cargo,
+            departure_at=self.departure,
+            created_by=user,
+        )
+        self.url = f"/api/deliveries/{self.delivery.pk}/automatic-routes/"
+
+    @patch("routing.service.compute_routes", return_value=three_routes())
+    @patch("routing.service.fetch_hourly_forecasts")
+    def test_returns_indicators_and_deterministic_highlight(self, fetch_weather, fetch_routes):
+        local_departure = self.departure.astimezone(LOCAL_ZONE)
+        values = iter((25.0, 24.0, 26.0))
+
+        def weather_for_route(points):
+            value = next(values)
+            return [hourly(value, local_departure - timedelta(hours=1)) for _ in points]
+
+        fetch_weather.side_effect = weather_for_route
+        response = self.client.post(self.url)
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(len(response.data["routes"]), 3)
+        self.assertEqual(response.data["thermal"]["limit_c"], 23.0)
+        self.assertEqual(response.data["thermal"]["notice"], THERMAL_NOTICE)
+        self.assertEqual(response.data["thermal"]["highlighted_route_id"], 2)
+        self.assertEqual(response.data["thermal"]["comparison_notice"], "")
+        for route in response.data["routes"]:
+            self.assertEqual(
+                set(route["thermal"]),
+                {"max_c", "average_c", "minutes_above_limit", "degree_hours"},
+            )
+        self.assertEqual(fetch_weather.call_count, 3)
+        fetch_routes.assert_called_once()
+
+    @patch("routing.service.compute_routes", return_value=three_routes())
+    @patch("routing.service.fetch_hourly_forecasts", side_effect=ForecastUnavailable("timeout"))
+    def test_weather_failure_keeps_routes_without_highlight(self, fetch_weather, fetch_routes):
+        response = self.client.post(self.url)
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["thermal"]["highlighted_route_id"], None)
+        self.assertIn("melhor rota", response.data["thermal"]["comparison_notice"])
+        self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
+        fetch_routes.assert_called_once()
+        fetch_weather.assert_called_once()
+
+    @patch("routing.service.compute_routes", return_value=three_routes())
+    def test_missing_thermal_inputs_keep_routes_and_expose_notice(self, fetch_routes):
+        self.delivery.cargo_type = None
+        self.delivery.departure_at = None
+        self.delivery.save(update_fields=["cargo_type", "departure_at"])
+
+        response = self.client.post(self.url)
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["thermal"]["limit_c"], None)
+        self.assertEqual(response.data["thermal"]["notice"], MISSING_INPUT_NOTICE)
+        self.assertEqual(response.data["thermal"]["comparison_notice"], "")
+        self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
+        fetch_routes.assert_called_once()
