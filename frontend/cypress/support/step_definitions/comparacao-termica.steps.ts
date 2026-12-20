@@ -90,7 +90,7 @@ Then("cada rota exibe seus indicadores térmicos", () => {
   panel().find("[data-cy=thermal-explanation]")
     .should("contain.text", "menor grau-hora")
     .and("contain.text", "0,5 °C·h")
-    .and("contain.text", "rota mais rápida")
+    .and("contain.text", "a mais rápida")
     .and("contain.text", "menor média")
     .and("contain.text", "Grau-hora")
     .and("contain.text", "Minutos acima do limite");
