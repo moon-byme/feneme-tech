@@ -192,9 +192,7 @@ class ThermalComparisonApiTests(APITestCase):
                 set(route["thermal"]),
                 {"max_c", "average_c", "minutes_above_limit", "degree_hours"},
             )
-        # O primeiro lote com temperatura nula torna a comparação incompleta;
-        # o serviço interrompe a coleta das demais rotas sem perder as rotas viárias.
-        self.assertEqual(fetch_weather.call_count, 1)
+        self.assertEqual(fetch_weather.call_count, 3)
         fetch_routes.assert_called_once()
 
     @patch("routing.service.compute_routes", return_value=three_routes())
@@ -338,5 +336,7 @@ class ThermalComparisonApiTests(APITestCase):
         self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
         self.assertIsNone(response.data["thermal"]["highlighted_route_id"])
         self.assertIn("faltam previsões", response.data["thermal"]["comparison_notice"])
-        self.assertEqual(fetch_weather.call_count, 3)
+        # A primeira série com temperatura nula já invalida a comparação;
+        # o serviço interrompe a coleta das demais rotas, preservando as rotas viárias.
+        self.assertEqual(fetch_weather.call_count, 1)
         fetch_routes.assert_called_once()
