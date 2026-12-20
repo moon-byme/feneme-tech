@@ -30,7 +30,7 @@ def automatic_routes(request, pk):
         payload = add_thermal_comparison(
             payload,
             delivery.departure_at,
-            delivery.cargo_type if delivery.cargo_type_id else None,
+            delivery.cargo_type.limit_c if delivery.cargo_type_id else None,
         )
         return Response(payload)
     except RoutesUnavailable as exc:

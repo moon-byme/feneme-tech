@@ -71,10 +71,6 @@ Given("que a comparação térmica não tem tipo de carga ou horário de saída"
       thermal: {
         limit_c: null,
         source: "Open-Meteo",
-        limit_source_name: null,
-        limit_source_url: null,
-        limit_reference: null,
-        limit_is_derived: null,
         notice: "Informe o tipo de carga e o horário de saída para comparar a exposição térmica.",
         comparison_notice: "",
         highlighted_route_id: null,

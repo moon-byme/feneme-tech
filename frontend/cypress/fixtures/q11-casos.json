@@ -1,0 +1,809 @@
+[
+  {
+    "codigo": "C01",
+    "descricao": "Rota única, tudo abaixo do limite",
+    "destaque": 1,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 22.0,
+            "average_c": 21.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 1
+      }
+    }
+  },
+  {
+    "codigo": "C02",
+    "descricao": "3 rotas dentro do limite: vence a menor média (limite inclusivo na R3)",
+    "destaque": 2,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 100,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 22.0,
+            "average_c": 21.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 120,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 20.0,
+            "average_c": 19.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        },
+        {
+          "id": 3,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 3",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 23.0,
+            "average_c": 22.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 2
+      }
+    }
+  },
+  {
+    "codigo": "C03",
+    "descricao": "Dentro do limite com média empatada: vence a mais rápida",
+    "destaque": 2,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 100,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 22.0,
+            "average_c": 21.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 21.0,
+            "average_c": 21.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 2
+      }
+    }
+  },
+  {
+    "codigo": "C04",
+    "descricao": "Empate em média e duração: vence o menor id",
+    "destaque": 1,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 22.0,
+            "average_c": 21.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 22.0,
+            "average_c": 21.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 1
+      }
+    }
+  },
+  {
+    "codigo": "C05",
+    "descricao": "Temperatura constante acima do limite",
+    "destaque": 2,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 25.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 2.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 24.0,
+            "average_c": 24.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 1.0
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 2
+      }
+    }
+  },
+  {
+    "codigo": "C06",
+    "descricao": "Cruzamento ascendente do limite",
+    "destaque": 1,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 120,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 26.0,
+            "average_c": 23.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 1.5
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 1
+      }
+    }
+  },
+  {
+    "codigo": "C07",
+    "descricao": "Cruzamento descendente do limite",
+    "destaque": 1,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 120,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 26.0,
+            "average_c": 23.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 1.5
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 1
+      }
+    }
+  },
+  {
+    "codigo": "C08",
+    "descricao": "Empate técnico (diferença 0,2 °C·h): vence a mais rápida",
+    "destaque": 1,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 25.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 2.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 180,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 23.6,
+            "average_c": 23.6,
+            "minutes_above_limit": 180.0,
+            "degree_hours": 1.8
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 1
+      }
+    }
+  },
+  {
+    "codigo": "C09",
+    "descricao": "Diferença de exatamente 0,5 °C·h não é empate",
+    "destaque": 2,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 25.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 2.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 24.0,
+            "average_c": 24.0,
+            "minutes_above_limit": 90.0,
+            "degree_hours": 1.5
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 2
+      }
+    }
+  },
+  {
+    "codigo": "C10",
+    "descricao": "Diferença de 0,49 °C·h é empate: vence a mais rápida",
+    "destaque": 1,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 25.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 1.99
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 24.0,
+            "average_c": 24.0,
+            "minutes_above_limit": 90.0,
+            "degree_hours": 1.5
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 1
+      }
+    }
+  },
+  {
+    "codigo": "C11",
+    "descricao": "Uma rota sem exposição contra outra exposta",
+    "destaque": 1,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 120,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 22.0,
+            "average_c": 22.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 25.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 2.0
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 1
+      }
+    }
+  },
+  {
+    "codigo": "C12",
+    "descricao": "3 rotas com exposições diferentes (inteira, cruzamento e início no limite)",
+    "destaque": 2,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 26.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 90.0,
+            "degree_hours": 3.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 24.0,
+            "average_c": 23.0,
+            "minutes_above_limit": 30.0,
+            "degree_hours": 0.25
+          }
+        },
+        {
+          "id": 3,
+          "distance_km": 11.04,
+          "duration_minutes": 120,
+          "description": "Rota simulada 3",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 27.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 120.0,
+            "degree_hours": 4.0
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 2
+      }
+    }
+  },
+  {
+    "codigo": "C13",
+    "descricao": "Outro tipo de carga (limite 30 °C)",
+    "destaque": 2,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 32.0,
+            "average_c": 30.0,
+            "minutes_above_limit": 30.0,
+            "degree_hours": 0.5
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 30,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 29.0,
+            "average_c": 29.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 30.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 2
+      }
+    }
+  },
+  {
+    "codigo": "C14",
+    "descricao": "Limite com casa decimal (23,5 °C)",
+    "destaque": 2,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 120,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 24.5,
+            "average_c": 24.5,
+            "minutes_above_limit": 120.0,
+            "degree_hours": 2.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 25.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 1.5
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.5,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 2
+      }
+    }
+  },
+  {
+    "codigo": "C15",
+    "descricao": "Saída fora da hora cheia (11h30)",
+    "destaque": 1,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 120,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 26.0,
+            "average_c": 23.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 1.5
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "",
+        "highlighted_route_id": 1
+      }
+    }
+  },
+  {
+    "codigo": "C16",
+    "descricao": "Previsão ausente (lacuna) em uma rota: sem destaque",
+    "destaque": null,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 25.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 2.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 120,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": null
+        },
+        {
+          "id": 3,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 3",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 22.0,
+            "average_c": 22.0,
+            "minutes_above_limit": 0.0,
+            "degree_hours": 0.0
+          }
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "Não foi possível indicar a melhor rota: faltam previsões de temperatura para uma ou mais rotas.",
+        "highlighted_route_id": null
+      }
+    }
+  },
+  {
+    "codigo": "C17",
+    "descricao": "Previsão não cobre a chegada em uma rota: sem destaque",
+    "destaque": null,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": {
+            "max_c": 25.0,
+            "average_c": 25.0,
+            "minutes_above_limit": 60.0,
+            "degree_hours": 2.0
+          }
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 600,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": null
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "Não foi possível indicar a melhor rota: faltam previsões de temperatura para uma ou mais rotas.",
+        "highlighted_route_id": null
+      }
+    }
+  },
+  {
+    "codigo": "C18",
+    "descricao": "Open-Meteo indisponível: rotas mantidas, sem destaque",
+    "destaque": null,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": null
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": null
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": 23.0,
+        "source": "Open-Meteo",
+        "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        "comparison_notice": "Não foi possível indicar a melhor rota: faltam previsões de temperatura para uma ou mais rotas.",
+        "highlighted_route_id": null
+      }
+    }
+  },
+  {
+    "codigo": "C19",
+    "descricao": "Entrega sem tipo de carga: aviso de dados faltantes",
+    "destaque": null,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": null
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": null
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": null,
+        "source": "Open-Meteo",
+        "notice": "Informe o tipo de carga e o horário de saída para comparar a exposição térmica.",
+        "comparison_notice": "",
+        "highlighted_route_id": null
+      }
+    }
+  },
+  {
+    "codigo": "C20",
+    "descricao": "Entrega sem horário de saída: aviso de dados faltantes",
+    "destaque": null,
+    "resposta": {
+      "routes": [
+        {
+          "id": 1,
+          "distance_km": 11.04,
+          "duration_minutes": 60,
+          "description": "Rota simulada 1",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": null
+        },
+        {
+          "id": 2,
+          "distance_km": 11.04,
+          "duration_minutes": 90,
+          "description": "Rota simulada 2",
+          "encoded_polyline": "nbck@~x~yE?_pR",
+          "thermal": null
+        }
+      ],
+      "notice": "",
+      "thermal": {
+        "limit_c": null,
+        "source": "Open-Meteo",
+        "notice": "Informe o tipo de carga e o horário de saída para comparar a exposição térmica.",
+        "comparison_notice": "",
+        "highlighted_route_id": null
+      }
+    }
+  }
+]
