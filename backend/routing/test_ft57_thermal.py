@@ -222,6 +222,20 @@ class ThermalComparisonApiTests(APITestCase):
 
     def test_ten_weather_failure_scenarios_keep_automatic_routes_without_thermal_recommendation(self):
         """FT-32: indisponibilidade climática não derruba rotas nem recomenda vencedor."""
+        raw_routes = three_routes()
+        routes_payload = {
+            "routes": [
+                {
+                    "id": index,
+                    "distance_km": route["distanceMeters"] / 1000,
+                    "duration_minutes": float(route["duration"][:-1]) / 60,
+                    "description": route["description"],
+                    "encoded_polyline": route["polyline"]["encodedPolyline"],
+                }
+                for index, route in enumerate(raw_routes, start=1)
+            ],
+            "cached": False,
+        }
         scenarios = [
             ("timeout", "timeout"),
             ("connection", "conexao"),
@@ -240,7 +254,7 @@ class ThermalComparisonApiTests(APITestCase):
                 with (
                     patch(
                         "routing.views.generate",
-                        return_value={"routes": three_routes(), "cached": False},
+                        return_value=routes_payload,
                     ) as generate_routes,
                     patch(
                         "routing.service.fetch_hourly_forecasts",
