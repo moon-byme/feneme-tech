@@ -174,7 +174,8 @@ def add_thermal_comparison(payload, departure_at, cargo_type):
     enquanto a FT-57 depende do horário e do tipo de carga de cada entrega.
     Por isso os indicadores são calculados depois que o payload de rotas é lido.
     """
-    limit_c = cargo_type.limit_c if cargo_type is not None else None
+    cargo = cargo_type if getattr(cargo_type, "limit_c", None) is not None else None
+    limit_c = cargo.limit_c if cargo is not None else cargo_type
     routes = payload.get("routes", [])
     if departure_at is None or limit_c is None:
         return {
@@ -219,10 +220,10 @@ def add_thermal_comparison(payload, departure_at, cargo_type):
         "thermal": {
             "limit_c": float(limit_c),
             "source": "Open-Meteo",
-            "limit_source_name": cargo_type.source_name,
-            "limit_source_url": cargo_type.source_url,
-            "limit_reference": cargo_type.reference,
-            "limit_is_derived": cargo_type.is_derived,
+            "limit_source_name": cargo.source_name if cargo is not None else None,
+            "limit_source_url": cargo.source_url if cargo is not None else None,
+            "limit_reference": cargo.reference if cargo is not None else None,
+            "limit_is_derived": cargo.is_derived if cargo is not None else None,
             "notice": THERMAL_NOTICE,
             "comparison_notice": comparison_notice,
             "highlighted_route_id": highlighted,
