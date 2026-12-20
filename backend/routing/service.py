@@ -168,13 +168,13 @@ def generate(origin, destination):
 
 
 def add_thermal_comparison(payload, departure_at, cargo_type):
-    limit_c = cargo_type.limit_c if cargo_type is not None else None
     """Anexa a comparação térmica sem contaminar o cache de rotas.
 
     O cache de FT-118 é compartilhado por entregas com a mesma origem/destino,
     enquanto a FT-57 depende do horário e do tipo de carga de cada entrega.
     Por isso os indicadores são calculados depois que o payload de rotas é lido.
     """
+    limit_c = cargo_type.limit_c if cargo_type is not None else None
     routes = payload.get("routes", [])
     if departure_at is None or limit_c is None:
         return {

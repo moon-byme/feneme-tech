@@ -94,7 +94,7 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
                   <span>Máxima: maior temperatura prevista nos pontos da rota. Média: temperatura média ponderada pelo tempo de percurso.</span>
                   <span>Minutos acima do limite: tempo estimado em que a temperatura supera o limite de referência da carga.</span>
                   <span>Grau-hora: exposição acumulada acima do limite, em °C·h; quanto menor, melhor.</span>
-                  <span>A melhor rota é a que apresenta menor exposição ao calor. Em caso de empate técnico, priorizamos a rota mais rápida.</span>
+                  <span>A rota indicada é a de menor grau-hora. Se a diferença for menor que 0,5 °C·h, vence a mais rápida; se todas ficarem dentro do limite, vence a de menor média.</span>
                 </div>
               )}
               {result.thermal.comparison_notice && (

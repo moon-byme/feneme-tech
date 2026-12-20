@@ -88,8 +88,10 @@ Then("cada rota exibe seus indicadores térmicos", () => {
     .should("contain.text", "Temperatura prevista do ambiente")
     .and("contain.text", "não temperatura medida da carga");
   panel().find("[data-cy=thermal-explanation]")
-    .should("contain.text", "menor exposição ao calor")
+    .should("contain.text", "menor grau-hora")
+    .and("contain.text", "0,5 °C·h")
     .and("contain.text", "rota mais rápida")
+    .and("contain.text", "menor média")
     .and("contain.text", "Grau-hora")
     .and("contain.text", "Minutos acima do limite");
   panel().find("[data-cy=thermal-limit]")
