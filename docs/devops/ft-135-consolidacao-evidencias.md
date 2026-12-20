@@ -4,7 +4,7 @@
 
 **Escopo:** conferência documental das Releases 1 e 2, sem reescrever os registros históricos.
 
-**Conferência deste documento:** 16/12/2026.
+**Conferência deste documento:** 20/12/2026.
 
 ## Fontes de referência
 
@@ -50,3 +50,10 @@ Quando uma nova falha ocorrer, registrar no mesmo formato: run, horário em BRT 
 - Esta consolidação é documental; não declara uma nova aprovação de QA, aceite do PO ou fechamento da FT-135.
 - A conferência de cobertura depende das medições identificadas; a automação recorrente da Q-08 permanece planejada para a FT-127 na Sprint 6/Release 4.
 - A homologação gratuita do Render pode hibernar; por isso o health check deve ser repetido no momento da demonstração e sempre comparado ao SHA esperado.
+
+## Validação PO/DevOps da PR #93 — 20/12/2026
+
+Esta atualização confere a aplicação do procedimento à PR [#93](https://github.com/moon-byme/feneme-tech/pull/93), sem reescrever os históricos das Releases 1 e 2. O head `7d2e4ebd143aae585d91e432c306c3fd330fa8c8` passou nos workflows [#816](https://github.com/moon-byme/feneme-tech/actions/runs/50694912654) e [#817](https://github.com/moon-byme/feneme-tech/actions/runs/50694916923). O template oficial, os links de CI e os limites de cada evidência permanecem rastreáveis na PR.
+
+**Resultado:** validação documental de PO/DevOps concluída para esta revisão. O registro não equivale à aprovação de QA nem ao fechamento automático da tarefa; a revisão independente deve confirmar os testes, a usabilidade e a decisão de aceite.
+
