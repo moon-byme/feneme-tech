@@ -218,3 +218,50 @@ class ThermalComparisonApiTests(APITestCase):
         self.assertEqual(response.data["thermal"]["comparison_notice"], "")
         self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
         fetch_routes.assert_called_once()
+
+
+    def test_ten_weather_failure_scenarios_keep_automatic_routes_without_thermal_recommendation(self):
+        """FT-32: indisponibilidade climática não derruba rotas nem recomenda vencedor."""
+        scenarios = [
+            ("timeout", "timeout"),
+            ("connection", "conexao"),
+            ("http_500", "http_500"),
+            ("http_503", "http_503"),
+            ("http_429", "http_429"),
+            ("forbidden", "http_403"),
+            ("empty_response", "resposta_vazia"),
+            ("invalid_json", "json_invalido"),
+            ("missing_hourly_data", "dados_horarios_ausentes"),
+            ("missing_temperature", "temperatura_ausente"),
+        ]
+
+        for name, reason in scenarios:
+            with self.subTest(scenario=name):
+                with (
+                    patch(
+                        "routing.views.generate",
+                        return_value={"routes": three_routes(), "cached": False},
+                    ) as generate_routes,
+                    patch(
+                        "routing.service.fetch_hourly_forecasts",
+                        side_effect=ForecastUnavailable(reason),
+                    ) as fetch_weather,
+                ):
+                    response = self.client.post(self.url)
+
+                self.assertEqual(response.status_code, 200, response.data)
+                self.assertEqual(len(response.data["routes"]), 3)
+                self.assertTrue(
+                    all(route["thermal"] is None for route in response.data["routes"])
+                )
+                self.assertIsNone(response.data["thermal"]["highlighted_route_id"])
+                self.assertIn("faltam previsões", response.data["thermal"]["comparison_notice"])
+                generate_routes.assert_called_once()
+                fetch_weather.assert_called_once()
+
+                # As operações da entrega permanecem disponíveis durante a falha climática.
+                self.assertEqual(
+                    self.client.get(f"/api/deliveries/{self.delivery.pk}/").status_code,
+                    200,
+                )
+                self.assertEqual(self.client.get("/api/deliveries/").status_code, 200)
