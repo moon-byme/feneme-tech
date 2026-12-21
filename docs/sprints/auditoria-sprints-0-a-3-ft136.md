@@ -12,7 +12,7 @@ A conferência cruzou Jira e documentos versionados no GitHub. Métricas e parte
 - **19/10/2026:** os registros convergem para 20h30–21h, Google Meet, com os três integrantes. Classificar como reunião de avaliação das pendências da Sprint 0 e preparação documental da Sprint 1; não há evidência de Planning formal da Sprint 1 nem de Retrospective independente.
 - **Registros da R1:** foram localizados a ata retrospectiva da Release 1 (`docs/releases/release-1/ata-retrospectiva-release-1-feneme.md`) e a conferência retrospectiva de PO/DevOps (`docs/releases/release-1/conferencia-po-devops-r1.md`). Eles documentam retrospectivamente papéis, aceites, ações e resultados da R1, mas não substituem um acordo de trabalho ou calendário contemporâneo. Não foi localizado um calendário/acordo específico da R1; não reutilizar documentos da R2 como se fossem da R1.
 - **Calendário S2:** fonte editável atualizado com Planning 03/11, 19h–22h, WhatsApp; Review 11/11, 20h–22h, remota por mensagens; Retrospectiva 12/11, 19h–19h30, presencial. O alinhamento de 06/11 permanece sem confirmação. O PDF precisa ser regenerado.
-- **Retrospectiva S2:** presença de José Araújo Agra Neto como QA confirmada pelo próprio integrante. A ata-fonte foi atualizada para identificá-lo corretamente; as atribuições nominais das ações de melhoria ainda não foram confirmadas e permanecem descritas por papel sugerido.
+- **Retrospectiva S2:** presença de José Araújo Agra Neto como QA confirmada pelo próprio integrante. A ata-fonte foi atualizada para identificá-lo corretamente. Quanto às ações de melhoria, a equipe confirmou que os responsáveis foram registrados somente por papel (por exemplo, Scrum Master ou QA), sem atribuição nominal a integrantes específicos. Essa é uma limitação dos registros originais; não se devem inferir nomes retrospectivamente.
 
 ## Métricas
 
@@ -27,7 +27,7 @@ R2: 26/26 issues e 84/84 SP por status; nove US funcionais totalizam 31 SP com a
 ## Impedimentos e ações
 
 - **S1:** sete ações registradas. Há evidência posterior de proteção da main/PR (FT-72, PR #11), revisão externa (19/19 PRs #39–#57 na S3, com ressalvas de branch), rastreabilidade e testes de FT-45/FT-55. A concentração de entregas/documentação no fim continuou como melhoria nas retrospectivas da R2.
-- **S2:** decisão de revisar dependências antes de selecionar itens aparece no replanejamento da FT-32 para S5, dependente da FT-57, e na sequência de rotas. A ata de retrospectiva da Sprint 2 está disponível em PDF, mas a identificação do QA presente e a atribuição nominal das ações não estão comprovadas nos registros textuais consultados; manter sem atribuição nominal até confirmação.
+- **S2:** decisão de revisar dependências antes de selecionar itens aparece no replanejamento da FT-32 para S5, dependente da FT-57, e na sequência de rotas. A ata de retrospectiva da Sprint 2 está disponível em PDF. A identidade do QA foi confirmada como José; as ações de melhoria, porém, foram atribuídas apenas por papel, sem nomes individuais. Preservar esse nível de registro, sem inferir responsáveis nominais.
 
 ## Riscos
 
@@ -54,7 +54,7 @@ FT-90 e FT-124 permanecem referências de acompanhamento e consolidação da R2.
 ## Pendências para conclusão integral
 
 1. Confirmar com a equipe se existe acordo/calendário contemporâneo da R1 fora do repositório; se não existir, registrar formalmente a ausência. Os registros retrospectivos de PO/DevOps e retrospectiva da R1 já foram localizados e devem ser tratados como tais.
-2. Confirmar as atribuições nominais das ações de melhoria da Retrospectiva S2.
+2. Registrar como limitação documental que as ações de melhoria da Retrospectiva S2 foram atribuídas somente por papel, sem responsáveis nominais; não há confirmação adicional a solicitar nem nomes a inferir.
 3. Regenerar e conferir o PDF do calendário S2 a partir da fonte Typst já reconciliada.
 4. Atualizar a planilha oficial da DoD: corrigir CI da S0 conforme a cronologia e conferir retorno ao backlog/aceite por história com o PO.
 5. Conferir a planilha oficial de riscos contra R01/R02/R05/R06, preservando divergências históricas e sem alterar residuais sem decisão documentada.
