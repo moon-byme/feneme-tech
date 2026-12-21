@@ -70,20 +70,25 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
             <div className="thermal-summary" data-cy="thermal-summary">
               <strong>Recomendação térmica</strong>
               {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
-                <span>Limite da carga: {formatNumber(result.thermal.limit_c)} °C · fonte: {result.thermal.source}</span>
+                <div className="thermal-limit" data-cy="thermal-limit">
+                  <span>Limite de referência da carga: {formatNumber(result.thermal.limit_c)} °C
+                    {result.thermal.limit_is_derived ? " (limite derivado)" : ""}.</span>
+                  {result.thermal.limit_reference && <span>{result.thermal.limit_reference}</span>}
+                  {result.thermal.limit_source_name && result.thermal.limit_source_url && (
+                    <span>Fonte do limite: <a href={result.thermal.limit_source_url} target="_blank" rel="noopener noreferrer">
+                      {result.thermal.limit_source_name}
+                    </a></span>
+                  )}
+                </div>
               )}
-              <span className="thermal-notice" data-cy="thermal-notice">{result.thermal.notice}</span>
+              {result.thermal.limit_c == null && (
+                <span className="thermal-notice" data-cy="thermal-missing-input">{result.thermal.notice}</span>
+              )}
+              <span className="thermal-notice" data-cy="forecast-source">Fonte da previsão: {result.thermal.source}.</span>
               {result.thermal.highlighted_route_id !== null && (
                 <span className="thermal-recommendation" data-cy="thermal-recommendation">
                   Escolha a Rota {result.thermal.highlighted_route_id}: menor exposição ao calor.
                 </span>
-              )}
-              {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
-                <div className="thermal-explanation" data-cy="thermal-explanation">
-                  <strong>Como interpretar</strong>
-                  <span>Máx. e média são temperaturas previstas no trajeto; minutos acima do limite e grau-hora medem a exposição acima do limite.</span>
-                  <span>A rota indicada tem menor grau-hora. Se a diferença for menor que 0,5 grau-hora, a mais rápida vence; se todas ficarem dentro do limite, vence a menor média.</span>
-                </div>
               )}
               {result.thermal.comparison_notice && (
                 <span className="message" role="status" data-cy="thermal-comparison-notice">
@@ -133,7 +138,7 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
                       <span className="route-thermal-metrics" data-cy="route-thermal-metrics">
                         Máx. {formatNumber(route.thermal.max_c)} °C · média {formatNumber(route.thermal.average_c)} °C
                         <br />
-                        Acima do limite: {formatNumber(route.thermal.minutes_above_limit)} min · {formatNumber(route.thermal.degree_hours, 2)} grau-hora
+                        Acima do limite: {formatNumber(route.thermal.minutes_above_limit)} min · {formatNumber(route.thermal.degree_hours, 2)} °C·h
                       </span>
                     )}
                   </button>

@@ -46,3 +46,11 @@ A cópia não substitui planilha oficial/registro central. Atualizar fonte ofici
 | Conferir R01–R06 e riscos complementares | José (SM), com QA/PO | Retrospectiva S4 |
 
 **Fontes:** comentários FT-8 (26/11 e 02/12); PRs #65, #69, #72, #75; Jira FT-66, FT-67, FT-68, FT-116 e FT-121; comparação GitHub main...07f4addd.
+
+## Atualização da Sprint 5 — R07 / FT-66
+
+**Data:** 20/12/2026 · **Responsável pelo registro:** Lethycia Zenaide Queiroz Melo (PO/DevOps).
+
+A PR #93 forneceu a evidência técnica que faltava para a reavaliação: a suíte Q-11 passou com **20/20 casos automatizados corretos (100%)** no [CI de push #816](https://github.com/moon-byme/feneme-tech/actions/runs/50694912654) e no [CI de pull request #817](https://github.com/moon-byme/feneme-tech/actions/runs/50694916923). O conjunto verifica indicadores, destaque, limite, fonte, avisos e casos de empate/limite/previsão ausente.
+
+O residual permanece **P3/S4 = 12**, sem alteração da severidade e sem apagar a divergência histórica do Jira (**P2/S3 = 12**). A implementação e a medição automatizada mitigam o risco, mas a validação independente de QA e a conferência de usabilidade ainda são condições para o aceite. Não há encerramento unilateral do R07 nesta atualização.

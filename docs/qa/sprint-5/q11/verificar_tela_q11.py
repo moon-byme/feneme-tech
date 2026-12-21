@@ -55,14 +55,30 @@ with sync_playwright() as p:
         t = caso["resposta"]["thermal"]
         resumo = painel.locator("[data-cy=thermal-summary]").inner_text()
         if t["limit_c"] is None:
-            if "Limite da carga:" in resumo:
+            if "Limite de referência da carga:" in resumo or painel.locator("[data-cy=thermal-limit]").count():
                 erros.append("limite exibido sem dados")
         else:
-            if f"Limite da carga: {num(t['limit_c'])} °C" not in resumo:
+            limite = painel.locator("[data-cy=thermal-limit]")
+            if f"Limite de referência da carga: {num(t['limit_c'])} °C" not in resumo or not limite.count():
                 erros.append("limite ausente/incorreto")
-            if f"fonte: {t['source']}" not in resumo:
-                erros.append("fonte ausente")
-        if painel.locator("[data-cy=thermal-notice]").inner_text().strip() != t["notice"]:
+            if t["limit_reference"] and t["limit_reference"] not in limite.inner_text():
+                erros.append("referência do limite ausente")
+            if t["limit_is_derived"] and "limite derivado" not in limite.inner_text():
+                erros.append("limite derivado não identificado")
+            if t["limit_is_derived"] is False and "limite derivado" in limite.inner_text():
+                erros.append("limite identificado incorretamente como derivado")
+            if t["limit_source_name"] and t["limit_source_url"]:
+                link = limite.locator("a")
+                if link.count() != 1 or link.inner_text() != t["limit_source_name"] or link.get_attribute("href") != t["limit_source_url"]:
+                    erros.append("fonte do limite ausente/incorreta")
+            elif limite.locator("a").count():
+                erros.append("fonte do limite exibida sem metadados")
+        fonte_previsao = painel.locator("[data-cy=forecast-source]").inner_text()
+        if fonte_previsao != f"Fonte da previsão: {t['source']}.":
+            erros.append("fonte da previsão ausente/incorreta")
+        aviso_termico = (painel.locator("[data-cy=thermal-missing-input]") if t["limit_c"] is None
+                         else page.locator("[data-cy=thermal-notice]"))
+        if aviso_termico.inner_text().strip() != t["notice"]:
             erros.append("aviso de transparência")
         aviso = painel.locator("[data-cy=thermal-comparison-notice]")
         if t["comparison_notice"]:
@@ -80,7 +96,7 @@ with sync_playwright() as p:
             texto = m.inner_text()
             for trecho in (f"Máx. {num(th['max_c'])} °C", f"média {num(th['average_c'])} °C",
                            f"Acima do limite: {num(th['minutes_above_limit'])} min",
-                           f"{num(th['degree_hours'], 2)} grau-hora"):
+                           f"{num(th['degree_hours'], 2)} °C·h"):
                 if trecho not in texto:
                     erros.append(f"rota {rota['id']}: falta '{trecho}'")
         destaque = caso["destaque"]
@@ -97,8 +113,11 @@ with sync_playwright() as p:
                 erros.append("selo na rota errada")
             if f"Escolha a Rota {destaque}" not in rec.inner_text():
                 erros.append("recomendação incorreta")
-            exp = painel.locator("[data-cy=thermal-explanation]").inner_text()
-            for trecho in ("menor grau-hora", "0,5 grau-hora", "menor média"):
+            guia = page.locator("[data-cy=thermal-explanation]")
+            if guia.get_attribute("open") is None:
+                guia.locator("summary").click()
+            exp = guia.inner_text()
+            for trecho in ("menor grau-hora", "0,5 °C·h", "menor média"):
                 if trecho not in exp:
                     erros.append(f"motivo sem '{trecho}'")
         painel.screenshot(path=f"{shots}/{caso['codigo']}.png")

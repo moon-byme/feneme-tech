@@ -123,6 +123,10 @@ export interface RouteThermal {
 export interface ThermalComparison {
   limit_c: number | null;
   source: string;
+  limit_source_name: string | null;
+  limit_source_url: string | null;
+  limit_reference: string | null;
+  limit_is_derived: boolean | null;
   notice: string;
   comparison_notice: string;
   highlighted_route_id: number | null;

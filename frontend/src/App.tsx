@@ -380,6 +380,17 @@ function App() {
             <span className="muted" role="status">{loading ? "Consultando dados persistidos..." : "Dados persistidos no sistema"}</span>
             <button className="button-secondary" type="button" disabled={loading} onClick={() => void loadDeliveries(session.access)}>Atualizar</button>
           </div>
+          <div className="thermal-guide">
+            <details data-cy="thermal-explanation">
+              <summary>Como interpretar os indicadores térmicos</summary>
+              <p><strong>Máxima (°C):</strong> maior temperatura prevista ao longo da rota.</p>
+              <p><strong>Média (°C):</strong> temperatura média ponderada pelo tempo de percurso.</p>
+              <p><strong>Minutos acima do limite:</strong> tempo estimado com temperatura acima do limite da carga.</p>
+              <p><strong>Grau-hora (°C·h):</strong> exposição acumulada ao calor acima do limite. Por exemplo, 2 °C acima do limite por 3 horas equivalem a 6 °C·h.</p>
+              <p><strong>Por que uma rota recebe destaque?</strong> A rota indicada é a de menor grau-hora. Se a diferença for menor que 0,5 °C·h, vence a mais rápida. Se todas ficarem dentro do limite, vence a de menor média.</p>
+            </details>
+            <p className="thermal-notice" data-cy="thermal-notice">Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.</p>
+          </div>
           {deliveryError && (
             <p className="message error global-message" role="alert">
               Não foi possível consultar as entregas: {deliveryError}

@@ -167,13 +167,15 @@ def generate(origin, destination):
     return {**payload, "cached": False}
 
 
-def add_thermal_comparison(payload, departure_at, limit_c):
+def add_thermal_comparison(payload, departure_at, cargo_type):
     """Anexa a comparação térmica sem contaminar o cache de rotas.
 
     O cache de FT-118 é compartilhado por entregas com a mesma origem/destino,
     enquanto a FT-57 depende do horário e do tipo de carga de cada entrega.
     Por isso os indicadores são calculados depois que o payload de rotas é lido.
     """
+    cargo = cargo_type if getattr(cargo_type, "limit_c", None) is not None else None
+    limit_c = cargo.limit_c if cargo is not None else cargo_type
     routes = payload.get("routes", [])
     if departure_at is None or limit_c is None:
         return {
@@ -182,6 +184,10 @@ def add_thermal_comparison(payload, departure_at, limit_c):
             "thermal": {
                 "limit_c": None,
                 "source": "Open-Meteo",
+                "limit_source_name": None,
+                "limit_source_url": None,
+                "limit_reference": None,
+                "limit_is_derived": None,
                 "notice": MISSING_INPUT_NOTICE,
                 "comparison_notice": "",
                 "highlighted_route_id": None,
@@ -214,6 +220,10 @@ def add_thermal_comparison(payload, departure_at, limit_c):
         "thermal": {
             "limit_c": float(limit_c),
             "source": "Open-Meteo",
+            "limit_source_name": cargo.source_name if cargo is not None else None,
+            "limit_source_url": cargo.source_url if cargo is not None else None,
+            "limit_reference": cargo.reference if cargo is not None else None,
+            "limit_is_derived": cargo.is_derived if cargo is not None else None,
             "notice": THERMAL_NOTICE,
             "comparison_notice": comparison_notice,
             "highlighted_route_id": highlighted,

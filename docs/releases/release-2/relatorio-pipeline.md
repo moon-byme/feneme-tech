@@ -130,6 +130,17 @@ As duas falhas na main foram de implantação, não regressão funcional do back
 
 **Pendente para o lançamento:** ratificação da Review, fechamento da QA, verificação do CI e da implantação do commit final escolhido, tag, publicação e versão Jira.
 
+## 9. Consolidação documental da FT-135 — 16/12/2026
+
+Esta seção acrescenta a rastreabilidade da conferência da FT-135 sem alterar os recortes históricos acima.
+
+- O levantamento de fechamento até a publicação da R2, registrado na FT-135, usa **49 sucessos em 51 execuções na `main` (96,1%)** para Q-09. O relatório de QA cita **22/22** conforme a planilha, mas as fontes consultadas não identificam sua definição nem seu universo; mantenha-o separado e não o apresente como taxa do pipeline até QA confirmar a origem.
+- Q-08 também fica separado por versão: **84%** na medição retrospectiva da tag `v1.0.0` e **88%** na comparação em `main` no fim da R2. Ferramenta, módulos, linhas e datas estão descritos na [conferência da R1](../release-1/conferencia-po-devops-r1.md).
+- A documentação de modelos, contribuição, ambiente, homologação, rollback, releases, CI e incidentes está reunida em [`docs/devops/ft-135-consolidacao-evidencias.md`](../../devops/ft-135-consolidacao-evidencias.md).
+- A publicação da R2 deve ser conferida pela [Release `v2.0.0`](https://github.com/moon-byme/feneme-tech/releases/tag/v2.0.0), pelo CI do commit publicado e pelo health check do Render, conforme [FT-110](https://feneme.atlassian.net/browse/FT-110). Um job verde com etapas ignoradas não substitui a conferência do deploy.
+
+O aceite do PO, a validação de QA e a conclusão da DoD continuam sendo registros independentes e não são marcados por esta atualização documental. As pendências listadas acima são o retrato do documento em 26/11; a conferência posterior e os links de fechamento ficam no registro da [FT-135](../../devops/ft-135-consolidacao-evidencias.md).
+
 ## Histórico do documento
 
 | Data | Versão | Descrição | Autor |

@@ -31,6 +31,10 @@ Given("que a comparação térmica encontrou indicadores para 3 rotas", () => {
       thermal: {
         limit_c: 23,
         source: "Open-Meteo",
+        limit_source_name: "Embrapa Suínos e Aves, IT 37",
+        limit_source_url: "https://example.org/fonte-limite",
+        limit_reference: "Faixa de conforto térmico de 20–23 °C",
+        limit_is_derived: false,
         notice: "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         comparison_notice: "",
         highlighted_route_id: 2,
@@ -78,7 +82,26 @@ Given("que a comparação térmica não tem tipo de carga ou horário de saída"
 Then("cada rota exibe seus indicadores térmicos", () => {
   panel().find("[data-cy=route-thermal-metrics]").should("have.length", 3)
     .first().should("contain.text", "Máx. 26 °C")
-    .and("contain.text", "2,3 grau-hora");
+    .and("contain.text", "2,3 °C·h");
+  panel().find("[data-cy=forecast-source]").should("contain.text", "Open-Meteo");
+  cy.get("[data-cy=thermal-notice]")
+    .should("contain.text", "Temperatura prevista do ambiente")
+    .and("contain.text", "não temperatura medida da carga");
+  cy.get("[data-cy=thermal-explanation]").should("have.length", 1).then(($guide) => {
+    if (!$guide.prop("open")) cy.wrap($guide).find("summary").click();
+  });
+  cy.get("[data-cy=thermal-explanation]")
+    .should("contain.text", "menor grau-hora")
+    .and("contain.text", "0,5 °C·h")
+    .and("contain.text", "a mais rápida")
+    .and("contain.text", "menor média")
+    .and("contain.text", "Grau-hora")
+    .and("contain.text", "Minutos acima do limite");
+  panel().find("[data-cy=thermal-limit]")
+    .should("contain.text", "23 °C")
+    .and("contain.text", "Faixa de conforto térmico de 20–23 °C")
+    .find("a").should("have.attr", "href", "https://example.org/fonte-limite")
+    .and("contain.text", "Embrapa Suínos e Aves, IT 37");
 });
 
 Then("a rota 2 recebe o selo de menor exposição ao calor", () => {
