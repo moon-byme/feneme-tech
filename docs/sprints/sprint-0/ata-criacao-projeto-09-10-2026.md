@@ -4,15 +4,16 @@
 **Release:** 1  
 **Sprint:** 0  
 **Data da reunião:** 09/10/2026  
-**Horário:** pendente de confirmação; a versão anterior indicava 20h às 21h, sem confirmação disponível.
+**Horário:** 08h00 (duração não informada).
 
-**Modalidade:** pendente de confirmação; a versão anterior indicava chat, sem confirmação disponível.
+**Modalidade:** presencial.
 
-**Participantes:** presença em 09/10 pendente de confirmação. A versão anterior relacionava os integrantes abaixo, cujos papéis na Release 1 não comprovam a participação nessa reunião:
+**Participantes:** os três integrantes do grupo e a professora:
 
-- José Araújo Agra Neto — Product Owner (PO) / DevOps na Release 1;
-- João Paulo de Araujo — Scrum Master (SM) na Release 1;
-- Lethycia Zenaide Queiroz Melo — Quality Assurance (QA) na Release 1.
+- José Araújo Agra Neto;
+- João Paulo de Araujo;
+- Lethycia Zenaide Queiroz Melo;
+- Professora da disciplina (nome não informado).
 
 **Data de elaboração desta ata:** 10/11/2026 — registro retrospectivo
 
@@ -48,7 +49,7 @@ Essa etapa teve caráter de **concepção e planejamento**. Não corresponde à 
 
 Esta ata foi **elaborada retrospectivamente em 10/11/2026**, com base nas informações relatadas sobre 09/10/2026.
 
-Estão confirmadas a data, a criação do projeto e a definição inicial da ideia. Horário, modalidade e presença de cada integrante precisam ser conferidos pela equipe. A reunião por chat confirmada em 16/10 não comprova a modalidade de 09/10.
+Estão confirmadas a data, o horário de 08h00, a criação do projeto, a definição inicial da ideia e a participação dos três integrantes e da professora. A modalidade presencial também foi confirmada pela equipe.
 
 O planejamento inicial foi posteriormente avaliado na [reunião de 19/10/2026](ata-retrospectiva-19-10-2026.md).
 
