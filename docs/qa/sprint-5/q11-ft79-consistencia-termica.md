@@ -81,6 +81,8 @@ O binário do Cypress não pôde ser baixado no ambiente de execução, então a
 
 Capturas: `docs/qa/sprint-5/q11/` (C03, C08, C12, C16, C19).
 
+Este resultado de tela corresponde somente à base registrada acima (`main` @ `7cbd38b`). Ele não confirma a interface da PR #93 nem desta branch de acompanhamento.
+
 ## 3. Resultado
 
 | Parte | Casos corretos | % |
@@ -100,7 +102,17 @@ Nenhum caso falhou. Observações que não reprovam a métrica, mas valem regist
 3. **A PR #93 troca o critério por "empate técnico"**. Com esse texto, o cenário Q-11 falha na explicação do motivo (não cita 0,5 grau-hora nem a menor média), o que reforça o pedido de ajuste feito na revisão da PR.
 4. **Rota sem previsão não tem aviso próprio:** em C16/C17 a rota fica sem indicadores e só o aviso geral explica o motivo. Atende ao critério atual; pode virar melhoria de usabilidade.
 
+As observações 1–3 descrevem a base testada em 20/12. A PR #93 separa fonte do limite e fonte da previsão e altera a explicação da unidade; a tela atual ainda precisa de execução no navegador para encerrar a conferência visual.
+
 ## 5. Pendências
 
 - Lançar o resultado na coluna **Resultado R3** do Plano de Qualidade quando a Release 3 fechar (regra combinada em 09/12/2026).
 - Repetir a medição na regressão da R4 (frequência definida no Q-11), rodando `@Q-11` no Cypress.
+
+## 6. Acompanhamento da PR #93
+
+Na branch local `feature/ft-137-pr-93-followup`, a suíte Django Q-11 foi executada após a atualização dos 20 casos para conferir também `limit_source_name`, `limit_source_url`, `limit_reference` e `limit_is_derived`. Resultado: **2 testes Django passaram; 20/20 casos do payload correto (100%)**. Os metadados da fonte usados nesses casos são valores simulados para conferir a resposta e o fixture, não uma nova fonte regulatória.
+
+As etapas Cypress e o helper Playwright foram alinhados à interface da PR #93: limite de referência, fonte do limite, fonte da previsão e unidade `°C·h`. O TypeScript das etapas passou no `tsc --noEmit`. A execução Cypress desta branch não chegou aos cenários: o runner encerrou com `Invalid or incompatible cached data (cachedDataRejected)` e `CreateFile: Access denied`. O helper Playwright não pôde ser executado porque `playwright` não está instalado no ambiente local (`ModuleNotFoundError`). Portanto, a apresentação dos 20 casos no navegador permanece sem revalidação nesta branch.
+
+A validação de usabilidade da FT-35 — 5 participantes, com pelo menos 4 explicando corretamente o motivo do destaque em até 60 segundos — também permanece pendente; não há resultado de participantes disponível nas fontes consultadas.

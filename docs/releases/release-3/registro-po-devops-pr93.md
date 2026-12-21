@@ -38,10 +38,9 @@ QA deve registrar a própria conclusão na PR/Jira, após:
 
 1. revisar o diff e confirmar que a regra `max_overlap` da FT-118 não mudou;
 2. executar ou inspecionar a suíte Q-11 e confirmar os 20 casos, inclusive os limites de 0,49/0,50 °C·h, empate, menor média e previsão ausente;
-3. validar manualmente a tela: fonte do limite, fonte da previsão, aviso de temperatura ambiental, unidades, destaque e texto de “Como interpretar”;
+3. validar manualmente a tela: fonte do limite, fonte da previsão, aviso de temperatura ambiental, unidades, destaque e texto de “Como interpretar”. Para FT-35, executar o teste guiado com 5 participantes e registrar se pelo menos 4 explicam corretamente o motivo do destaque em até 60 segundos;
 4. conferir que `service.py` mantém a docstring antes da atribuição de `limit_c` e que o CI do head continua verde;
 5. registrar a reavaliação do residual do R07/FT-66 na FT-8 e a decisão de aceite/rejeição, sem marcar um aceite retroativo;
 6. marcar o checklist de revisor da PR somente depois de registrar evidência e decisão.
 
 Até esse registro independente, a PR pode estar tecnicamente verde e com a validação PO/DevOps concluída, mas o aceite de QA continua pendente.
-

@@ -29,4 +29,3 @@ Consultar o [plano de PO e DevOps da R3](../../releases/release-3/plano-po-devop
 ## Alinhamento vigente com a Sprint 6
 
 O [registro de 09/12/2026](alinhamento-sprints-5-6.md) delimita as duas sprints. FT-100 acompanha FT-122 na S6; FT-101 cobre as telas da S5, com extensão FT-130 na S6. FT-94/FT-97 retornam ao backlog desejável; FT-127 fica na S6/R4. A S5 não promete persistência da escolha. As estimativas e a capacidade continuam sujeitas ao refinamento; nenhuma Planning foi antecipada.
-

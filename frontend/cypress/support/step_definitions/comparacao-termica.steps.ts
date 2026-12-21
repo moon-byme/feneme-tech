@@ -84,10 +84,13 @@ Then("cada rota exibe seus indicadores térmicos", () => {
     .first().should("contain.text", "Máx. 26 °C")
     .and("contain.text", "2,3 °C·h");
   panel().find("[data-cy=forecast-source]").should("contain.text", "Open-Meteo");
-  panel().find("[data-cy=thermal-notice]")
+  cy.get("[data-cy=thermal-notice]")
     .should("contain.text", "Temperatura prevista do ambiente")
     .and("contain.text", "não temperatura medida da carga");
-  panel().find("[data-cy=thermal-explanation]")
+  cy.get("[data-cy=thermal-explanation]").should("have.length", 1).then(($guide) => {
+    if (!$guide.prop("open")) cy.wrap($guide).find("summary").click();
+  });
+  cy.get("[data-cy=thermal-explanation]")
     .should("contain.text", "menor grau-hora")
     .and("contain.text", "0,5 °C·h")
     .and("contain.text", "a mais rápida")
