@@ -1,0 +1,9 @@
+{
+ "anuncio": "3 rotas encontradas para a entrega 44. Rota 2 indicada: menor exposição ao calor.",
+ "rota2_pressed_apos_enter": "true",
+ "rota2_texto_destacada": true,
+ "tab_apos_rota2": "automatic-route-toggle",
+ "shift_tab_volta": "automatic-route-toggle true",
+ "axe_estado_destacado": [],
+ "guia_aberto_por_enter": true
+}

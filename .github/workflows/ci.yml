@@ -227,6 +227,10 @@ jobs:
         working-directory: frontend
         run: npm run e2e -- --env tags="@R2"
 
+      - name: Run accessibility scenarios (@FT-101)
+        working-directory: frontend
+        run: npm run e2e:a11y
+
       - name: Upload Cucumber report and failure screenshots
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

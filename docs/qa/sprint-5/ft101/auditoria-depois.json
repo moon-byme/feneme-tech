@@ -1,0 +1,891 @@
+{
+ "label": "depois",
+ "axe": {
+  "login-desktop": [],
+  "painel-desktop": [],
+  "login-360px": [],
+  "painel-360px": []
+ },
+ "teclado": {
+  "login": {
+   "passos": [
+    {
+     "tag": "input",
+     "cy": "login-username",
+     "name": "login-username",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "input",
+     "cy": "login-password",
+     "name": "login-password",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "login-submit",
+     "name": "Entrar",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "body"
+    }
+   ],
+   "shift_tab": [
+    {
+     "tag": "button",
+     "cy": "login-submit",
+     "name": "Entrar",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "input",
+     "cy": "login-password",
+     "name": "login-password",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "input",
+     "cy": "login-username",
+     "name": "login-username",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    }
+   ],
+   "sem_indicador_forte": []
+  },
+  "painel-gestor": {
+   "passos": [
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "Fonte simulada do limite de carga",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "automatic-route-toggle",
+     "name": "1\nRota 1\n11,04 km\n90 min\nBR-230\nMáx. 26 °C · média",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "automatic-route-toggle",
+     "name": "2\nRota 2\nMENOR EXPOSIÇÃO AO CALOR\n11,04 km\n60 min\n",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "automatic-route-toggle",
+     "name": "3\nRota 3\n11,04 km\n120 min\nPB-066 e BR-230\nMáx. 27 ",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "generate-routes",
+     "name": "Gerar rotas",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": "forecast-location",
+     "name": "Selecione...\nAracaju - SE\nArapiraca - AL\nBelo Hori",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "forecast-submit",
+     "name": "Consultar previsão",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "select",
+     "cy": null,
+     "name": "Selecione um motorista...\nmotorista_e2e (ID 2)\nmot",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": "rgb(226, 241, 233) 0px 0px 0px 3px",
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": null,
+     "name": "Atribuir",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "button",
+     "cy": "history-toggle",
+     "name": "Consultar histórico",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "USDA HB-66 — tomate\n(abre em nova aba)",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "Embrapa Suínos e Aves, IT 37\n(abre em nova aba)",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "Embrapa Suínos e Aves\n(abre em nova aba)",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "Semina: Ciências Agrárias (UEL)\n(abre em nova aba)",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "Farmacopeia Brasileira (via CRF-SP); Anvisa RDC 43",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "POP HC-UFTM/Ebserh, base RDC 504/2021\n(abre em nov",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "Anvisa, Guia de Estabilidade de Produtos Cosmético",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "body"
+    }
+   ],
+   "shift_tab": [
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "Anvisa, Guia de Estabilidade de Produtos Cosmético",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "POP HC-UFTM/Ebserh, base RDC 504/2021\n(abre em nov",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "cy": null,
+     "name": "Farmacopeia Brasileira (via CRF-SP); Anvisa RDC 43",
+     "outline": true,
+     "outlineColor": "rgb(26, 115, 232)",
+     "shadow": null,
+     "visible": true
+    }
+   ],
+   "sem_indicador_forte": []
+  }
+ },
+ "login_vazio_foco": "login-username",
+ "login_erro": {
+  "role": "alert",
+  "foco": null,
+  "describedby": "login-error",
+  "invalid": null
+ },
+ "overflow_login_desktop": 0,
+ "live_antes_do_resultado_desktop": [
+  "<p class=\"visually-hidden\" role=\"status\" aria-live=\"polite\" data-cy=\"routes-announcement\"></p>"
+ ],
+ "overflow_painel_desktop": 0,
+ "cadastro_origem_igual_destino": {
+  "foco": "delivery-destination",
+  "invalid": "true",
+  "describedby": "destination-error",
+  "descricao": "O destino deve ser diferente da origem."
+ },
+ "cadastro_saida_invalida": {
+  "foco": "delivery-departure",
+  "invalid": "true",
+  "describedby": "departure-hint departure-error",
+  "descricao": "Horário de Brasília. Entre 1 hora e 5 dias a partir de agora. | A saída deve ser pelo menos 1 hora à frente do horário atual."
+ },
+ "falha_api_rotas": [
+  {
+   "role": "status",
+   "live": "polite",
+   "texto": ""
+  },
+  {
+   "role": "alert",
+   "live": null,
+   "texto": "Não foi possível obter as rotas agora; tente novamente."
+  }
+ ],
+ "overflow_login_360px": 0,
+ "live_antes_do_resultado_360px": [
+  "<p class=\"visually-hidden\" role=\"status\" aria-live=\"polite\" data-cy=\"routes-announcement\"></p>"
+ ],
+ "overflow_painel_360px": 0
+}
