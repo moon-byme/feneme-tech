@@ -185,3 +185,5 @@ ROUTE_RULES = {
     "request_timeout": 2.0,
     "total_budget_seconds": 8.5,
 }
+
+THERMAL_RULES = {"sample_step_km": 10.0, "max_sample_points": 60, "tie_degree_hours": 0.5}
