@@ -8,8 +8,8 @@ A conferência cruzou Jira e documentos versionados no GitHub. Métricas e parte
 
 ## Cerimônias e acordos
 
-- **09/10/2026 (Sprint 0):** a ata confirma a data e a criação do projeto/ideia. Horário, modalidade e presença individual permanecem sem confirmação. A indicação antiga de 20h–21h e chat não é evidência.
-- **19/10/2026:** os registros convergem para 20h30–21h, Google Meet, com os três integrantes. Foi reunião de avaliação das pendências da Sprint 0 e preparação documental da Sprint 1; não deve ser chamada de Planning formal da Sprint 1 nem de Retrospective independente sem confirmação adicional.
+- **09/10/2026 (Sprint 0):** confirmado pela equipe: reunião presencial, às 08h, com José, João Paulo, Lethycia e a professora. A ata foi atualizada na PR #103; esta informação deixa de ser pendência.
+- **19/10/2026:** os registros convergem para 20h30–21h, Google Meet, com os três integrantes. Classificar como reunião de avaliação das pendências da Sprint 0 e preparação documental da Sprint 1; não há evidência de Planning formal da Sprint 1 nem de Retrospective independente.
 - **Registros da R1:** foram localizados a ata retrospectiva da Release 1 (`docs/releases/release-1/ata-retrospectiva-release-1-feneme.md`) e a conferência retrospectiva de PO/DevOps (`docs/releases/release-1/conferencia-po-devops-r1.md`). Eles documentam retrospectivamente papéis, aceites, ações e resultados da R1, mas não substituem um acordo de trabalho ou calendário contemporâneo. Não foi localizado um calendário/acordo específico da R1; não reutilizar documentos da R2 como se fossem da R1.
 - **Calendário S2:** fonte editável atualizado com Planning 03/11, 19h–22h, WhatsApp; Review 11/11, 20h–22h, remota por mensagens; Retrospectiva 12/11, 19h–19h30, presencial. O alinhamento de 06/11 permanece sem confirmação. O PDF precisa ser regenerado.
 - **Retrospectiva S2:** a ata-fonte tem conflito sobre a identidade do QA e as ações estão atribuídas apenas por papel sugerido. Planning 2 e retrospectiva R2 indicam Lethycia (SM), João Paulo (PO/DevOps) e José (QA), mas a presença e as atribuições nominais no encontro precisam ser confirmadas antes de substituir o registro.
@@ -53,11 +53,10 @@ FT-90 e FT-124 permanecem referências de acompanhamento e consolidação da R2.
 
 ## Pendências para conclusão integral
 
-1. Confirmar horário, modalidade e participantes de 09/10; a ata atual deixa esses campos explicitamente pendentes.
-2. Confirmar com a equipe se existe acordo/calendário contemporâneo da R1 fora do repositório; se não existir, registrar formalmente a ausência. Os registros retrospectivos de PO/DevOps e retrospectiva da R1 já foram localizados e devem ser tratados como tais.
-3. Confirmar QA presente na Retrospectiva S2 e atribuições nominais das ações.
-4. Regenerar e conferir o PDF do calendário S2 a partir da fonte Typst já reconciliada.
-5. Atualizar a planilha oficial da DoD: corrigir CI da S0 conforme a cronologia e conferir retorno ao backlog/aceite por história com o PO.
-6. Conferir a planilha oficial de riscos contra R01/R02/R05/R06, preservando divergências históricas e sem alterar residuais sem decisão documentada.
+1. Confirmar com a equipe se existe acordo/calendário contemporâneo da R1 fora do repositório; se não existir, registrar formalmente a ausência. Os registros retrospectivos de PO/DevOps e retrospectiva da R1 já foram localizados e devem ser tratados como tais.
+2. Confirmar a identidade do QA presente na Retrospectiva S2 e as atribuições nominais das ações.
+3. Regenerar e conferir o PDF do calendário S2 a partir da fonte Typst já reconciliada.
+4. Atualizar a planilha oficial da DoD: corrigir CI da S0 conforme a cronologia e conferir retorno ao backlog/aceite por história com o PO.
+5. Conferir a planilha oficial de riscos contra R01/R02/R05/R06, preservando divergências históricas e sem alterar residuais sem decisão documentada.
 
 **Conclusão:** a auditoria e a reconciliação de métricas avançaram, mas a FT-136 não deve ser marcada como concluída enquanto as pendências factuais e as atualizações oficiais não forem resolvidas.
