@@ -21,7 +21,7 @@ A comparação térmica e a medição Q-11 continuam rastreáveis em [FT-57](htt
 
 ## Atualização pós-execução — 20/12/2026
 
-Na PR #93, a suíte Q-11 registrou **20/20 casos automatizados corretos (100%)** e o head passou no CI de push e de pull request. A reavaliação do risco R07/FT-66 foi registrada com residual conservador P3/S4 = 12, mantendo a divergência histórica P2/S3 = 12 até a conferência independente de QA. A FT-135 foi validada documentalmente por PO/DevOps; a validação de QA continua separada.
+A suíte Q-11 da [PR #97](https://github.com/moon-byme/feneme-tech/pull/97) (FT-79) registrou **20/20 casos automatizados corretos (100%)**. O head da PR #93 passou no CI de push e de pull request. A reavaliação do risco R07/FT-66 foi registrada com residual conservador P3/S4 = 12, mantendo a divergência histórica P2/S3 = 12 até a conferência independente de QA. A FT-135 foi validada documentalmente por PO/DevOps; a validação de QA continua separada.
 
 Consultar o [plano de PO e DevOps da R3](../../releases/release-3/plano-po-devops.md).
 

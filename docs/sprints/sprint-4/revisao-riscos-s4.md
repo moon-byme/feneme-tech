@@ -51,6 +51,6 @@ A cópia não substitui planilha oficial/registro central. Atualizar fonte ofici
 
 **Data:** 20/12/2026 · **Responsável pelo registro:** Lethycia Zenaide Queiroz Melo (PO/DevOps).
 
-A PR #93 forneceu a evidência técnica que faltava para a reavaliação: a suíte Q-11 passou com **20/20 casos automatizados corretos (100%)** no [CI de push #816](https://github.com/moon-byme/feneme-tech/actions/runs/50694912654) e no [CI de pull request #817](https://github.com/moon-byme/feneme-tech/actions/runs/50694916923). O conjunto verifica indicadores, destaque, limite, fonte, avisos e casos de empate/limite/previsão ausente.
+A suíte Q-11 da [PR #97](https://github.com/moon-byme/feneme-tech/pull/97) (FT-79) registrou **20/20 casos automatizados corretos (100%)**. A PR #93 passou no [CI de push #816](https://github.com/moon-byme/feneme-tech/actions/runs/50694912654) e no [CI de pull request #817](https://github.com/moon-byme/feneme-tech/actions/runs/50694916923). O conjunto verifica indicadores, destaque, limite, fonte, avisos e casos de empate/limite/previsão ausente.
 
 O residual permanece **P3/S4 = 12**, sem alteração da severidade e sem apagar a divergência histórica do Jira (**P2/S3 = 12**). A implementação e a medição automatizada mitigam o risco, mas a validação independente de QA e a conferência de usabilidade ainda são condições para o aceite. Não há encerramento unilateral do R07 nesta atualização.
