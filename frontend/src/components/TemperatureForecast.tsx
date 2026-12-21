@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { api, ApiError } from "../api";
 import type { DailyForecast, ReferenceLocation } from "../types";
 
@@ -25,6 +25,9 @@ function TemperatureForecast({ deliveryId, token, locations, onSessionExpired }:
   const [forecast, setForecast] = useState<DailyForecast | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // FT-134 / QA-R2-03: cada consulta recebe um número; a troca de localidade
+  // invalida a consulta em andamento, e uma resposta antiga é descartada.
+  const currentRequest = useRef(0);
 
   async function handleConsult() {
     setError("");
@@ -33,22 +36,26 @@ function TemperatureForecast({ deliveryId, token, locations, onSessionExpired }:
       setError("Selecione uma localidade de referência.");
       return;
     }
+    const request = ++currentRequest.current;
     setLoading(true);
     try {
-      setForecast(await api.getForecast(token, location));
+      const result = await api.getForecast(token, location);
+      if (request !== currentRequest.current) return;
+      setForecast(result);
     } catch (e) {
+      if (request !== currentRequest.current) return;
       if (e instanceof ApiError && e.status === 401) {
         onSessionExpired();
         return;
       }
       setError(e instanceof ApiError ? e.message : "Previsão indisponível no momento.");
     } finally {
-      setLoading(false);
+      if (request === currentRequest.current) setLoading(false);
     }
   }
 
   return (
-    <div className="forecast" data-cy={`forecast-${deliveryId}`}>
+    <div className="forecast" data-cy={`forecast-${deliveryId}`} aria-busy={loading}>
       <small className="section-label">PREVISÃO DE TEMPERATURA</small>
       <div className="assign-controls">
         <label>
@@ -57,9 +64,11 @@ function TemperatureForecast({ deliveryId, token, locations, onSessionExpired }:
             data-cy="forecast-location"
             value={location}
             onChange={(e) => {
+              currentRequest.current += 1;
               setLocation(e.target.value);
               setForecast(null);
               setError("");
+              setLoading(false);
             }}
           >
             <option value="">Selecione...</option>
