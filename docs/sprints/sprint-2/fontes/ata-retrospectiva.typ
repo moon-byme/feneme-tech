@@ -47,12 +47,12 @@
   stroke: 0.45pt + border-color,
   table.cell(fill: shade)[*Período da sprint*], [03/11/2026 a 12/11/2026],
   table.cell(fill: shade)[*Reunião*], [Presencial | 12/11/2026, das 19h às 19h30],
-  table.cell(fill: shade)[*Participantes informados*], [João Paulo de Araujo (Product Owner); José Neto (DevOps); QA; Lethycia Zenaide (Scrum Master).],
+  table.cell(fill: shade)[*Participantes informados*], [João Paulo de Araujo (Product Owner/DevOps); José Araújo Agra Neto (QA); Lethycia Zenaide Queiroz Melo (Scrum Master).],
   table.cell(fill: shade)[*Facilitação*], [Scrum Master],
 )
 
 #block(fill: soft-blue, inset: 9pt, radius: 3pt, width: 100%)[
-  *Natureza do registro:* síntese do que foi informado sobre a reunião presencial. O nome da pessoa participante de QA e os responsáveis pelas ações devem ser confirmados antes da publicação definitiva.
+  *Natureza do registro:* síntese do que foi informado sobre a reunião presencial. A identidade da pessoa participante de QA foi confirmada: José Araújo Agra Neto. Os responsáveis nominais pelas ações ainda devem ser confirmados antes da publicação definitiva.
 ]
 
 #sec[1. Objetivo da retrospectiva]
@@ -109,5 +109,5 @@ Registrar esta ata em `docs/sprints/sprint-2/` no GitHub e vincular seu link à 
 
 #v(8pt)
 #block(fill: soft-blue, inset: 10pt, radius: 3pt, width: 100%)[
-  *Validação desta ata:* a data e o horário da reunião foram informados como 12/11/2026, das 19h às 19h30, presencial. Confirmar o nome da pessoa participante de QA e as atribuições das ações antes da aprovação e publicação definitiva.
+  *Validação desta ata:* a data e o horário da reunião foram informados como 12/11/2026, das 19h às 19h30, presencial. Participação de QA confirmada: José Araújo Agra Neto. As atribuições nominais das ações ainda dependem de confirmação.
 ]
