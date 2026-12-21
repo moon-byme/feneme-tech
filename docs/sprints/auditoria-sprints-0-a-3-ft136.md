@@ -36,9 +36,11 @@ R2: 26/26 issues e 84/84 SP por status; nove US funcionais totalizam 31 SP com a
 | R01 | 10 | FT-60 e conferência FT-124; conferir planilha oficial. |
 | R02 | 10 | FT-61; redução de 15 para 10 registrada em 29/10. |
 | R05 | 8 | FT-64 e relatório de riscos residuais R2; monitorar regressão. |
-| R06 | 8 | FT-65; falhas dos fluxos manuais verificadas 10/10; extensão térmica depende da FT-57. |
+| R06 | 8 | FT-65; falhas dos fluxos manuais verificadas 10/10; em 21/12, após a PR #98 e CI pós-merge aprovado, PO/QA/equipe confirmaram manter P4/S4 = 8; evidência acrescentada à cópia de trabalho da planilha. |
 
 R08 e R10 permaneciam em tratamento no recorte R2; não foram alteradas pontuações sem evidência.
+
+**Conferência cruzada dos residuais (Jira × documentos × cópia da planilha):** Jira confirma R01 P4/S5 = 10, aprovado pela equipe em 26/11 (FT-60); R02 P4/S5 = 10, mantido na revisão de encerramento R2 (FT-61); R05 P4/S4 = 8, com lançamento na planilha reportado em 26/11 (FT-64); e R06 P4/S4 = 8, reconfirmado em 21/12 após evidência da PR #98 (FT-65). O relatório `docs/releases/release-2/riscos-residuais.md` também registra R05 e R06 = 8. A cópia de trabalho mais recente localizada na biblioteca (`Feneme_Analise_de_Riscos_R10_S4_R06_reavaliado_2026-12-21.xlsx`) mantém três abas (Orientações, Riscos e Exemplo) e contém a atualização narrativa do R06. Sua extração não permite confirmar, para R01/R02/R05, o espelhamento das células residuais na planilha compartilhada. Portanto, os valores estão sustentados no Jira, mas a conferência célula a célula da planilha oficial permanece aberta; não alterar scores unilateralmente.
 
 ## DoD e aceites
 
@@ -59,6 +61,6 @@ FT-90 e FT-124 permanecem referências de acompanhamento e consolidação da R2.
 2. Registrar como limitação documental que as ações de melhoria da Retrospectiva S2 foram atribuídas somente por papel, sem responsáveis nominais; não há confirmação adicional a solicitar nem nomes a inferir.
 3. Regenerar e conferir o PDF do calendário S2 a partir da fonte Typst já reconciliada.
 4. Atualizar a planilha compartilhada da DoD: corrigir D10 (S0/critério 6) para “Não”; validar com o PO a correção de E6 (S1/critério 3) para “N/A”; manter o critério 5 da S1 como “Sim”, com a cronologia dos aceites e ressalvas documentada.
-5. Conferir a planilha oficial de riscos contra R01/R02/R05/R06, preservando divergências históricas e sem alterar residuais sem decisão documentada.
+5. Concluir a conferência célula a célula da planilha compartilhada de riscos para R01/R02/R05/R06, verificando se os residuais P4/S5=10, P4/S5=10, P4/S4=8 e P4/S4=8 estão espelhados; preservar divergências históricas e não alterar residuais sem decisão documentada.
 
 **Conclusão:** a auditoria e a reconciliação de métricas avançaram, mas a FT-136 não deve ser marcada como concluída enquanto as pendências factuais e as atualizações oficiais não forem resolvidas.
