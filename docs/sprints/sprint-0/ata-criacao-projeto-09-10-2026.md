@@ -6,7 +6,7 @@
 **Data da reunião:** 09/10/2026  
 **Horário:** 08h00 (duração não informada).
 
-**Modalidade:** pendente de confirmação; a versão anterior indicava chat, sem confirmação disponível.
+**Modalidade:** presencial.
 
 **Participantes:** os três integrantes do grupo e a professora:
 
@@ -49,7 +49,7 @@ Essa etapa teve caráter de **concepção e planejamento**. Não corresponde à 
 
 Esta ata foi **elaborada retrospectivamente em 10/11/2026**, com base nas informações relatadas sobre 09/10/2026.
 
-Estão confirmadas a data, o horário de 08h00, a criação do projeto, a definição inicial da ideia e a participação dos três integrantes e da professora. A modalidade (presencial, videoconferência ou comunicação por mensagens) ainda precisa ser confirmada.
+Estão confirmadas a data, o horário de 08h00, a criação do projeto, a definição inicial da ideia e a participação dos três integrantes e da professora. A modalidade presencial também foi confirmada pela equipe.
 
 O planejamento inicial foi posteriormente avaliado na [reunião de 19/10/2026](ata-retrospectiva-19-10-2026.md).
 
