@@ -384,7 +384,10 @@ function App() {
         <section className="panel delivery-panel">
           <div className="panel-heading">
             <div><p className="eyebrow">ANDAMENTO</p><h2>Entregas e status atuais</h2></div>
-            <span className="count-badge">{deliveries.length}</span>
+            {/* QA-R2-01: sem dados carregados, o contador não afirma que há zero entregas. */}
+            <span className="count-badge" aria-label={deliveryError && deliveries.length === 0 ? "Total de entregas indisponível" : undefined}>
+              {deliveryError && deliveries.length === 0 ? "—" : deliveries.length}
+            </span>
           </div>
           <div className="list-toolbar">
             <span className="muted" role="status">{loading ? "Consultando dados persistidos..." : "Dados persistidos no sistema"}</span>

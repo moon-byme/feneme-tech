@@ -231,6 +231,10 @@ jobs:
         working-directory: frontend
         run: npm run e2e:a11y
 
+      - name: Run QA findings retest (@FT-134)
+        working-directory: frontend
+        run: npm run e2e:qa-achados
+
       - name: Upload Cucumber report and failure screenshots
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

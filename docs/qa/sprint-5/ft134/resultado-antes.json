@@ -1,0 +1,27 @@
+{
+ "QA-R2-01": {
+  "alerta_de_falha": true,
+  "mostra_nenhuma_entrega_cadastrada": false,
+  "texto": "Não foi possível consultar as entregas: Erro interno. A lista abaixo mostra os últimos dados carregados."
+ },
+ "QA-R2-01-primeira-carga": {
+  "alerta_de_falha": true,
+  "mostra_nenhuma_entrega_cadastrada": false,
+  "orienta_nova_tentativa": true,
+  "contador": "0"
+ },
+ "QA-R2-02": {
+  "texto": "Cidade inexistente. Selecione uma cidade da lista.",
+  "mensagens_da_api": 3,
+  "mensagens_exibidas": 1
+ },
+ "QA-R2-03": {
+  "localidade_A": "Aracaju - SE",
+  "localidade_B": "Arapiraca - AL",
+  "seletor_habilitado_durante_consulta": true,
+  "selecionada_ao_final": "Arapiraca - AL",
+  "resultado_exibido": "Máx. 31,0 °C · Mín. 22,0 °C\nAracaju - SE · hoje, 21/12/2026 · fonte: Open-Meteo\nTemperatura ambiente prevista.",
+  "resultado_de_outra_localidade": true,
+  "nova_consulta_de_B_exibe_B": true
+ }
+}

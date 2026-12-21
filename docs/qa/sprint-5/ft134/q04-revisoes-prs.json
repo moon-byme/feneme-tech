@@ -1,0 +1,1194 @@
+[
+ {
+  "n": 1,
+  "author": "moon-byme",
+  "merged": "2026-10-27T17:38:58Z",
+  "base": "main",
+  "title": "feat: Implementa\u00e7\u00e3o do login e gerenciamento de entregas - Sprint 1",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 2,
+  "author": "jpauloaraujo",
+  "merged": "2026-10-29T15:45:05Z",
+  "base": "main",
+  "title": "feat(FT-54): login do Motorista (US-02)",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 3,
+  "author": "moon-byme",
+  "merged": "2026-10-29T17:38:02Z",
+  "base": "main",
+  "title": "refactor: remove Docker e configura execu\u00e7\u00e3o local com Django",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 4,
+  "author": "moon-byme",
+  "merged": "2026-10-29T20:09:18Z",
+  "base": "main",
+  "title": "test(auth): adiciona 20 cen\u00e1rios de credenciais e sess\u00f5es inv\u00e1lidas",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 5,
+  "author": "moon-byme",
+  "merged": "2026-10-29T21:38:23Z",
+  "base": "main",
+  "title": "feat: adiciona consulta de entregas do motorista",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 6,
+  "author": "moon-byme",
+  "merged": "2026-10-29T22:10:19Z",
+  "base": "main",
+  "title": "Testa bloqueio de acesso a entregas de outros motoristas",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 7,
+  "author": "moon-byme",
+  "merged": "2026-10-29T22:24:10Z",
+  "base": "main",
+  "title": "test: valida isolamento de entregas entre motoristas",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 8,
+  "author": "moon-byme",
+  "merged": "2026-10-29T22:46:34Z",
+  "base": "main",
+  "title": "test: validar fluxos funcionais e registrar evidencias",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 9,
+  "author": "jpauloaraujo",
+  "merged": "2026-10-29T23:00:08Z",
+  "base": "main",
+  "title": "[FT-51 | FT-38] Modelos oficiais e fechamento documental da Sprint 1.",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 10,
+  "author": "moon-byme",
+  "merged": "2026-10-29T23:06:36Z",
+  "base": "main",
+  "title": "feat(documenta\u00e7\u00e3o): cria\u00e7\u00e3o de relat\u00f3rio e logs de teste",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 11,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-04T01:26:05Z",
+  "base": "main",
+  "title": "ci(FT-89): integrar Cucumber/Cypress ao CI com cenarios @smoke",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 12,
+  "author": "LittleNeto",
+  "merged": "2026-11-04T02:34:51Z",
+  "base": "main",
+  "title": " cen\u00e1rios em .feature com Cucumber e Cypress, com @smoke no  CI.",
+  "approved_before": false,
+  "approved_after": true,
+  "reviewers": []
+ },
+ {
+  "n": 13,
+  "author": "LittleNeto",
+  "merged": "2026-11-05T11:20:55Z",
+  "base": "main",
+  "title": "docs(qa): auditoria e pend\u00eancias da Sprint 1",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 14,
+  "author": "moon-byme",
+  "merged": "2026-11-05T11:06:54Z",
+  "base": "main",
+  "title": "Docs/scrum master sprint 2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 15,
+  "author": "LittleNeto",
+  "merged": "2026-11-10T00:49:56Z",
+  "base": "main",
+  "title": "test(e2e): implementa regress\u00e3o Cypress da Sprint 1",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 17,
+  "author": "LittleNeto",
+  "merged": "2026-11-10T01:25:13Z",
+  "base": "main",
+  "title": "test(FT-32, FT-33, FT-74, FT-75, FT-88): preparar QA da Sprint 2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 18,
+  "author": "LittleNeto",
+  "merged": "2026-11-10T01:47:50Z",
+  "base": "main",
+  "title": "test(FT-58, FT-88): automatiza visibilidade das entregas do Motorista",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 19,
+  "author": "LittleNeto",
+  "merged": "2026-11-10T02:17:12Z",
+  "base": "main",
+  "title": "docs(qa): registra evid\u00eancias da PR #18",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 20,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-10T14:39:11Z",
+  "base": "main",
+  "title": "[US-06] Cadastrar alternativas de trajeto",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto",
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 21,
+  "author": "moon-byme",
+  "merged": "2026-11-10T15:18:25Z",
+  "base": "main",
+  "title": "docs: organiza atas e documentos das Sprints 0 e 1",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 22,
+  "author": "LittleNeto",
+  "merged": "2026-11-10T15:01:29Z",
+  "base": "main",
+  "title": "test(FT-58): valida consulta de entregas na interface do Motorista",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 23,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-10T15:08:56Z",
+  "base": "main",
+  "title": "[US-08] Consultar previs\u00e3o de temperatura (Open-Meteo)",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 24,
+  "author": "LittleNeto",
+  "merged": "2026-11-10T15:34:56Z",
+  "base": "main",
+  "title": "test(FT-32): comprova 10 falhas sem bloquear fluxos manuais",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 25,
+  "author": "LittleNeto",
+  "merged": "2026-11-10T15:48:29Z",
+  "base": "main",
+  "title": "[US-07] Comparar alternativas de trajeto",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 26,
+  "author": "LittleNeto",
+  "merged": "2026-11-10T23:26:33Z",
+  "base": "main",
+  "title": "[FT-88] Atualiza evid\u00eancias de QA da Release 2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 27,
+  "author": "moon-byme",
+  "merged": "2026-11-10T19:08:31Z",
+  "base": "main",
+  "title": "feat: consulta de entregas revisada",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 28,
+  "author": "moon-byme",
+  "merged": "2026-11-10T22:39:16Z",
+  "base": "main",
+  "title": "docs: registra retrospectiva da R1 e atualiza refer\u00eancias de QA",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 29,
+  "author": "LittleNeto",
+  "merged": "2026-11-11T21:46:58Z",
+  "base": "main",
+  "title": "docs(FT-33): registra cobertura complementar de seguran\u00e7a",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 30,
+  "author": "LittleNeto",
+  "merged": "2026-11-11T22:01:55Z",
+  "base": "main",
+  "title": "test(FT-32): comprova compara\u00e7\u00e3o manual durante falhas meteorol\u00f3gicas",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 31,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-11T22:11:30Z",
+  "base": "main",
+  "title": "docs(FT-89): relat\u00f3rio do pipeline da Release 1",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 32,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-11T22:25:27Z",
+  "base": "main",
+  "title": "docs(FT-89): referencia relat\u00f3rio do pipeline da R1 no README",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 33,
+  "author": "LittleNeto",
+  "merged": "2026-11-12T00:03:14Z",
+  "base": "main",
+  "title": "docs(qa): registrar resultado da avalia\u00e7\u00e3o Q-07 (FT-75)",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 34,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-12T01:41:46Z",
+  "base": "main",
+  "title": "docs(FT-89): atualiza se\u00e7\u00e3o de integra\u00e7\u00e3o cont\u00ednua do README",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 35,
+  "author": "moon-byme",
+  "merged": "2026-11-12T10:35:11Z",
+  "base": "main",
+  "title": "Adi\u00e7\u00e3o de Burndown e Velocity",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 36,
+  "author": "moon-byme",
+  "merged": "2026-11-12T11:15:59Z",
+  "base": "main",
+  "title": "docs: adiciona retrospectiva",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 37,
+  "author": "moon-byme",
+  "merged": "2026-11-13T02:22:58Z",
+  "base": "main",
+  "title": "Docs/scrum master sprint 2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 38,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-16T23:25:56Z",
+  "base": "main",
+  "title": "[FT-112] Documentar nova linha do produto: rotas reais e compara\u00e7\u00e3o t\u00e9rmica",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 39,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-17T12:02:47Z",
+  "base": "main",
+  "title": "docs: atualizar cat\u00e1logo de cargas para 7 itens e fontes conferidas",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 40,
+  "author": "moon-byme",
+  "merged": "2026-11-17T12:52:32Z",
+  "base": "main",
+  "title": "docs(FT-90): registrar prepara\u00e7\u00e3o e decis\u00f5es da Planning 3",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 41,
+  "author": "moon-byme",
+  "merged": "2026-11-24T17:34:03Z",
+  "base": "main",
+  "title": "[US-11 | FT-48] Implementar atualiza\u00e7\u00e3o manual de status das entregas",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 42,
+  "author": "moon-byme",
+  "merged": "2026-11-24T17:35:19Z",
+  "base": "feature/ft-48-atualizar-status-entrega",
+  "title": "Consultar andamento entregas",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 43,
+  "author": "moon-byme",
+  "merged": "2026-11-24T21:21:44Z",
+  "base": "main",
+  "title": "[US-13 | FT-59] Consultar hist\u00f3rico cronol\u00f3gico de uma entrega",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 44,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-25T14:58:28Z",
+  "base": "main",
+  "title": "[US-15 | FT-114] Cat\u00e1logo de tipos de carga com limite de temperatura e fonte",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 45,
+  "author": "LittleNeto",
+  "merged": "2026-11-25T14:44:28Z",
+  "base": "main",
+  "title": "[FT-32, FT-80, FT-81, FT-91] Registrar QA parcial da Sprint 3 / R2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 46,
+  "author": "LittleNeto",
+  "merged": "2026-11-25T20:35:12Z",
+  "base": "main",
+  "title": "[FT-91, FT-114] Atualizar relat\u00f3rio de QA ap\u00f3s integra\u00e7\u00e3o do cat\u00e1logo",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 47,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-25T22:36:15Z",
+  "base": "main",
+  "title": "[US-14 | FT-113] Lista \u00fanica de cidades para entregas e clima",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 48,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-25T23:03:35Z",
+  "base": "main",
+  "title": "[FT-110, FT-115] Deploy automatizado em homologa\u00e7\u00e3o e configura\u00e7\u00e3o do Google Cloud",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 49,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-25T23:13:59Z",
+  "base": "main",
+  "title": "[FT-92] Fechamento da Release 2: release notes, relat\u00f3rio do pipeline, aceite e riscos",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 50,
+  "author": "jpauloaraujo",
+  "merged": "2026-11-25T23:37:57Z",
+  "base": "main",
+  "title": "[FT-124] Confer\u00eancia de PO/DevOps da Release 1",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 51,
+  "author": "LittleNeto",
+  "merged": "2026-11-26T01:19:22Z",
+  "base": "main",
+  "title": "[FT-73, FT-91] Ampliar regress\u00e3o de acesso cruzado e corrigir rastreabilidade CT",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo",
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 52,
+  "author": "moon-byme",
+  "merged": "2026-11-26T01:27:13Z",
+  "base": "main",
+  "title": "[FT-110] Corrigir procedimento de valida\u00e7\u00e3o do deploy de homologa\u00e7\u00e3o",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 53,
+  "author": "moon-byme",
+  "merged": "2026-11-26T01:53:02Z",
+  "base": "main",
+  "title": "Fix URL parameter in deploy hook request",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 54,
+  "author": "LittleNeto",
+  "merged": "2026-11-26T13:44:28Z",
+  "base": "main",
+  "title": "[FT-32, FT-80, FT-81, FT-91] Registrar decis\u00f5es do PO e fechamento QA",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 55,
+  "author": "moon-byme",
+  "merged": "2026-11-26T13:15:23Z",
+  "base": "main",
+  "title": "[FT-110 | FT-92] Documentar valida\u00e7\u00e3o do deploy em homologa\u00e7\u00e3o",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 56,
+  "author": "moon-byme",
+  "merged": "2026-11-26T13:23:45Z",
+  "base": "main",
+  "title": "[FT-124] Documentar acompanhamento dos encaminhamentos da Sprint 0",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 57,
+  "author": "moon-byme",
+  "merged": "2026-11-26T13:34:22Z",
+  "base": "main",
+  "title": "[FT-124] Consolidar relat\u00f3rio de qualidade da Release 1",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 58,
+  "author": "LittleNeto",
+  "merged": "2026-11-26T15:29:29Z",
+  "base": "main",
+  "title": "[FT-91] Atualizar QA ap\u00f3s homologa\u00e7\u00e3o e conclus\u00e3o da FT-114",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 59,
+  "author": "moon-byme",
+  "merged": "2026-11-26T17:59:45Z",
+  "base": "main",
+  "title": "[FT-90 | FT-92 | FT-124] Reconciliar evid\u00eancias e documenta\u00e7\u00e3o das releases 1 e 2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 60,
+  "author": "moon-byme",
+  "merged": "2026-11-26T19:47:33Z",
+  "base": "main",
+  "title": "[FT-90] Consolidar Burndown e m\u00e9tricas provis\u00f3rias da Sprint 3",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 61,
+  "author": "LittleNeto",
+  "merged": "2026-11-26T19:56:50Z",
+  "base": "main",
+  "title": "[FT-91] Publicar parecer final de qualidade da Release 2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 62,
+  "author": "LittleNeto",
+  "merged": "2026-11-26T23:18:34Z",
+  "base": "main",
+  "title": "[FT-10, FT-91] Atualizar plano de testes v2.4 e relat\u00f3rio de defeitos R2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo",
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 63,
+  "author": "moon-byme",
+  "merged": "2026-11-26T22:18:06Z",
+  "base": "main",
+  "title": "[FT-90 | FT-124] Consolidar relat\u00f3rio de m\u00e9tricas da Release 2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 64,
+  "author": "moon-byme",
+  "merged": "2026-12-01T15:17:36Z",
+  "base": "main",
+  "title": "Preparar Planning 4 e plano de PO e DevOps da R3",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto",
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 65,
+  "author": "LittleNeto",
+  "merged": "2026-12-02T16:48:33Z",
+  "base": "main",
+  "title": "[FT-37, FT-68] Adicionar verifica\u00e7\u00e3o m\u00f3vel de status em 360 px",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 66,
+  "author": "LittleNeto",
+  "merged": "2026-12-08T21:09:41Z",
+  "base": "main",
+  "title": "[FT-126] Consolidar m\u00e9tricas R1/R2 e propor a\u00e7\u00f5es de melhoria S4",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 67,
+  "author": "moon-byme",
+  "merged": "2026-12-01T23:44:42Z",
+  "base": "main",
+  "title": "[FT-96] Validar pol\u00edtica de senhas na cria\u00e7\u00e3o administrativa de contas",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 68,
+  "author": "moon-byme",
+  "merged": "2026-12-02T00:32:05Z",
+  "base": "main",
+  "title": "[FT-118 | US-17] Gerar automaticamente at\u00e9 tr\u00eas rotas distintas",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto",
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 69,
+  "author": "moon-byme",
+  "merged": "2026-12-02T00:38:37Z",
+  "base": "feature/ft-118-rotas-automaticas",
+  "title": "[FT-121] Isolar falhas e cota da Google Routes API",
+  "approved_before": true,
+  "approved_after": true,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 70,
+  "author": "LittleNeto",
+  "merged": "2026-12-08T21:20:08Z",
+  "base": "main",
+  "title": "[FT-33] Revalidar prote\u00e7\u00e3o de segredos na integra\u00e7\u00e3o Google Routes",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo",
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 71,
+  "author": "LittleNeto",
+  "merged": "2026-12-08T21:00:36Z",
+  "base": "main",
+  "title": "[FT-119] Preparar arquivamento preservando trajetos legados",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 72,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-03T01:06:38Z",
+  "base": "main",
+  "title": "[FT-37, FT-68] Registrar resultado 10/10 da verifica\u00e7\u00e3o m\u00f3vel em 360 px",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 73,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-04T00:13:31Z",
+  "base": "main",
+  "title": "[US-16] Tipo de carga e data/hora de sa\u00edda no cadastro da entrega",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 74,
+  "author": "moon-byme",
+  "merged": "2026-12-04T23:49:31Z",
+  "base": "main",
+  "title": "[FT-128] Diagnosticar recusa da Routes API sem expor credenciais",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 75,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-07T16:28:07Z",
+  "base": "main",
+  "title": "[FT-67] Registra resultado do teste de usabilidade do cadastro de entrega (R08)",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 76,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-08T22:54:59Z",
+  "base": "main",
+  "title": "[US-18] Visualizar as rotas no mapa",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 77,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-08T23:09:40Z",
+  "base": "main",
+  "title": "[BUG-FT-129] Cat\u00e1logo de tipos de carga faz a p\u00e1gina rolar na horizontal em 360 px",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 78,
+  "author": "LittleNeto",
+  "merged": "2026-12-09T00:07:31Z",
+  "base": "main",
+  "title": "[FT-119] Remover fluxo manual e concluir arquivamento de trajetos legados",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 79,
+  "author": "moon-byme",
+  "merged": "2026-12-09T23:06:32Z",
+  "base": "main",
+  "title": "[FT-121] Integrar isolamento de rotas e alinhar regras da Sprint 4",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 80,
+  "author": "moon-byme",
+  "merged": "2026-12-09T23:21:23Z",
+  "base": "main",
+  "title": "[FT-100 | FT-101] Alinhar backlog e documenta\u00e7\u00e3o das Sprints 5 e 6",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 81,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-09T22:55:04Z",
+  "base": "main",
+  "title": "[FT-82] Registrar medi\u00e7\u00e3o R3 da Q-14 \u2014 status em tela m\u00f3vel (10/10)",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 82,
+  "author": "LittleNeto",
+  "merged": "2026-12-10T00:24:22Z",
+  "base": "main",
+  "title": "[FT-126 | FT-124 | FT-8] Consolidar fechamento da Sprint 4, DoD e riscos",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 83,
+  "author": "LittleNeto",
+  "merged": "2026-12-10T10:39:15Z",
+  "base": "main",
+  "title": "[FT-126] Consolidar acompanhamento das a\u00e7\u00f5es e m\u00e9tricas da Sprint 4",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 84,
+  "author": "moon-byme",
+  "merged": "2026-12-10T11:05:55Z",
+  "base": "main",
+  "title": "[FT-124 | FT-126] Consolidar avalia\u00e7\u00e3o, aceites, m\u00e9tricas GitHub e backlog PO da Sprint 4",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 85,
+  "author": "LittleNeto",
+  "merged": "2026-12-10T11:32:25Z",
+  "base": "main",
+  "title": "[FT-126] Atualizar m\u00e9tricas e fechamento da Sprint 4",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 86,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-10T11:43:17Z",
+  "base": "main",
+  "title": "[FT-67] Evid\u00eancias do teste de usabilidade do cadastro de entrega (R08)",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 87,
+  "author": "LittleNeto",
+  "merged": "2026-12-11T01:10:58Z",
+  "base": "main",
+  "title": "docs(Sprint 4): regularizar atas das cerim\u00f4nias e fechamento",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "moon-byme"
+  ]
+ },
+ {
+  "n": 88,
+  "author": "LittleNeto",
+  "merged": "2026-12-16T17:45:17Z",
+  "base": "main",
+  "title": "[Sprint 5] Registrar ata da Sprint Planning",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 89,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-16T02:25:50Z",
+  "base": "main",
+  "title": "[BUG-FT-138] seed_homologacao cria contas demo sem aplicar a pol\u00edtica de senhas",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 90,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-16T02:42:30Z",
+  "base": "main",
+  "title": "[BUG-FT-139] Gestor consegue reatribuir entrega j\u00e1 ENTREGUE a outro Motorista",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 91,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-16T02:25:52Z",
+  "base": "main",
+  "title": "[FT-99] Regress\u00e3o de seguran\u00e7a e autoriza\u00e7\u00e3o dos fluxos da R3",
+  "approved_before": false,
+  "approved_after": false,
+  "reviewers": []
+ },
+ {
+  "n": 92,
+  "author": "moon-byme",
+  "merged": "2026-12-19T00:45:26Z",
+  "base": "main",
+  "title": "[US-09 | FT-57] Compara\u00e7\u00e3o t\u00e9rmica das rotas de entrega",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 93,
+  "author": "moon-byme",
+  "merged": "2026-12-21T17:36:36Z",
+  "base": "main",
+  "title": "[FT-35 | FT-66 / FT-135] Fonte do limite, interpreta\u00e7\u00e3o t\u00e9rmica e consolida\u00e7\u00e3o de evid\u00eancias",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 94,
+  "author": "LittleNeto",
+  "merged": "2026-12-17T01:31:37Z",
+  "base": "main",
+  "title": "[FT-98] Revogar refresh tokens no logout",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 95,
+  "author": "LittleNeto",
+  "merged": "2026-12-17T01:38:26Z",
+  "base": "main",
+  "title": "[FT-136] Auditoria documental das Sprints 0 a 3 e Releases 1 e 2",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 96,
+  "author": "LittleNeto",
+  "merged": "2026-12-17T01:53:59Z",
+  "base": "main",
+  "title": "docs: indexar ata da Planning 5 no README",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 97,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-20T17:01:12Z",
+  "base": "main",
+  "title": "[FT-79] Q-11 \u2014 Consist\u00eancia e transpar\u00eancia da compara\u00e7\u00e3o t\u00e9rmica",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 98,
+  "author": "LittleNeto",
+  "merged": "2026-12-21T02:12:38Z",
+  "base": "main",
+  "title": "[FT-32] Validar continuidade das rotas durante falhas da Open-Meteo",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "jpauloaraujo"
+  ]
+ },
+ {
+  "n": 99,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-20T17:28:04Z",
+  "base": "main",
+  "title": "T\u00cdTULO: [FT-63] R04 \u2014 Validar regras de sele\u00e7\u00e3o de rotas e do c\u00e1lculo t\u00e9rmico (RN-01 a RN-10)",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 100,
+  "author": "moon-byme",
+  "merged": "2026-12-21T17:09:58Z",
+  "base": "main",
+  "title": "[US-09 | FT-137] Centralizar a ajuda t\u00e9rmica e consolidar evid\u00eancias da PR #93",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 101,
+  "author": "moon-byme",
+  "merged": "2026-12-21T17:10:14Z",
+  "base": "feature/ft-137-pr-93-followup",
+  "title": "[FT-31] Determinismo de rotas e compara\u00e7\u00e3o t\u00e9rmica",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ },
+ {
+  "n": 102,
+  "author": "jpauloaraujo",
+  "merged": "2026-12-21T17:49:50Z",
+  "base": "main",
+  "title": "[FT-101] Acessibilidade nas telas de compara\u00e7\u00e3o, mapa e cadastro",
+  "approved_before": true,
+  "approved_after": false,
+  "reviewers": [
+   "LittleNeto"
+  ]
+ }
+]

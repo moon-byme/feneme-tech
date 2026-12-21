@@ -89,3 +89,15 @@ Isso não invalida os três achados históricos. Significa que não foram encont
 - [FT-55 — Consulta de entregas](https://feneme.atlassian.net/browse/FT-55)
 
 **Conclusão:** três achados candidatos foram documentados desde a Sprint 2. Um aparenta estar corrigido no código, sem reteste específico localizado; dois ainda merecem triagem/correção e reteste. Nenhum foi encontrado como ticket formal Bug na consulta de 26/11/2026.
+
+## 8. Atualização de 21/12/2026 — triagem e tratamento (FT-134)
+
+Os três achados foram reproduzidos na `main` (`90bdf88`), triados e registrados como Bug no Jira. Detalhes e evidências em [`docs/qa/sprint-5/ft134-consolidacao-qualidade-r1-r2.md`](sprint-5/ft134-consolidacao-qualidade-r1-r2.md).
+
+| ID | Bug | Severidade | Reprodução em 21/12 | Tratamento | Reteste |
+|---|---|---|---|---|---|
+| QA-R2-01 | [FT-142](https://feneme.atlassian.net/browse/FT-142) | Média | Defeito original já corrigido; só o contador mostrava "0" | Contador mostra "—" quando a consulta falha sem dados | Aprovado (local) |
+| QA-R2-02 | [FT-141](https://feneme.atlassian.net/browse/FT-141) | Baixa | Confirmado: 1 de 3 mensagens exibida | `errorMessage()` mostra todas as mensagens, com o nome do campo | Aprovado (local): 3/3 |
+| QA-R2-03 | [FT-140](https://feneme.atlassian.net/browse/FT-140) | Média | Confirmado: previsão de Aracaju exibida com Arapiraca selecionada | Resposta de consulta antiga é descartada | Aprovado (local) |
+
+Regressão automatizada: `frontend/cypress/e2e/qa-achados-r2.feature` (`@FT-134`), incluída no CI. As seções anteriores foram mantidas como registro histórico.

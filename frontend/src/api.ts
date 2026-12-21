@@ -22,14 +22,39 @@ export class ApiError extends Error {
   }
 }
 
+// FT-134 / QA-R2-02: nomes dos campos usados quando a API recusa mais de um campo.
+const FIELD_LABELS: Record<string, string> = {
+  origin_city: "Origem",
+  destination_city: "Destino",
+  cargo_description: "Descrição da carga",
+  cargo_type: "Tipo de carga",
+  departure_at: "Data e hora de saída",
+  driver_id: "Motorista",
+  status: "Status",
+};
+
+function messagesOf(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(messagesOf);
+  if (value && typeof value === "object") return Object.values(value).flatMap(messagesOf);
+  return [];
+}
+
 function errorMessage(data: unknown): string {
   if (typeof data === "string") return data;
   if (data && typeof data === "object") {
     const record = data as Record<string, unknown>;
     if (typeof record.detail === "string") return record.detail;
-    const first = Object.values(record)[0];
-    if (Array.isArray(first) && typeof first[0] === "string") return first[0];
-    if (typeof first === "string") return first;
+    // QA-R2-02: mostra todas as mensagens, não só a do primeiro campo.
+    const fields = Object.entries(record)
+      .map(([field, value]) => [field, messagesOf(value)] as const)
+      .filter(([, messages]) => messages.length > 0);
+    if (fields.length === 1) return fields[0][1].join(" ");
+    if (fields.length > 1) {
+      return fields
+        .map(([field, messages]) => (FIELD_LABELS[field] ? `${FIELD_LABELS[field]}: ` : "") + messages.join(" "))
+        .join(" ");
+    }
   }
   return "Não foi possível concluir a operação. Tente novamente.";
 }
