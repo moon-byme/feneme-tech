@@ -42,7 +42,9 @@ R08 e R10 permaneciam em tratamento no recorte R2; não foram alteradas pontuaç
 
 ## DoD e aceites
 
-- **CI na Sprint 0:** o workflow foi criado em 22/10, após o encerramento da S0 (21/10); portanto, a resposta “Sim” não é sustentada pela cronologia e precisa ser corrigida para “Não”, salvo evidência contemporânea em contrário. A planilha versionada `docs/Feneme_Definition_of_Done_Preenchida (5).xlsx` é um artefato binário e ainda precisa de atualização verificável. Também permanece necessária a conferência, com o PO, dos campos de retorno ao backlog e aceite por história.
+- **CI na Sprint 0:** o workflow foi criado em 22/10, após o encerramento da S0 (21/10); portanto, o “Sim” da planilha não é sustentado pela cronologia. Na cópia mais recente da DoD localizada na biblioteca (`Feneme_DoD_Sprint4_atualizada_2026-12-09.xlsx`, aba “DoD da Sprint”), corrigir **D10 (Sprint 0, critério 6)** de “Sim” para “Não”, salvo evidência contemporânea em contrário. A cópia oficial não pôde ser editada diretamente nesta etapa; a alteração deve ser aplicada à planilha compartilhada pela equipe.
+- **Retorno ao backlog S1:** a mesma planilha marca “Não” em **E6 (Sprint 1, critério 3)**, mas a conferência da Sprint 1 registra 23/23 issues concluídas e nenhum item pendente. O documento `docs/sprints/sprint-1/dod-sprint-1.md` também classifica o critério como N/A. Recomenda-se corrigir E6 para “N/A”, preservando a justificativa de que não houve itens não concluídos a retornar. A confirmação final dessa classificação deve ser validada com o PO.
+- **Aceites das US da S1:** há registros de aceite nas cinco histórias FT-43, FT-44, FT-54, FT-55 e FT-45. FT-43, FT-44 e FT-54 foram aceitas originalmente; FT-55 e FT-45 tiveram ressalvas em 29/10, posteriormente regularizadas com aceite integral do PO em 25/11. Assim, a planilha pode manter “Sim” no critério 5 da Sprint 1, desde que a evidência e a cronologia das ressalvas sejam indicadas. Não reescrever o aceite original.
 - **Retorno ao backlog S1:** N/A, pois o estado final registra 23/23 issues concluídas; não confundir com a fotografia intermediária de 20h10.
 - **Aceites S1:** FT-43/44/54 aceitas em 29/10; FT-45/55 tiveram ressalvas em 29/10 e aceite integral posterior em 25/11. Preservar a cronologia.
 - **R2:** aceites e ressalvas estão no aceite S3 e no relatório de métricas. Status Done não prova, isoladamente, aceite nem DoD.
@@ -56,7 +58,7 @@ FT-90 e FT-124 permanecem referências de acompanhamento e consolidação da R2.
 1. Confirmar com a equipe se existe acordo/calendário contemporâneo da R1 fora do repositório; se não existir, registrar formalmente a ausência. Os registros retrospectivos de PO/DevOps e retrospectiva da R1 já foram localizados e devem ser tratados como tais.
 2. Registrar como limitação documental que as ações de melhoria da Retrospectiva S2 foram atribuídas somente por papel, sem responsáveis nominais; não há confirmação adicional a solicitar nem nomes a inferir.
 3. Regenerar e conferir o PDF do calendário S2 a partir da fonte Typst já reconciliada.
-4. Atualizar a planilha oficial da DoD: corrigir CI da S0 conforme a cronologia e conferir retorno ao backlog/aceite por história com o PO.
+4. Atualizar a planilha compartilhada da DoD: corrigir D10 (S0/critério 6) para “Não”; validar com o PO a correção de E6 (S1/critério 3) para “N/A”; manter o critério 5 da S1 como “Sim”, com a cronologia dos aceites e ressalvas documentada.
 5. Conferir a planilha oficial de riscos contra R01/R02/R05/R06, preservando divergências históricas e sem alterar residuais sem decisão documentada.
 
 **Conclusão:** a auditoria e a reconciliação de métricas avançaram, mas a FT-136 não deve ser marcada como concluída enquanto as pendências factuais e as atualizações oficiais não forem resolvidas.
