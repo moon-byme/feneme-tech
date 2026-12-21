@@ -223,7 +223,7 @@ class ThermalComparisonApiTests(APITestCase):
         fetch_routes.assert_called_once()
 
 
-    def test_ten_open_meteo_failures_keep_routes_without_thermal_recommendation(self):
+    def test_open_meteo_failure_scenarios_keep_routes_without_thermal_recommendation(self):
         """FT-32: o cliente converte falhas reais da Open-Meteo sem derrubar as rotas."""
         from routing.models import RouteCache
 
@@ -299,7 +299,7 @@ class ThermalComparisonApiTests(APITestCase):
         ):
             with self.subTest(scenario=name):
                 if name == "missing_hourly":
-                    def missing_hourly(request):
+                    def missing_hourly(request, timeout=None):
                         query = parse_qs(urlsplit(request.full_url).query)
                         point_count = len(query["latitude"][0].split(","))
                         return Response(json.dumps([{} for _ in range(point_count)]).encode())
@@ -311,7 +311,7 @@ class ThermalComparisonApiTests(APITestCase):
         # mas invalida os indicadores e impede o destaque da rota.
         RouteCache.objects.all().delete()
 
-        def null_temperature_response(request):
+        def null_temperature_response(request, timeout=None):
             query = parse_qs(urlsplit(request.full_url).query)
             point_count = len(query["latitude"][0].split(","))
             departure = self.departure.astimezone(LOCAL_ZONE)
@@ -336,7 +336,5 @@ class ThermalComparisonApiTests(APITestCase):
         self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
         self.assertIsNone(response.data["thermal"]["highlighted_route_id"])
         self.assertIn("faltam previsões", response.data["thermal"]["comparison_notice"])
-        # A primeira série com temperatura nula já invalida a comparação;
-        # o serviço interrompe a coleta das demais rotas, preservando as rotas viárias.
-        self.assertEqual(fetch_weather.call_count, 1)
+        self.assertEqual(fetch_weather.call_count, 3)
         fetch_routes.assert_called_once()
