@@ -1,7 +1,10 @@
 """FT-57 / US-09: comparação térmica por rota sem chamadas reais."""
 
 import json
+import socket
 from datetime import datetime, timedelta
+from urllib.error import HTTPError, URLError
+from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
@@ -217,4 +220,121 @@ class ThermalComparisonApiTests(APITestCase):
         self.assertEqual(response.data["thermal"]["notice"], MISSING_INPUT_NOTICE)
         self.assertEqual(response.data["thermal"]["comparison_notice"], "")
         self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
+        fetch_routes.assert_called_once()
+
+
+    def test_open_meteo_failure_scenarios_keep_routes_without_thermal_recommendation(self):
+        """FT-32: o cliente converte falhas reais da Open-Meteo sem derrubar as rotas."""
+        from routing.models import RouteCache
+
+        class Response:
+            status = 200
+
+            def __init__(self, body, status_code=200):
+                self.status = status_code
+                self.body = body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self, _limit):
+                return self.body
+
+        def assert_routes_survive(urlopen_side_effect=None, urlopen_return=None):
+            RouteCache.objects.all().delete()
+            with (
+                patch("routing.service.compute_routes", return_value=three_routes()) as fetch_routes,
+                patch(
+                    "weather.client.urlopen",
+                    side_effect=urlopen_side_effect,
+                    return_value=urlopen_return,
+                ) as fetch_weather,
+            ):
+                response = self.client.post(self.url)
+
+            self.assertEqual(response.status_code, 200, response.data)
+            self.assertEqual(len(response.data["routes"]), 3)
+            self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
+            self.assertIsNone(response.data["thermal"]["highlighted_route_id"])
+            self.assertIn("faltam previsões", response.data["thermal"]["comparison_notice"])
+            fetch_routes.assert_called_once()
+            fetch_weather.assert_called_once()
+
+            # A falha meteorológica não impede consulta nem listagem de entregas.
+            self.assertEqual(
+                self.client.get(f"/api/deliveries/{self.delivery.pk}/").status_code,
+                200,
+            )
+            self.assertEqual(self.client.get("/api/deliveries/").status_code, 200)
+
+        failures = [
+            ("timeout_error", TimeoutError("timed out")),
+            ("url_timeout", URLError(socket.timeout("timed out"))),
+            ("url_connection_error", URLError(ConnectionRefusedError("refused"))),
+        ]
+        for name, failure in failures:
+            with self.subTest(scenario=name):
+                assert_routes_survive(urlopen_side_effect=failure)
+
+        for code in (500, 503, 429, 403):
+            with self.subTest(scenario=f"http_{code}"):
+                error = HTTPError(
+                    "https://open-meteo.test/v1/forecast", code,
+                    "Provider error", {}, None,
+                )
+                assert_routes_survive(urlopen_side_effect=error)
+
+        for name, response in (
+            ("non_200_status", Response(b'{"hourly": {}}', status_code=204)),
+            ("empty_body", Response(b"")),
+            ("invalid_json", Response(b"<html>invalid</html>")),
+            (
+                "missing_hourly",
+                None,
+            ),
+            ("different_point_count", Response(b"[]")),
+        ):
+            with self.subTest(scenario=name):
+                if name == "missing_hourly":
+                    def missing_hourly(request, timeout=None):
+                        query = parse_qs(urlsplit(request.full_url).query)
+                        point_count = len(query["latitude"][0].split(","))
+                        return Response(json.dumps([{} for _ in range(point_count)]).encode())
+                    assert_routes_survive(urlopen_side_effect=missing_hourly)
+                else:
+                    assert_routes_survive(urlopen_return=response)
+
+        # Uma temperatura null é uma resposta JSON válida: não gera exceção,
+        # mas invalida os indicadores e impede o destaque da rota.
+        RouteCache.objects.all().delete()
+
+        def null_temperature_response(request, timeout=None):
+            query = parse_qs(urlsplit(request.full_url).query)
+            point_count = len(query["latitude"][0].split(","))
+            departure = self.departure.astimezone(LOCAL_ZONE)
+            times = [
+                (departure - timedelta(hours=1) + timedelta(hours=index)).isoformat()
+                for index in range(10)
+            ]
+            payload = [
+                {"hourly": {"time": times, "temperature_2m": [None] * len(times)}}
+                for _ in range(point_count)
+            ]
+            return Response(json.dumps(payload).encode())
+
+        with (
+            patch("routing.service.compute_routes", return_value=three_routes()) as fetch_routes,
+            patch("weather.client.urlopen", side_effect=null_temperature_response) as fetch_weather,
+        ):
+            response = self.client.post(self.url)
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(len(response.data["routes"]), 3)
+        self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
+        self.assertIsNone(response.data["thermal"]["highlighted_route_id"])
+        self.assertIn("faltam previsões", response.data["thermal"]["comparison_notice"])
+        self.assertEqual(fetch_weather.call_count, 3)
         fetch_routes.assert_called_once()
