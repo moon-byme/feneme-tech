@@ -12,6 +12,10 @@ type Caso = {
     thermal: {
       limit_c: number | null;
       source: string;
+      limit_source_name: string | null;
+      limit_source_url: string | null;
+      limit_reference: string | null;
+      limit_is_derived: boolean | null;
       notice: string;
       comparison_notice: string;
       highlighted_route_id: number | null;
@@ -45,12 +49,28 @@ Then("a tela mostra limite, fonte e avisos do caso", () => {
   casoAtual().then(({ resposta: { thermal } }) => {
     const resumo = painel().find("[data-cy=thermal-summary]").should("be.visible");
     if (thermal.limit_c === null) {
-      resumo.and("not.contain.text", "Limite da carga:");
+      resumo.and("not.contain.text", "Limite de referência da carga:");
+      painel().find("[data-cy=thermal-limit]").should("not.exist");
     } else {
-      resumo.and("contain.text", `Limite da carga: ${numero(thermal.limit_c)} °C`)
-        .and("contain.text", `fonte: ${thermal.source}`);
+      resumo.and("contain.text", `Limite de referência da carga: ${numero(thermal.limit_c)} °C`);
+      const limite = painel().find("[data-cy=thermal-limit]").should("be.visible");
+      if (thermal.limit_reference) limite.and("contain.text", thermal.limit_reference);
+      if (thermal.limit_is_derived) {
+        limite.and("contain.text", "limite derivado");
+      } else {
+        limite.and("not.contain.text", "limite derivado");
+      }
+      if (thermal.limit_source_name && thermal.limit_source_url) {
+        limite.find("a").should("have.text", thermal.limit_source_name)
+          .and("have.attr", "href", thermal.limit_source_url);
+      }
     }
-    painel().find("[data-cy=thermal-notice]").should("have.text", thermal.notice);
+    painel().find("[data-cy=forecast-source]")
+      .should("contain.text", `Fonte da previsão: ${thermal.source}.`);
+    const aviso = thermal.limit_c === null
+      ? painel().find("[data-cy=thermal-missing-input]")
+      : cy.get("[data-cy=thermal-notice]");
+    aviso.should("have.text", thermal.notice);
     if (thermal.comparison_notice) {
       painel().find("[data-cy=thermal-comparison-notice]").should("be.visible")
         .and("contain.text", thermal.comparison_notice);
@@ -72,7 +92,7 @@ Then("a tela mostra os indicadores de cada rota do caso", () => {
         .should("contain.text", `Máx. ${numero(rota.thermal.max_c)} °C`)
         .and("contain.text", `média ${numero(rota.thermal.average_c)} °C`)
         .and("contain.text", `Acima do limite: ${numero(rota.thermal.minutes_above_limit)} min`)
-        .and("contain.text", `${numero(rota.thermal.degree_hours, 2)} grau-hora`);
+        .and("contain.text", `${numero(rota.thermal.degree_hours, 2)} °C·h`);
     });
   });
 });
@@ -91,9 +111,12 @@ Then("a tela destaca somente a rota esperada e explica o motivo", () => {
     painel().find(`[data-cy=automatic-route-item][data-route-id=${destaque}]`)
       .should("contain.text", "Menor exposição ao calor");
     if (thermal.limit_c !== null) {
-      painel().find("[data-cy=thermal-explanation]").should("be.visible")
+      cy.get("[data-cy=thermal-explanation]").should("have.length", 1).then(($guide) => {
+        if (!$guide.prop("open")) cy.wrap($guide).find("summary").click();
+      });
+      cy.get("[data-cy=thermal-explanation]").should("be.visible")
         .and("contain.text", "menor grau-hora")
-        .and("contain.text", "0,5 grau-hora")
+        .and("contain.text", "0,5 °C·h")
         .and("contain.text", "menor média");
     }
     expect(routes.some((rota) => rota.id === destaque), "rota destacada existe").to.eq(true);

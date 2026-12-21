@@ -24,6 +24,7 @@ import os
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
@@ -39,6 +40,9 @@ ZONE = ZoneInfo("America/Sao_Paulo")
 DEPARTURE = datetime(2026, 12, 21, 11, 0, tzinfo=ZONE)
 POLYLINE = encode([(-7.23, -35.88), (-7.23, -35.78)])  # ~11 km, 3 pontos amostrados
 FIXTURE = Path(__file__).resolve().parents[2] / "frontend" / "cypress" / "fixtures" / "q11-casos.json"
+LIMIT_SOURCE_NAME = "Fonte simulada do limite de carga"
+LIMIT_SOURCE_URL = "https://example.org/fonte-limite"
+LIMIT_REFERENCE = "Referência simulada do limite"
 
 
 @dataclass
@@ -156,8 +160,15 @@ def executar(caso: Caso) -> dict:
         rota = next(chamadas)
         return [serie(rota, caso.saida) for _ in pontos]
 
+    cargo = None if caso.limite is None else SimpleNamespace(
+        limit_c=caso.limite,
+        source_name=LIMIT_SOURCE_NAME,
+        source_url=LIMIT_SOURCE_URL,
+        reference=LIMIT_REFERENCE,
+        is_derived=False,
+    )
     with patch("routing.service.fetch_hourly_forecasts", side_effect=previsao):
-        return add_thermal_comparison(payload, caso.saida, caso.limite)
+        return add_thermal_comparison(payload, caso.saida, cargo)
 
 
 def divergencias(caso: Caso, resultado: dict) -> list[str]:
@@ -171,10 +182,19 @@ def divergencias(caso: Caso, resultado: dict) -> list[str]:
             erros.append(f"rota {rota['id']}: {rota['thermal']} != {esperado}")
     if termico["highlighted_route_id"] != caso.destaque:
         erros.append(f"destaque {termico['highlighted_route_id']} != {caso.destaque}")
-    # Campos exibidos na tela: limite, fonte, transparência e motivo/aviso.
+    # Campos da tela: limite, origem do limite, previsão, transparência e avisos.
     limite = None if faltam_dados else float(caso.limite)
     if termico["limit_c"] != limite:
         erros.append(f"limite {termico['limit_c']} != {limite}")
+    metadados_limite = {
+        "limit_source_name": None if faltam_dados else LIMIT_SOURCE_NAME,
+        "limit_source_url": None if faltam_dados else LIMIT_SOURCE_URL,
+        "limit_reference": None if faltam_dados else LIMIT_REFERENCE,
+        "limit_is_derived": None if faltam_dados else False,
+    }
+    for campo, esperado in metadados_limite.items():
+        if termico[campo] != esperado:
+            erros.append(f"{campo} {termico[campo]} != {esperado}")
     if termico["source"] != "Open-Meteo":
         erros.append(f"fonte {termico['source']}")
     aviso = MISSING_INPUT_NOTICE if faltam_dados else THERMAL_NOTICE

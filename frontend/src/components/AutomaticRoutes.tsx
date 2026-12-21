@@ -81,21 +81,14 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
                   )}
                 </div>
               )}
-              <span className="thermal-notice" data-cy="thermal-notice">{result.thermal.notice}</span>
+              {result.thermal.limit_c == null && (
+                <span className="thermal-notice" data-cy="thermal-missing-input">{result.thermal.notice}</span>
+              )}
               <span className="thermal-notice" data-cy="forecast-source">Fonte da previsão: {result.thermal.source}.</span>
               {result.thermal.highlighted_route_id !== null && (
                 <span className="thermal-recommendation" data-cy="thermal-recommendation">
                   Escolha a Rota {result.thermal.highlighted_route_id}: menor exposição ao calor.
                 </span>
-              )}
-              {result.thermal.limit_c !== null && result.thermal.limit_c !== undefined && (
-                <div className="thermal-explanation" data-cy="thermal-explanation">
-                  <strong>Como interpretar</strong>
-                  <span>Máxima: maior temperatura prevista nos pontos da rota. Média: temperatura média ponderada pelo tempo de percurso.</span>
-                  <span>Minutos acima do limite: tempo estimado em que a temperatura supera o limite de referência da carga.</span>
-                  <span>Grau-hora: exposição acumulada acima do limite, em °C·h; quanto menor, melhor.</span>
-                  <span>A rota indicada é a de menor grau-hora. Se a diferença for menor que 0,5 °C·h, vence a mais rápida; se todas ficarem dentro do limite, vence a de menor média.</span>
-                </div>
               )}
               {result.thermal.comparison_notice && (
                 <span className="message" role="status" data-cy="thermal-comparison-notice">

@@ -23,6 +23,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 1
@@ -79,6 +83,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 2
@@ -122,6 +130,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 2
@@ -165,6 +177,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 1
@@ -208,6 +224,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 2
@@ -238,6 +258,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 1
@@ -268,6 +292,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 1
@@ -311,6 +339,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 1
@@ -354,6 +386,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 2
@@ -397,6 +433,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 1
@@ -440,6 +480,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 1
@@ -496,6 +540,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 2
@@ -539,6 +587,10 @@
       "thermal": {
         "limit_c": 30.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 2
@@ -582,6 +634,10 @@
       "thermal": {
         "limit_c": 23.5,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 2
@@ -612,6 +668,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "",
         "highlighted_route_id": 1
@@ -663,6 +723,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "Não foi possível indicar a melhor rota: faltam previsões de temperatura para uma ou mais rotas.",
         "highlighted_route_id": null
@@ -701,6 +765,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "Não foi possível indicar a melhor rota: faltam previsões de temperatura para uma ou mais rotas.",
         "highlighted_route_id": null
@@ -734,6 +802,10 @@
       "thermal": {
         "limit_c": 23.0,
         "source": "Open-Meteo",
+        "limit_source_name": "Fonte simulada do limite de carga",
+        "limit_source_url": "https://example.org/fonte-limite",
+        "limit_reference": "Referência simulada do limite",
+        "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
         "comparison_notice": "Não foi possível indicar a melhor rota: faltam previsões de temperatura para uma ou mais rotas.",
         "highlighted_route_id": null
@@ -767,6 +839,10 @@
       "thermal": {
         "limit_c": null,
         "source": "Open-Meteo",
+        "limit_source_name": null,
+        "limit_source_url": null,
+        "limit_reference": null,
+        "limit_is_derived": null,
         "notice": "Informe o tipo de carga e o horário de saída para comparar a exposição térmica.",
         "comparison_notice": "",
         "highlighted_route_id": null
@@ -800,6 +876,10 @@
       "thermal": {
         "limit_c": null,
         "source": "Open-Meteo",
+        "limit_source_name": null,
+        "limit_source_url": null,
+        "limit_reference": null,
+        "limit_is_derived": null,
         "notice": "Informe o tipo de carga e o horário de saída para comparar a exposição térmica.",
         "comparison_notice": "",
         "highlighted_route_id": null
