@@ -18,6 +18,8 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const activeId = hoveredId ?? selectedId;
   const needsReview = delivery.needs_review || !delivery.origin_city || !delivery.destination_city;
+  // FT-101: região de status sempre presente, para o leitor de tela anunciar a busca e o resultado.
+  const [announcement, setAnnouncement] = useState("");
 
   const mapRoutes = useMemo(
     () => (result?.routes ?? []).map((route, position) => ({
@@ -32,17 +34,31 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
     setResult(null);
     setSelectedId(null);
     setHoveredId(null);
+    setAnnouncement(`Buscando rotas para a entrega ${delivery.id}...`);
     try {
-      setResult(await api.generateAutomaticRoutes(token, delivery.id));
+      const response = await api.generateAutomaticRoutes(token, delivery.id);
+      setResult(response);
+      setAnnouncement(describeResult(response));
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
         onSessionExpired();
         return;
       }
+      setAnnouncement("");
       setError("Não foi possível obter as rotas agora; tente novamente.");
     } finally {
       setLoading(false);
     }
+  }
+
+  function describeResult(response: AutomaticRoutesResponse): string {
+    const total = response.routes.length;
+    const parts = [`${total} ${total === 1 ? "rota encontrada" : "rotas encontradas"} para a entrega ${delivery.id}.`];
+    if (response.notice) parts.push(response.notice);
+    const highlighted = response.thermal?.highlighted_route_id;
+    if (highlighted != null) parts.push(`Rota ${highlighted} indicada: menor exposição ao calor.`);
+    if (response.thermal?.comparison_notice) parts.push(response.thermal.comparison_notice);
+    return parts.join(" ");
   }
 
   function toggle(id: number) {
@@ -61,9 +77,10 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
         {loading ? "Buscando rotas..." : "Gerar rotas"}
       </button>
       {needsReview && <p className="muted">Revise as cidades antes de gerar rotas.</p>}
+      <p className="visually-hidden" role="status" aria-live="polite" data-cy="routes-announcement">{announcement}</p>
       {error && <p className="message error" role="alert" data-cy="automatic-route-error">{error}</p>}
       {result && (
-        <div className="automatic-routes-result" aria-live="polite">
+        <div className="automatic-routes-result">
           <p className="muted">Fonte: Google Maps{result.cached ? " · Resultado em cache" : ""}</p>
           {result.notice && <p className="message" role="status" data-cy="automatic-route-notice">{result.notice}</p>}
           {result.thermal && (

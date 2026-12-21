@@ -5,6 +5,8 @@ import { decodePolyline, pointAt } from "../polyline";
 
 /** Cores das rotas 1, 2 e 3. Todas com contraste ≥ 4,5:1 para o número em branco. */
 export const ROUTE_COLORS = ["#1a73e8", "#b45309", "#9334e6"];
+/** FT-101: nome de cada cor, para a legenda textual do mapa. */
+export const ROUTE_COLOR_NAMES = ["azul", "âmbar", "roxo"];
 
 export function routeColor(position: number): string {
   return ROUTE_COLORS[position % ROUTE_COLORS.length];
@@ -153,6 +155,15 @@ function GoogleRouteMap({
       <figcaption>
         <span className="map-pin">A</span> {originLabel} <span aria-hidden="true">→</span>{" "}
         <span className="map-pin">B</span> {destinationLabel}
+        {/* FT-101: legenda textual; cada rota tem o número no traçado e na lista, não só a cor. */}
+        <span className="map-legend" data-cy="map-legend">
+          {routes.map((route, position) => (
+            <span key={route.id}>
+              <i aria-hidden="true" style={{ background: route.color }}>{route.id}</i>
+              Rota {route.id}: linha {ROUTE_COLOR_NAMES[position % ROUTE_COLOR_NAMES.length]}{routes.length > 1 ? ` com o número ${route.id}` : ""}
+            </span>
+          ))}
+        </span>
       </figcaption>
     </figure>
   );

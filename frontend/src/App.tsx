@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { api, ApiError } from "./api";
 import CargoCatalog from "./components/CargoCatalog";
@@ -63,6 +63,9 @@ function App() {
   const [error, setError] = useState("");
   const [deliveryError, setDeliveryError] = useState("");
   const [notice, setNotice] = useState("");
+  // FT-101: ao barrar o envio, o foco vai para o campo com erro.
+  const destinationRef = useRef<HTMLSelectElement>(null);
+  const departureRef = useRef<HTMLInputElement>(null);
 
   const clearSession = useCallback((message = "") => {
     sessionStorage.removeItem(SESSION_KEY);
@@ -188,6 +191,7 @@ function App() {
     if (origin && origin === destination) {
       setError("O destino deve ser diferente da origem.");
       setNotice("");
+      destinationRef.current?.focus();
       return;
     }
     // RN-09: revalida na hora do envio, pois o horário atual avança com a página aberta.
@@ -196,6 +200,7 @@ function App() {
       setDepartureTouched(true);
       setError(departureMessage);
       setNotice("");
+      departureRef.current?.focus();
       return;
     }
     setLoading(true);
@@ -260,13 +265,15 @@ function App() {
           <form onSubmit={handleLogin} className="stack">
             <label>
               Usuário
-              <input data-cy="login-username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required />
+              <input data-cy="login-username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)}
+                aria-describedby={error ? "login-error" : undefined} required />
             </label>
             <label>
               Senha
-              <input data-cy="login-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <input data-cy="login-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)}
+                aria-describedby={error ? "login-error" : undefined} required />
             </label>
-            {error && <p className="message error" role="alert" data-cy="login-error">{error}</p>}
+            {error && <p className="message error" role="alert" id="login-error" data-cy="login-error">{error}</p>}
             {notice && <p className="message success" role="status">{notice}</p>}
             <button data-cy="login-submit" disabled={loading} type="submit">{loading ? "Entrando..." : "Entrar"}</button>
           </form>
@@ -320,17 +327,19 @@ function App() {
             <label>
               Destino
               <select
+                ref={destinationRef}
                 data-cy="delivery-destination"
                 value={destination}
                 onChange={(e) => setDestination(e.target.value)}
                 aria-invalid={origin !== "" && origin === destination}
+                aria-describedby={origin !== "" && origin === destination ? "destination-error" : undefined}
                 required
               >
                 <option value="">Selecione a cidade de destino</option>
                 {cities.map((city) => <option key={city.id} value={city.id}>{city.label}</option>)}
               </select>
               {origin !== "" && origin === destination && (
-                <small className="field-error" role="alert">O destino deve ser diferente da origem.</small>
+                <small id="destination-error" className="field-error" role="alert" data-cy="delivery-destination-error">O destino deve ser diferente da origem.</small>
               )}
             </label>
             <label>
@@ -347,6 +356,7 @@ function App() {
             <label>
               Data e hora de saída
               <input
+                ref={departureRef}
                 data-cy="delivery-departure"
                 type="datetime-local"
                 value={departure}
@@ -355,12 +365,12 @@ function App() {
                 onChange={(e) => setDeparture(e.target.value)}
                 onBlur={() => setDepartureTouched(true)}
                 aria-invalid={departureMessage !== ""}
-                aria-describedby="departure-hint"
+                aria-describedby={departureMessage ? "departure-hint departure-error" : "departure-hint"}
                 required
               />
               <small id="departure-hint" className="muted">Horário de Brasília. Entre 1 hora e 5 dias a partir de agora.</small>
               {departureMessage && (
-                <small className="field-error" role="alert" data-cy="delivery-departure-error">{departureMessage}</small>
+                <small id="departure-error" className="field-error" role="alert" data-cy="delivery-departure-error">{departureMessage}</small>
               )}
             </label>
             <label>
