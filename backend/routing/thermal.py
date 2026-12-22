@@ -1,6 +1,7 @@
 """Cálculo puro dos indicadores térmicos da US-09 / FT-57."""
 
 from datetime import datetime, timedelta
+from decimal import Decimal
 from typing import Iterable
 from zoneinfo import ZoneInfo
 
@@ -161,7 +162,7 @@ def calculate_route_thermal(
     }
 
 
-def highlight_route(routes: Iterable[dict]) -> int | None:
+def highlight_route(routes: Iterable[dict], tie_degree_hours: float = 0.5) -> int | None:
     """Escolhe o id da rota indicada pela RN-10, ou None sem comparação completa."""
     routes = list(routes)
     if not routes or any(route.get("thermal") is None for route in routes):
@@ -175,6 +176,7 @@ def highlight_route(routes: Iterable[dict]) -> int | None:
     minimum = min(route["thermal"]["degree_hours"] for route in routes)
     tied = [
         route for route in routes
-        if route["thermal"]["degree_hours"] - minimum < 0.5
+        if Decimal(str(route["thermal"]["degree_hours"])) - Decimal(str(minimum))
+        < Decimal(str(tie_degree_hours))
     ]
     return min(tied, key=lambda route: (route["duration_minutes"], route["id"]))["id"]

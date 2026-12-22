@@ -1,5 +1,7 @@
 # Métricas e burndown — Sprint 5
 
+**Resultado da Review da Sprint 5 — 50/50 SP (100%)**. A equipe concluiu os 14 itens planejados no Jira. Os cinco bugs adicionais ficaram fora da pontuação.
+
 **Projeto:** Feneme  
 **Sprint:** FT Sprint 5 · Release 3  
 **Período:** 15/12/2026 08h44 a 22/12/2026 23h30  
@@ -37,7 +39,7 @@ A revisão das PRs relacionadas à baseline identificou integração direta à `
 A FT-31 (5 SP) possui a PR #101, mas o destino registrado foi `feature/ft-137-pr-93-followup`, não `main`. Por isso, seus pontos não entram na métrica de integração direta à `main` neste corte, embora a issue esteja concluída no Jira e a PR esteja marcada como merged no GitHub.
 
 - **Velocity por status do Jira:** 50 SP.
-- **Velocity operacional por integração direta à main:** 45 SP.
+- **Histórico técnico de integração direta à main na Review:** 45 SP.
 - **Itens integrados diretamente à main:** 13/14.
 - **Limitação:** a métrica operacional do GitHub não substitui o aceite do PO nem a verificação integral da DoD.
 
@@ -66,3 +68,7 @@ Não foram informados períodos exatos, duração ou horários de início e reso
 
 ---
 **Feneme — Release 3 · Sprint 5.**
+
+## Conciliação da FT-31
+
+A [cronologia dos merges](dod-sprint-5-conferencia.md) explica os 5 SP restantes. Registrar a integração cumulativa em novo corte após o merge, preservando os 45 SP originais.

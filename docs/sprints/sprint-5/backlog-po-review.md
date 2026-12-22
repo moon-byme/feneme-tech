@@ -40,3 +40,7 @@ SP reproduz as sugestões das descrições. O traço indica estimativa a definir
 Posições 14 a 18 permanecem como opções de Product Backlog, mesmo associadas à S6 no Jira. FT-94 e FT-97 seguem o [alinhamento anterior](alinhamento-sprints-5-6.md). A ordenação preserva a associação à sprint e as estimativas existentes.
 
 **Acompanhamento contínuo** — FT-85 e FT-86 documentam ambiente e arquitetura. FT-10, FT-9, FT-8 e FT-124 mantêm testes, qualidade, riscos e DoD. Na Planning, conferir responsáveis, estimativas e critérios com o [plano de testes](../../qa/planos-de-teste/README.md).
+
+## Conferência de 22/12/2026
+
+Consulta ao Jira com os 18 itens da tabela em ORDER BY Rank ASC. Todas as posições coincidiram, com 4 itens Highest, 6 High, 3 Medium e 5 Low. Nenhuma reordenação necessária.

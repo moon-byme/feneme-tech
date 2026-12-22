@@ -2,7 +2,7 @@
 
 **DevOps · Lethycia Zenaide Queiroz Melo · 22/12/2026**
 
-A versão candidata [3bb4a3b](https://github.com/moon-byme/feneme-tech/commit/3bb4a3bd69896b01495163e18f28f0cb1aa8f304) passou nas seis etapas da [execução 894](https://github.com/moon-byme/feneme-tech/actions/runs/50956486169). O Render retornou HTTP 200 no [health check](https://feneme-homologacao.onrender.com/api/health/), com aplicação e banco em estado `ok` e SHA idêntico ao da candidata. A demonstração e a publicação da tag dependem da confirmação da versão apresentada.
+A versão candidata [3bb4a3b](https://github.com/moon-byme/feneme-tech/commit/3bb4a3bd69896b01495163e18f28f0cb1aa8f304) passou nas seis etapas da [execução 894](https://github.com/moon-byme/feneme-tech/actions/runs/50956486169). O Render retornou HTTP 200 no [health check](https://feneme-homologacao.onrender.com/api/health/), com aplicação e banco em estado `ok` e SHA idêntico ao da candidata. A PO confirmou o uso do Render na Review de 22/12 às 12h. O health check e o histórico da main identificam 3bb4a3b como a versão apresentada. O merge seguinte ocorreu às 17h09. A correção da FT-31 é posterior à demonstração. Consultar o [relatório de qualidade](relatorio-qualidade.md) antes da publicação.
 
 ## Estabilidade
 
