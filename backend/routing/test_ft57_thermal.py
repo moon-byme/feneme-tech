@@ -18,7 +18,9 @@ from catalog.models import CargoType, City
 from deliveries.models import Delivery
 from routing.tests import three_routes
 from routing.thermal import (
+    ACCESS_DENIED,
     FORECAST_UNAVAILABLE_NOTICE,
+    RATE_LIMIT,
     INCOMPLETE,
     INCOMPLETE_NOTICE,
     MISSING_INPUT_NOTICE,
@@ -49,6 +51,27 @@ def hourly(value, start):
 
 
 class HourlyForecastClientTests(SimpleTestCase):
+    @override_settings(OPEN_METEO_FORECAST_URL="https://cache.test/forecast")
+    @patch("weather.client.sleep")
+    @patch("weather.client._request_hourly")
+    def test_retry_and_cache_only_complete_series(self, request, sleep):
+        from django.core.cache import cache
+        from weather.client import hourly_forecast_window
+
+        cache.clear()
+        self.addCleanup(cache.clear)
+        start, _ = hourly_forecast_window(timezone.now())
+        times = tuple(start + timedelta(hours=i) for i in range(168))
+        complete = [HourlyForecast(times, (24.0,) * 168)]
+        partial = [HourlyForecast(times, (None,) * 168)]
+        request.side_effect = [partial, ForecastUnavailable("http_503"), complete]
+        points = [(-8.0, -35.0)]
+        self.assertEqual(fetch_hourly_forecasts(points), partial)
+        self.assertEqual(fetch_hourly_forecasts(points), complete)
+        self.assertEqual(fetch_hourly_forecasts(points), complete)
+        self.assertEqual(request.call_count, 3)
+        sleep.assert_called_once()
+
     @override_settings(
         OPEN_METEO_FORECAST_URL="https://open-meteo.test/v1/forecast",
         OPEN_METEO_TIMEOUT_SECONDS=3,
@@ -276,12 +299,12 @@ class ThermalComparisonApiTests(APITestCase):
                 for index, route in enumerate(data["routes"]):
                     if index == failed:
                         self.assertIsNone(route["thermal"])
-                        self.assertIn("indisponível", route["thermal_notice"])
+                        self.assertIn("Limite de consultas", route["thermal_notice"])
                     else:
                         self.assertEqual(route["thermal"]["max_c"], outcomes[index])
                         self.assertEqual(route["thermal_notice"], "")
                 self.assertIsNone(data["thermal"]["highlighted_route_id"])
-                self.assertEqual(data["thermal"]["comparison_notice"], FORECAST_UNAVAILABLE_NOTICE)
+                self.assertEqual(data["thermal"]["comparison_notice"], comparison_notice([RATE_LIMIT]))
 
     def test_incomplete_data_has_its_own_notice(self):
         for outcome in (None, ForecastUnavailable("dados_ausentes_ou_invalidos")):
@@ -291,6 +314,27 @@ class ThermalComparisonApiTests(APITestCase):
                     [route["thermal"] is None for route in data["routes"]], [False, True, False])
                 self.assertIn("incompleta", data["routes"][1]["thermal_notice"])
                 self.assertEqual(data["thermal"]["comparison_notice"], INCOMPLETE_NOTICE)
+
+    @override_settings(RENDER_EXTERNAL_HOSTNAME="feneme-homologacao.onrender.com")
+    def test_demo_uses_future_departure_without_changing_history(self):
+        original = timezone.now() - timedelta(days=20)
+        self.departure = timezone.now() + timedelta(days=1)
+        self.delivery.pk = 3
+        self.delivery.departure_at = original
+        self.delivery.status = Delivery.Status.ENTREGUE
+        self.delivery.save()
+        self.url = "/api/deliveries/3/automatic-routes/"
+        data, fetch = self.generate_with(25.0, 24.0, 26.0)
+        self.assertEqual(fetch.call_count, 3)
+        self.assertIn("Simulação de saída", data["notice"])
+        self.assertIsNotNone(data["thermal"]["highlighted_route_id"])
+        self.delivery.refresh_from_db()
+        self.assertEqual(self.delivery.departure_at, original)
+        self.assertEqual(self.delivery.status, Delivery.Status.ENTREGUE)
+        with override_settings(RENDER_EXTERNAL_HOSTNAME=None):
+            data, fetch = self.generate_with()
+            fetch.assert_not_called()
+            self.assertEqual(data["thermal"]["comparison_notice"], OUT_OF_WINDOW_NOTICE)
 
     def test_departure_outside_forecast_window_skips_the_weather_api(self):
         for delta in (timedelta(days=-20), timedelta(days=-1), timedelta(days=8)):
@@ -340,7 +384,7 @@ class ThermalComparisonApiTests(APITestCase):
             def read(self, _limit):
                 return self.body
 
-        def assert_routes_survive(notice, urlopen_side_effect=None, urlopen_return=None):
+        def assert_routes_survive(notice, urlopen_side_effect=None, urlopen_return=None, calls=3):
             RouteCache.objects.all().delete()
             with (
                 patch("routing.service.compute_routes", return_value=three_routes()) as fetch_routes,
@@ -358,7 +402,7 @@ class ThermalComparisonApiTests(APITestCase):
             self.assertIsNone(response.data["thermal"]["highlighted_route_id"])
             self.assertEqual(response.data["thermal"]["comparison_notice"], notice)
             fetch_routes.assert_called_once()
-            self.assertEqual(fetch_weather.call_count, 3)
+            self.assertEqual(fetch_weather.call_count, calls)
 
             # A falha meteorológica não impede consulta nem listagem de entregas.
             self.assertEqual(
@@ -374,7 +418,8 @@ class ThermalComparisonApiTests(APITestCase):
         ]
         for name, failure in failures:
             with self.subTest(scenario=name):
-                assert_routes_survive(FORECAST_UNAVAILABLE_NOTICE, urlopen_side_effect=failure)
+                assert_routes_survive(FORECAST_UNAVAILABLE_NOTICE, urlopen_side_effect=failure,
+                                      calls=6 if name == "url_connection_error" else 3)
 
         for code in (500, 503, 429, 403):
             with self.subTest(scenario=f"http_{code}"):
@@ -382,7 +427,8 @@ class ThermalComparisonApiTests(APITestCase):
                     "https://open-meteo.test/v1/forecast", code,
                     "Provider error", {}, None,
                 )
-                assert_routes_survive(FORECAST_UNAVAILABLE_NOTICE, urlopen_side_effect=error)
+                notice = comparison_notice([{429: RATE_LIMIT, 403: ACCESS_DENIED}.get(code, UNAVAILABLE)])
+                assert_routes_survive(notice, urlopen_side_effect=error, calls=6 if code == 503 else 3)
 
         for name, response in (
             ("non_200_status", Response(b'{"hourly": {}}', status_code=204)),

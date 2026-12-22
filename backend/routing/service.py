@@ -14,7 +14,9 @@ from routing.client import RoutesUnavailable, compute_routes
 from routing.geometry import decode_polyline, overlap, sample, waypoints
 from routing.models import RouteCache
 from routing.thermal import (
+    ACCESS_DENIED,
     FAILURE_NOTICES,
+    RATE_LIMIT,
     INCOMPLETE,
     MISSING_INPUT_NOTICE,
     OUT_OF_WINDOW,
@@ -196,7 +198,12 @@ def _route_thermal(route, departure_at, limit_c, window):
         thermal = calculate_route_thermal(route, samples, series, departure_at, limit_c)
     except ForecastUnavailable as exc:
         # Resposta recebida, mas sem dados utilizáveis, não é queda do serviço.
-        return None, INCOMPLETE if exc.reason == "dados_ausentes_ou_invalidos" else UNAVAILABLE
+        return None, {
+            "dados_ausentes_ou_invalidos": INCOMPLETE,
+            "http_429": RATE_LIMIT,
+            "http_403": ACCESS_DENIED,
+            "http_401": ACCESS_DENIED,
+        }.get(exc.reason, UNAVAILABLE)
     except (KeyError, TypeError, ValueError):
         return None, INCOMPLETE
     return thermal, None if thermal is not None else INCOMPLETE

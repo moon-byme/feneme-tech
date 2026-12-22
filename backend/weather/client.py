@@ -5,18 +5,22 @@ Qualquer falha externa (tempo esgotado, erro de conexão, HTTP diferente de
 motivo é registrado em log apenas por categoria, sem URL, corpo da resposta
 ou traceback (DA-SEG / Q-06).
 """
+import hashlib
 import json
 import logging
 import math
 import socket
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
+from django.core.cache import cache
+from django.utils import timezone
 
 from catalog.models import City as ReferenceLocation
 
@@ -175,13 +179,35 @@ def fetch_hourly_forecasts(points: list[tuple[float, float]]) -> list[HourlyFore
             "forecast_days": HOURLY_FORECAST_DAYS,
         }
     )
-    request = Request(
-        f"{settings.OPEN_METEO_FORECAST_URL}?{query}",
-        headers={"Accept": "application/json", "User-Agent": "feneme/1.0"},
-    )
+    url = f"{settings.OPEN_METEO_FORECAST_URL}?{query}"
+    start, _ = hourly_forecast_window(timezone.now())
+    key = f"forecast:{start.date()}:{hashlib.sha256(url.encode()).hexdigest()}"
+    cached = cache.get(key)
+    if cached is not None:
+        return cached
 
+    # Uma segunda tentativa só para falhas transitórias rápidas, no mesmo orçamento.
+    deadline = monotonic() + settings.OPEN_METEO_TIMEOUT_SECONDS
     try:
-        with urlopen(request, timeout=settings.OPEN_METEO_TIMEOUT_SECONDS) as response:
+        series = _request_hourly(url, len(points), settings.OPEN_METEO_TIMEOUT_SECONDS)
+    except ForecastUnavailable as exc:
+        if exc.reason not in {"http_502", "http_503", "http_504", "conexao"} or deadline - monotonic() < 1:
+            raise
+        sleep(0.2)
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            raise
+        series = _request_hourly(url, len(points), remaining)
+    expected = tuple(start + timedelta(hours=i) for i in range(24 * HOURLY_FORECAST_DAYS))
+    if all(item.times == expected and None not in item.temperatures for item in series):
+        cache.set(key, series, timeout=900)
+    return series
+
+
+def _request_hourly(url, point_count, timeout):
+    request = Request(url, headers={"Accept": "application/json", "User-Agent": "feneme/1.0"})
+    try:
+        with urlopen(request, timeout=timeout) as response:
             if response.status != 200:
                 raise _fail_batch(f"http_{response.status}")
             body = response.read(MAX_HOURLY_RESPONSE_BYTES + 1)
@@ -203,7 +229,7 @@ def fetch_hourly_forecasts(points: list[tuple[float, float]]) -> list[HourlyFore
     try:
         payload = json.loads(body)
         payloads = payload if isinstance(payload, list) else [payload]
-        if len(payloads) != len(points) or not all(isinstance(item, dict) for item in payloads):
+        if len(payloads) != point_count or not all(isinstance(item, dict) for item in payloads):
             raise ValueError("quantidade_de_pontos")
         return [_read_hourly_series(item) for item in payloads]
     except (ValueError, KeyError, IndexError, TypeError, OverflowError):
