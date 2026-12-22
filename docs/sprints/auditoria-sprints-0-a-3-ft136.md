@@ -8,11 +8,11 @@ A conferência cruzou Jira e documentos versionados no GitHub. Métricas e parte
 
 ## Cerimônias e acordos
 
-- **09/10/2026 (Sprint 0):** a ata confirma a data e a criação do projeto/ideia. Horário, modalidade e presença individual permanecem sem confirmação. A indicação antiga de 20h–21h e chat não é evidência.
-- **19/10/2026:** os registros convergem para 20h30–21h, Google Meet, com os três integrantes. Foi reunião de avaliação das pendências da Sprint 0 e preparação documental da Sprint 1; não deve ser chamada de Planning formal da Sprint 1 nem de Retrospective independente sem confirmação adicional.
-- **Registros da R1:** foram localizados a ata retrospectiva da Release 1 (`docs/releases/release-1/ata-retrospectiva-release-1-feneme.md`) e a conferência retrospectiva de PO/DevOps (`docs/releases/release-1/conferencia-po-devops-r1.md`). Eles documentam retrospectivamente papéis, aceites, ações e resultados da R1, mas não substituem um acordo de trabalho ou calendário contemporâneo. Não foi localizado um calendário/acordo específico da R1; não reutilizar documentos da R2 como se fossem da R1.
-- **Calendário S2:** fonte editável atualizado com Planning 03/11, 19h–22h, WhatsApp; Review 11/11, 20h–22h, remota por mensagens; Retrospectiva 12/11, 19h–19h30, presencial. O alinhamento de 06/11 permanece sem confirmação. O PDF precisa ser regenerado.
-- **Retrospectiva S2:** a ata-fonte tem conflito sobre a identidade do QA e as ações estão atribuídas apenas por papel sugerido. Planning 2 e retrospectiva R2 indicam Lethycia (SM), João Paulo (PO/DevOps) e José (QA), mas a presença e as atribuições nominais no encontro precisam ser confirmadas antes de substituir o registro.
+- **09/10/2026 (Sprint 0):** confirmado pela equipe: reunião presencial, às 08h, com José, João Paulo, Lethycia e a professora. A ata foi atualizada na PR #103; esta informação deixa de ser pendência.
+- **19/10/2026:** os registros convergem para 20h30–21h, Google Meet, com os três integrantes. Classificar como reunião de avaliação das pendências da Sprint 0 e preparação documental da Sprint 1; não há evidência de Planning formal da Sprint 1 nem de Retrospective independente.
+- **Calendário e acordos da R1:** a equipe confirmou que seguia o calendário de aulas disponibilizado pela professora. O arquivo original `Aulas2026_2.xlsx` foi disponibilizado em 21/12/2026; sua programação principal foi transcrita em `docs/sprints/fontes/calendario-disciplina-2026-2.md` para manter a evidência consultável no repositório. O calendário estabelece as datas das aulas e dos marcos das Sprints 0 e 1 (incluindo Planning em 20/10 e Review/Retrospectiva em 29/10), além das demais sprints do semestre. Esse documento é referência temporal da disciplina, não prova isolada de realização efetiva das cerimônias. Não foi identificado calendário próprio produzido pelo grupo nem acordo de trabalho separado. Os registros retrospectivos da R1 (`docs/releases/release-1/ata-retrospectiva-release-1-feneme.md` e `docs/releases/release-1/conferencia-po-devops-r1.md`) complementam o histórico e permanecem distintos do calendário da disciplina.
+- **Calendário S2:** fonte editável atualizado com Planning 03/11, 19h–22h, WhatsApp; Review 11/11, 20h–22h, remota por mensagens; Retrospectiva 12/11, 19h–19h30, presencial. O alinhamento de 06/11 permanece sem confirmação. A fonte Typst foi atualizada em 16/12/2026 (commit `5098d423`), mas o PDF versionado teve sua última alteração em 05/11/2026 (commit `f6e1fbd`); portanto, está desatualizado e precisa ser regenerado a partir da fonte.
+- **Retrospectiva S2:** presença de José Araújo Agra Neto como QA confirmada pelo próprio integrante. A ata-fonte foi atualizada para identificá-lo corretamente. Quanto às ações de melhoria, a equipe confirmou que os responsáveis foram registrados somente por papel (por exemplo, Scrum Master ou QA), sem atribuição nominal a integrantes específicos. Essa é uma limitação dos registros originais; não se devem inferir nomes retrospectivamente.
 
 ## Métricas
 
@@ -27,7 +27,7 @@ R2: 26/26 issues e 84/84 SP por status; nove US funcionais totalizam 31 SP com a
 ## Impedimentos e ações
 
 - **S1:** sete ações registradas. Há evidência posterior de proteção da main/PR (FT-72, PR #11), revisão externa (19/19 PRs #39–#57 na S3, com ressalvas de branch), rastreabilidade e testes de FT-45/FT-55. A concentração de entregas/documentação no fim continuou como melhoria nas retrospectivas da R2.
-- **S2:** decisão de revisar dependências antes de selecionar itens aparece no replanejamento da FT-32 para S5, dependente da FT-57, e na sequência de rotas. A ata de retrospectiva da Sprint 2 está disponível em PDF, mas a identificação do QA presente e a atribuição nominal das ações não estão comprovadas nos registros textuais consultados; manter sem atribuição nominal até confirmação.
+- **S2:** decisão de revisar dependências antes de selecionar itens aparece no replanejamento da FT-32 para S5, dependente da FT-57, e na sequência de rotas. A ata de retrospectiva da Sprint 2 está disponível em PDF. A identidade do QA foi confirmada como José; as ações de melhoria, porém, foram atribuídas apenas por papel, sem nomes individuais. Preservar esse nível de registro, sem inferir responsáveis nominais.
 
 ## Riscos
 
@@ -36,13 +36,17 @@ R2: 26/26 issues e 84/84 SP por status; nove US funcionais totalizam 31 SP com a
 | R01 | 10 | FT-60 e conferência FT-124; conferir planilha oficial. |
 | R02 | 10 | FT-61; redução de 15 para 10 registrada em 29/10. |
 | R05 | 8 | FT-64 e relatório de riscos residuais R2; monitorar regressão. |
-| R06 | 8 | FT-65; falhas dos fluxos manuais verificadas 10/10; extensão térmica depende da FT-57. |
+| R06 | 8 | FT-65; falhas dos fluxos manuais verificadas 10/10; em 21/12, após a PR #98 e CI pós-merge aprovado, PO/QA/equipe confirmaram manter P4/S4 = 8; evidência acrescentada à cópia de trabalho da planilha. |
 
 R08 e R10 permaneciam em tratamento no recorte R2; não foram alteradas pontuações sem evidência.
 
+**Conferência cruzada dos residuais (Jira × documentos × planilha recebida em 21/12/2026):** a cópia preenchida `Feneme_Analise_de_Riscos_Preenchida (1).xlsx`, aba `Riscos`, foi inspecionada diretamente. Os registros vinculados às issues confirmam os residuais: R01/FT-60 na linha 8 (N8:P8 = P4/S5 = 10); R02/FT-61 na linha 9 (N9:P9 = P4/S5 = 10); R05/FT-64 na linha 17 (N17:P17 = P4/S4 = 8); e R06/FT-65 na linha 18 (N18:P18 = P4/S4 = 8). Os valores coincidem com o Jira e com o relatório `docs/releases/release-2/riscos-residuais.md` para R05/R06. A linha 18 também registra a evidência da PR #98 e a decisão de manter o residual do R06 em 8, confirmada em 21/12. Assim, a conferência célula a célula dos quatro residuais está concluída na planilha compartilhada vigente; José confirmou em 21/12/2026 que o arquivo baixado e enviado é exatamente a versão atualmente compartilhada no Google Planilhas; portanto, a conferência corresponde à planilha oficial vigente.
+
 ## DoD e aceites
 
-- **CI na Sprint 0:** o workflow foi criado em 22/10, após o encerramento da S0 (21/10); portanto, a resposta “Sim” não é sustentada pela cronologia e precisa ser corrigida para “Não”, salvo evidência contemporânea em contrário. A planilha versionada `docs/Feneme_Definition_of_Done_Preenchida (5).xlsx` é um artefato binário e ainda precisa de atualização verificável. Também permanece necessária a conferência, com o PO, dos campos de retorno ao backlog e aceite por história.
+- **CI na Sprint 0:** o workflow foi criado em 22/10, após o encerramento da S0 (21/10); portanto, o “Sim” da planilha não é sustentado pela cronologia. Na cópia mais recente da DoD localizada na biblioteca (`Feneme_DoD_Sprint4_atualizada_2026-12-09.xlsx`, aba “DoD da Sprint”), a célula **D11 (Sprint 0, critério 6)** deveria passar de “Sim” para “Não”, pela cronologia de criação do CI após o fim da Sprint 0. Em 21/12/2026, José confirmou que essa alteração foi aplicada à versão final da planilha compartilhada; não foi possível inspecionar diretamente o arquivo atualizado nesta conversa.
+- **Retorno ao backlog S1:** a planilha marcava “Não” em **E7 (Sprint 1, critério 3)**, mas a conferência da Sprint 1 registra 23/23 issues concluídas e nenhum item pendente. O documento `docs/sprints/sprint-1/dod-sprint-1.md` também classifica o critério como N/A. Em 21/12/2026, José confirmou que E7 foi alterada para “N/A” na versão final da planilha compartilhada. A alteração é registrada como confirmação do responsável, pois o arquivo atualizado não foi anexado para conferência direta.
+- **Aceites das US da S1:** há registros de aceite nas cinco histórias FT-43, FT-44, FT-54, FT-55 e FT-45. FT-43, FT-44 e FT-54 foram aceitas originalmente; FT-55 e FT-45 tiveram ressalvas em 29/10, posteriormente regularizadas com aceite integral do PO em 25/11. Assim, a planilha pode manter “Sim” no critério 5 da Sprint 1, desde que a evidência e a cronologia das ressalvas sejam indicadas. Não reescrever o aceite original.
 - **Retorno ao backlog S1:** N/A, pois o estado final registra 23/23 issues concluídas; não confundir com a fotografia intermediária de 20h10.
 - **Aceites S1:** FT-43/44/54 aceitas em 29/10; FT-45/55 tiveram ressalvas em 29/10 e aceite integral posterior em 25/11. Preservar a cronologia.
 - **R2:** aceites e ressalvas estão no aceite S3 e no relatório de métricas. Status Done não prova, isoladamente, aceite nem DoD.
@@ -53,11 +57,8 @@ FT-90 e FT-124 permanecem referências de acompanhamento e consolidação da R2.
 
 ## Pendências para conclusão integral
 
-1. Confirmar horário, modalidade e participantes de 09/10; a ata atual deixa esses campos explicitamente pendentes.
-2. Confirmar com a equipe se existe acordo/calendário contemporâneo da R1 fora do repositório; se não existir, registrar formalmente a ausência. Os registros retrospectivos de PO/DevOps e retrospectiva da R1 já foram localizados e devem ser tratados como tais.
-3. Confirmar QA presente na Retrospectiva S2 e atribuições nominais das ações.
-4. Regenerar e conferir o PDF do calendário S2 a partir da fonte Typst já reconciliada.
-5. Atualizar a planilha oficial da DoD: corrigir CI da S0 conforme a cronologia e conferir retorno ao backlog/aceite por história com o PO.
-6. Conferir a planilha oficial de riscos contra R01/R02/R05/R06, preservando divergências históricas e sem alterar residuais sem decisão documentada.
+1. Regenerar e conferir o PDF do calendário S2 a partir da fonte Typst já reconciliada.
+2. Manter registradas como confirmação de José as alterações da DoD compartilhada: D11 (S0/critério 6) = “Não” e E7 (S1/critério 3) = “N/A”; o arquivo final não foi anexado para conferência independente. Manter o critério 5 da S1 como “Sim”, com a cronologia dos aceites e ressalvas documentada.
+3. Concluir a conferência célula a célula da planilha compartilhada de riscos para R01/R02/R05/R06, verificando se os residuais P4/S5=10, P4/S5=10, P4/S4=8 e P4/S4=8 estão espelhados; preservar divergências históricas e não alterar residuais sem decisão documentada.
 
 **Conclusão:** a auditoria e a reconciliação de métricas avançaram, mas a FT-136 não deve ser marcada como concluída enquanto as pendências factuais e as atualizações oficiais não forem resolvidas.
