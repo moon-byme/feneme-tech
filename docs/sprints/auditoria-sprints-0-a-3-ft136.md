@@ -1,6 +1,6 @@
 # FT-136 — Auditoria documental das Sprints 0 a 3 e Releases 1 e 2
 
-**Situação:** conferência parcial, não representa aceite final. **Data:** 21/12/2026. **Responsável:** Scrum Master — José Araújo Agra Neto.
+**Situação:** conferência documental consolidada, sujeita à validação final dos responsáveis pelos artefatos transversais. **Data:** 22/12/2026. **Responsável:** Scrum Master — José Araújo Agra Neto.
 
 ## Resultado executivo
 
@@ -11,7 +11,7 @@ A conferência cruzou Jira e documentos versionados no GitHub. Métricas e parte
 - **09/10/2026 (Sprint 0):** confirmado pela equipe: reunião presencial, às 08h, com José, João Paulo, Lethycia e a professora. A ata foi atualizada na PR #103; esta informação deixa de ser pendência.
 - **19/10/2026:** os registros convergem para 20h30–21h, Google Meet, com os três integrantes. Classificar como reunião de avaliação das pendências da Sprint 0 e preparação documental da Sprint 1; não há evidência de Planning formal da Sprint 1 nem de Retrospective independente.
 - **Calendário e acordos da R1:** a equipe confirmou que seguia o calendário de aulas disponibilizado pela professora. O arquivo original `Aulas2026_2.xlsx` foi disponibilizado em 21/12/2026; sua programação principal foi transcrita em `docs/sprints/fontes/calendario-disciplina-2026-2.md` para manter a evidência consultável no repositório. O calendário estabelece as datas das aulas e dos marcos das Sprints 0 e 1 (incluindo Planning em 20/10 e Review/Retrospectiva em 29/10), além das demais sprints do semestre. Esse documento é referência temporal da disciplina, não prova isolada de realização efetiva das cerimônias. Não foi identificado calendário próprio produzido pelo grupo nem acordo de trabalho separado. Os registros retrospectivos da R1 (`docs/releases/release-1/ata-retrospectiva-release-1-feneme.md` e `docs/releases/release-1/conferencia-po-devops-r1.md`) complementam o histórico e permanecem distintos do calendário da disciplina.
-- **Calendário S2:** fonte editável atualizado com Planning 03/11, 19h–22h, WhatsApp; Review 11/11, 20h–22h, remota por mensagens; Retrospectiva 12/11, 19h–19h30, presencial. O alinhamento de 06/11 permanece sem confirmação. A fonte Typst foi atualizada em 16/12/2026 (commit `5098d423`), mas o PDF versionado teve sua última alteração em 05/11/2026 (commit `f6e1fbd`); portanto, está desatualizado e precisa ser regenerado a partir da fonte.
+- **Calendário S2:** fonte editável reconciliada com Planning 03/11, 19h–22h, WhatsApp; Review 11/11, 20h–22h, remota por mensagens; Retrospectiva 12/11, 19h–19h30, presencial. O alinhamento de 06/11 permanece sem confirmação. A fonte Typst foi atualizada em 16/12/2026 e o PDF foi substituído/regularizado e integrado à `main` pela PR #105, com correção posterior do nome/caminho pela [PR #106](https://github.com/moon-byme/feneme-tech/pull/106). O arquivo vigente é `docs/sprints/sprint-2/calendario-cerimonias.pdf`. A versão PDF foi reproduzida em ferramenta alternativa, não compilada pelo Typst; a limitação de compilação direta deve ser preservada como ressalva técnica, sem manter a pendência de nome/caminho.
 - **Retrospectiva S2:** presença de José Araújo Agra Neto como QA confirmada pelo próprio integrante. A ata-fonte foi atualizada para identificá-lo corretamente. Quanto às ações de melhoria, a equipe confirmou que os responsáveis foram registrados somente por papel (por exemplo, Scrum Master ou QA), sem atribuição nominal a integrantes específicos. Essa é uma limitação dos registros originais; não se devem inferir nomes retrospectivamente.
 
 ## Métricas
@@ -55,10 +55,22 @@ R08 e R10 permaneciam em tratamento no recorte R2; não foram alteradas pontuaç
 
 FT-90 e FT-124 permanecem referências de acompanhamento e consolidação da R2. Manutenção da DoD, monitoramento de riscos e atualização da qualidade continuam como atividades transversais.
 
-## Pendências para conclusão integral
+## Situação após a atualização de 22/12/2026
 
-1. Regenerar e conferir o PDF do calendário S2 a partir da fonte Typst já reconciliada.
-2. Manter registradas como confirmação de José as alterações da DoD compartilhada: D11 (S0/critério 6) = “Não” e E7 (S1/critério 3) = “N/A”; o arquivo final não foi anexado para conferência independente. Manter o critério 5 da S1 como “Sim”, com a cronologia dos aceites e ressalvas documentada.
-3. Concluir a conferência célula a célula da planilha compartilhada de riscos para R01/R02/R05/R06, verificando se os residuais P4/S5=10, P4/S5=10, P4/S4=8 e P4/S4=8 estão espelhados; preservar divergências históricas e não alterar residuais sem decisão documentada.
+**Itens concluídos nesta auditoria:**
 
-**Conclusão:** a auditoria e a reconciliação de métricas avançaram, mas a FT-136 não deve ser marcada como concluída enquanto as pendências factuais e as atualizações oficiais não forem resolvidas.
+1. Calendário da disciplina da R1 transcrito e versionado como referência temporal; a documentação distingue esse calendário das atas e não o usa como prova isolada de realização.
+2. Informações factuais da reunião de 09/10, classificação da reunião de 19/10 e identificação de José como QA da retrospectiva S2 registradas conforme confirmação dos participantes. A atribuição das ações da S2 permanece por papel, pois não há base documental para atribuir nomes retroativamente.
+3. Métricas S1–S3 e R2 consolidadas, com escopo, mudanças, ressalvas e distinção entre conclusão por status e aceite/DoD.
+4. R01/R02/R05/R06 reconciliados com Jira e planilha de riscos. José confirmou que o arquivo conferido corresponde à versão vigente da planilha compartilhada.
+5. DoD: José confirmou que a planilha compartilhada foi corrigida em D11 = “Não” (S0/critério 6) e E7 = “N/A” (S1/critério 3). O critério 5 da S1 permanece “Sim” com a cronologia dos aceites e ressalvas documentada. A planilha final não foi anexada para inspeção independente; a evidência é a confirmação do responsável.
+6. PDF do calendário S2 com caminho canônico integrado à `main` pela PR #106. O PDF não foi compilado diretamente pelo Typst; foi produzida uma reprodução equivalente por ferramenta alternativa, limitação que fica explicitada.
+
+**Limites que não devem ser apagados no fechamento:**
+
+- A reunião/alinhamento previsto para 06/11 permanece sem confirmação; não contabilizar como cerimônia realizada.
+- As ações da retrospectiva S2 foram atribuídas somente por papel, sem nomes individuais; não inferir atribuições nominais.
+- A cópia final da DoD não foi inspecionada diretamente nesta conversa; a atualização D11/E7 está registrada como confirmação de José.
+- O acompanhamento contínuo da matriz de riscos e da DoD continua nas issues transversais FT-8, FT-27, FT-28 e FT-124. A FT-136 pode registrar a reconciliação histórica R1/R2, mas não deve declarar encerradas essas rotinas recorrentes nem substituir a validação final do PO/QA.
+
+**Conclusão:** a maior parte do trabalho documental específico da FT-136 está consolidada e as pendências de calendário, métricas, riscos e DoD foram reconciliadas com as evidências disponíveis, respeitando as limitações acima. Antes de marcar a FT-136 como concluída, é necessária uma confirmação final do PO/equipe de que aceitam o pacote documental e de que a tarefa não está sendo usada para encerrar as atividades contínuas das FT-8/FT-27/FT-28/FT-124.
