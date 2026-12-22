@@ -105,6 +105,11 @@ def cache_key(origin, destination, rules):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
+def is_short_route(route, rules):
+    """RN-01: limite exclusivo para a rota padrão."""
+    return route["meters"] / 1000 < rules["short_km"]
+
+
 def generate(origin, destination):
     rules = settings.ROUTE_RULES
     key = cache_key(origin, destination, rules)
@@ -136,7 +141,7 @@ def generate(origin, destination):
     if not candidates:
         raise RoutesUnavailable("unavailable")
     standard = next((r for r in candidates if r["default"]), candidates[0])
-    if standard["meters"] / 1000 < rules["short_km"]:
+    if is_short_route(standard, rules):
         payload = serialize([standard], SHORT_NOTICE)
     else:
         selected = choose(candidates, rules)
@@ -198,7 +203,10 @@ def add_thermal_comparison(payload, departure_at, cargo_type):
     try:
         for route in routes:
             points = decode_polyline(route["encoded_polyline"])
-            samples = sample_route_points(points)
+            samples = sample_route_points(
+                points, step_km=settings.THERMAL_RULES["sample_step_km"],
+                max_points=settings.THERMAL_RULES["max_sample_points"],
+            )
             coordinates = [(latitude, longitude) for latitude, longitude, _ in samples]
             series = fetch_hourly_forecasts(coordinates)
             thermal = calculate_route_thermal(
@@ -213,7 +221,7 @@ def add_thermal_comparison(payload, departure_at, cargo_type):
     comparison_notice = INCOMPLETE_NOTICE if any(
         route["thermal"] is None for route in decorated
     ) else ""
-    highlighted = highlight_route(decorated) if not comparison_notice else None
+    highlighted = highlight_route(decorated, settings.THERMAL_RULES["tie_degree_hours"]) if not comparison_notice else None
     return {
         **payload,
         "routes": decorated,

@@ -1,5 +1,7 @@
 # Ata da Sprint Review 5 — Feneme
 
+**Resultado da Review da Sprint 5 — 50/50 SP (100%)**. A equipe concluiu os 14 itens planejados no Jira. Os cinco bugs adicionais ficaram fora da pontuação.
+
 **Data:** 22/12/2026 · **Horário:** 12h00 · **Modalidade:** online  
 **Sprint:** FT Sprint 5 · Release 3  
 **Período:** 15/12/2026 às 08h44 até 22/12/2026 às 23h30
@@ -38,3 +40,7 @@ A conclusão no Jira não deve ser confundida com integração técnica: a PR #1
 
 ---
 **Feneme — Release 3 · Sprint 5.**
+
+## Identificação da versão apresentada
+
+A PO confirmou a demonstração pelo Render. O [relatório de deploy](../../releases/release-3/relatorio-pipeline.md) identifica 3bb4a3b pelo health check e pelo intervalo entre merges. Não há captura do SHA durante a reunião. Consulte a [conferência da DoD e decisão da FT-31](dod-sprint-5-conferencia.md).

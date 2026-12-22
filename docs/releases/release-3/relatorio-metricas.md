@@ -1,5 +1,7 @@
 # Relatório comparativo de métricas — Release 3
 
+**Resultado da Review da Sprint 5 — 50/50 SP (100%)**. A equipe concluiu os 14 itens planejados no Jira. Os cinco bugs adicionais ficaram fora da pontuação.
+
 **Projeto:** Feneme  
 **Release:** R3  
 **Sprints consideradas:** Sprint 4 e Sprint 5  
