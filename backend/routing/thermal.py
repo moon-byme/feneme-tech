@@ -29,7 +29,17 @@ FORECAST_UNAVAILABLE_NOTICE = (
 UNAVAILABLE = "forecast_unavailable"
 OUT_OF_WINDOW = "out_of_forecast_window"
 INCOMPLETE = "incomplete_forecast"
+RATE_LIMIT = "forecast_rate_limit"
+ACCESS_DENIED = "forecast_access_denied"
 FAILURE_NOTICES = {
+    RATE_LIMIT: (
+        "O limite de consultas ao Open-Meteo foi atingido. Tente novamente mais tarde.",
+        "Limite de consultas atingido.",
+    ),
+    ACCESS_DENIED: (
+        "O Open-Meteo recusou o acesso do servidor. Avise o administrador do sistema.",
+        "Acesso à previsão recusado.",
+    ),
     UNAVAILABLE: (FORECAST_UNAVAILABLE_NOTICE, "Previsão do tempo indisponível no momento."),
     OUT_OF_WINDOW: (OUT_OF_WINDOW_NOTICE, "Viagem fora do período da previsão do tempo."),
     INCOMPLETE: (INCOMPLETE_NOTICE, "Previsão de temperatura incompleta para esta rota."),

@@ -1,6 +1,9 @@
 import logging
+from datetime import timedelta
 
+from django.conf import settings
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
@@ -27,11 +30,24 @@ def automatic_routes(request, pk):
                         status=status.HTTP_400_BAD_REQUEST)
     try:
         payload = generate(delivery.origin_city, delivery.destination_city)
-        payload = add_thermal_comparison(
-            payload,
-            delivery.departure_at,
-            delivery.cargo_type,
+        departure = delivery.departure_at
+        now = timezone.now()
+        simulation = (
+            settings.RENDER_EXTERNAL_HOSTNAME == "feneme-homologacao.onrender.com"
+            and delivery.pk in (1, 2, 3)
+            and departure is not None and departure < now
+            and delivery.cargo_type_id is not None
         )
+        if simulation:
+            departure = (now + timedelta(days=1)).replace(second=0, microsecond=0)
+        payload = add_thermal_comparison(payload, departure, delivery.cargo_type)
+        if simulation:
+            local = timezone.localtime(departure)
+            label = (
+                f"Simulação de saída em {local:%d/%m/%Y às %H:%M} (Brasília). "
+                "A data cadastrada foi preservada."
+            )
+            payload["notice"] = f"{label} {payload.get('notice') or ''}".strip()
         return Response(payload)
     except RoutesUnavailable as exc:
         # Categoria fechada, sem traceback, chave, headers ou resposta externa.
