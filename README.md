@@ -450,7 +450,7 @@ O histórico do pipeline da Release 1 está em [`docs/releases/release-1/relator
 
 ### Critérios de qualidade
 
-A equipe deve acompanhar os critérios definidos no Plano de Qualidade, Plano de Testes e Definition of Done (DoD). Uma issue não deve ser considerada concluída apenas porque o código foi implementado: os critérios de aceitação, evidências, testes e validação do responsável devem ser conferidos conforme o processo da equipe.
+A equipe deve acompanhar os critérios definidos no Plano de Qualidade, [Plano de Testes](docs/qa/planos-de-teste/) e Definition of Done (DoD). Uma issue não deve ser considerada concluída apenas porque o código foi implementado: os critérios de aceitação, evidências, testes e validação do responsável devem ser conferidos conforme o processo da equipe.
 
 ## Processo de desenvolvimento
 
