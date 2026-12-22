@@ -158,6 +158,9 @@ export default function AutomaticRoutes({ delivery, token, onSessionExpired }: P
                         Acima do limite: {formatNumber(route.thermal.minutes_above_limit)} min · {formatNumber(route.thermal.degree_hours, 2)} °C·h
                       </span>
                     )}
+                    {!route.thermal && route.thermal_notice && (
+                      <span className="route-thermal-missing" data-cy="route-thermal-missing">{route.thermal_notice}</span>
+                    )}
                   </button>
                 </li>
               );

@@ -37,6 +37,29 @@ def completar_entregas_demo():
             Delivery.objects.filter(pk=entrega.pk).update(**campos)
 
 
+def renovar_saidas_vencidas():
+    """Mantém as entregas pendentes da homologação dentro da previsão do tempo.
+
+    A previsão horária cobre só hoje e os próximos 6 dias, então uma saída vencida
+    deixa a entrega sem comparação térmica. Entregas em transporte ou entregues não
+    mudam: a saída delas precisa continuar coerente com o histórico de status.
+    """
+    agora = timezone.now()
+    vencidas = Delivery.objects.select_for_update().filter(
+        status=Delivery.Status.PENDENTE, departure_at__lt=agora,
+    )
+    with transaction.atomic():
+        total = 0
+        for entrega in vencidas:
+            # Preserva o horário do dia e cai entre 2 e 3 dias à frente.
+            dias = (agora - entrega.departure_at).days + 3
+            Delivery.objects.filter(pk=entrega.pk).update(
+                departure_at=entrega.departure_at + timedelta(days=dias),
+            )
+            total += 1
+    return total
+
+
 DEMO_ACCOUNTS = (
     ("gestor_demo", UserProfile.Role.GESTOR, "HOMOLOG_GESTOR_PASSWORD"),
     ("motorista_demo", UserProfile.Role.MOTORISTA, "HOMOLOG_MOTORISTA_PASSWORD"),
@@ -71,3 +94,5 @@ class Command(BaseCommand):
 
         if accounts and os.getenv("RENDER_EXTERNAL_HOSTNAME") == "feneme-homologacao.onrender.com":
             completar_entregas_demo()
+            renovadas = renovar_saidas_vencidas()
+            self.stdout.write(f"Saídas vencidas renovadas em entregas pendentes: {renovadas}.")

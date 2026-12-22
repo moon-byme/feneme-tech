@@ -32,7 +32,12 @@ from django.test import SimpleTestCase
 
 from routing.service import add_thermal_comparison
 from routing.tests import encode
-from routing.thermal import INCOMPLETE_NOTICE, MISSING_INPUT_NOTICE, THERMAL_NOTICE
+from routing.thermal import (
+    FORECAST_UNAVAILABLE_NOTICE,
+    INCOMPLETE_NOTICE,
+    MISSING_INPUT_NOTICE,
+    THERMAL_NOTICE,
+)
 from weather.client import ForecastUnavailable, HourlyForecast
 
 
@@ -167,7 +172,9 @@ def executar(caso: Caso) -> dict:
         reference=LIMIT_REFERENCE,
         is_derived=False,
     )
-    with patch("routing.service.fetch_hourly_forecasts", side_effect=previsao):
+    # Relógio fixo na data dos casos: a janela da previsão depende do dia atual.
+    with patch("routing.service.fetch_hourly_forecasts", side_effect=previsao), \
+            patch("routing.service.timezone.now", return_value=DEPARTURE):
         return add_thermal_comparison(payload, caso.saida, cargo)
 
 
@@ -200,7 +207,8 @@ def divergencias(caso: Caso, resultado: dict) -> list[str]:
     aviso = MISSING_INPUT_NOTICE if faltam_dados else THERMAL_NOTICE
     if termico["notice"] != aviso:
         erros.append("aviso de transparência incorreto")
-    comparacao = INCOMPLETE_NOTICE if incompleto else ""
+    aviso_falha = FORECAST_UNAVAILABLE_NOTICE if caso.falha_previsao else INCOMPLETE_NOTICE
+    comparacao = aviso_falha if incompleto else ""
     if termico["comparison_notice"] != comparacao:
         erros.append("aviso de comparação incorreto")
     return erros

@@ -18,13 +18,26 @@ from catalog.models import CargoType, City
 from deliveries.models import Delivery
 from routing.tests import three_routes
 from routing.thermal import (
+    FORECAST_UNAVAILABLE_NOTICE,
+    INCOMPLETE,
+    INCOMPLETE_NOTICE,
     MISSING_INPUT_NOTICE,
+    OUT_OF_WINDOW,
+    OUT_OF_WINDOW_NOTICE,
     THERMAL_NOTICE,
+    UNAVAILABLE,
     calculate_route_thermal,
+    comparison_notice,
     highlight_route,
     sample_route_points,
+    within_forecast_window,
 )
-from weather.client import ForecastUnavailable, HourlyForecast, fetch_hourly_forecasts
+from weather.client import (
+    ForecastUnavailable,
+    HourlyForecast,
+    fetch_hourly_forecasts,
+    hourly_forecast_window,
+)
 
 
 LOCAL_ZONE = ZoneInfo("America/Sao_Paulo")
@@ -148,6 +161,27 @@ class ThermalCalculationTests(SimpleTestCase):
         self.assertIsNone(highlight_route([route(1, 1, 25, 100), {"id": 2, "thermal": None}]))
 
 
+class ForecastWindowTests(SimpleTestCase):
+    def test_window_limits_are_inclusive_for_departure_and_arrival(self):
+        now = datetime(2026, 12, 22, 19, 30, tzinfo=LOCAL_ZONE)
+        window = hourly_forecast_window(now)
+        first = datetime(2026, 12, 22, 0, tzinfo=LOCAL_ZONE)
+        last = datetime(2026, 12, 28, 23, tzinfo=LOCAL_ZONE)
+        self.assertEqual(window, (first, last))
+        route = {"duration_minutes": 60}
+        minute = timedelta(minutes=1)
+        self.assertTrue(within_forecast_window(route, first, window))
+        self.assertFalse(within_forecast_window(route, first - minute, window))
+        self.assertTrue(within_forecast_window(route, last - timedelta(hours=1), window))
+        self.assertFalse(within_forecast_window(route, last - timedelta(hours=1) + minute, window))
+
+    def test_general_notice_priority(self):
+        self.assertEqual(comparison_notice([]), "")
+        self.assertEqual(comparison_notice([INCOMPLETE, OUT_OF_WINDOW]), OUT_OF_WINDOW_NOTICE)
+        self.assertEqual(comparison_notice([INCOMPLETE, OUT_OF_WINDOW, UNAVAILABLE]),
+                         FORECAST_UNAVAILABLE_NOTICE)
+
+
 class ThermalComparisonApiTests(APITestCase):
     def setUp(self):
         user = get_user_model().objects.create_user(username="ft57_gestor")
@@ -206,10 +240,69 @@ class ThermalComparisonApiTests(APITestCase):
 
         self.assertEqual(response.status_code, 200, response.data)
         self.assertEqual(response.data["thermal"]["highlighted_route_id"], None)
-        self.assertIn("melhor rota", response.data["thermal"]["comparison_notice"])
+        self.assertEqual(response.data["thermal"]["comparison_notice"], FORECAST_UNAVAILABLE_NOTICE)
         self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
+        self.assertTrue(all(route["thermal_notice"] for route in response.data["routes"]))
         fetch_routes.assert_called_once()
-        fetch_weather.assert_called_once()
+        self.assertEqual(fetch_weather.call_count, 3)
+
+    def weather_sequence(self, *outcomes):
+        """Uma resposta por rota: temperatura constante, None (lacuna) ou exceção."""
+        start = self.departure.astimezone(LOCAL_ZONE) - timedelta(hours=1)
+        pending = iter(outcomes)
+
+        def fetch(points):
+            outcome = next(pending)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return [hourly(outcome, start) for _ in points]
+
+        return fetch
+
+    def generate_with(self, *outcomes):
+        with patch("routing.service.compute_routes", return_value=three_routes()), \
+                patch("routing.service.fetch_hourly_forecasts",
+                      side_effect=self.weather_sequence(*outcomes)) as fetch_weather:
+            response = self.client.post(self.url)
+        self.assertEqual(response.status_code, 200, response.data)
+        return response.data, fetch_weather
+
+    def test_failure_in_one_route_preserves_the_others_without_highlight(self):
+        for failed in range(3):
+            with self.subTest(rota=failed + 1):
+                outcomes = [25.0, 24.0, 26.0]
+                outcomes[failed] = ForecastUnavailable("http_429")
+                data, _ = self.generate_with(*outcomes)
+                for index, route in enumerate(data["routes"]):
+                    if index == failed:
+                        self.assertIsNone(route["thermal"])
+                        self.assertIn("indisponível", route["thermal_notice"])
+                    else:
+                        self.assertEqual(route["thermal"]["max_c"], outcomes[index])
+                        self.assertEqual(route["thermal_notice"], "")
+                self.assertIsNone(data["thermal"]["highlighted_route_id"])
+                self.assertEqual(data["thermal"]["comparison_notice"], FORECAST_UNAVAILABLE_NOTICE)
+
+    def test_incomplete_data_has_its_own_notice(self):
+        for outcome in (None, ForecastUnavailable("dados_ausentes_ou_invalidos")):
+            with self.subTest(outcome=repr(outcome)):
+                data, _ = self.generate_with(25.0, outcome, 26.0)
+                self.assertEqual(
+                    [route["thermal"] is None for route in data["routes"]], [False, True, False])
+                self.assertIn("incompleta", data["routes"][1]["thermal_notice"])
+                self.assertEqual(data["thermal"]["comparison_notice"], INCOMPLETE_NOTICE)
+
+    def test_departure_outside_forecast_window_skips_the_weather_api(self):
+        for delta in (timedelta(days=-20), timedelta(days=-1), timedelta(days=8)):
+            with self.subTest(delta=delta):
+                self.delivery.departure_at = timezone.now() + delta
+                self.delivery.save(update_fields=["departure_at"])
+                data, fetch_weather = self.generate_with()
+                fetch_weather.assert_not_called()
+                self.assertEqual(len(data["routes"]), 3)
+                self.assertTrue(all(route["thermal"] is None for route in data["routes"]))
+                self.assertIsNone(data["thermal"]["highlighted_route_id"])
+                self.assertEqual(data["thermal"]["comparison_notice"], OUT_OF_WINDOW_NOTICE)
 
     @patch("routing.service.compute_routes", return_value=three_routes())
     def test_missing_thermal_inputs_keep_routes_and_expose_notice(self, fetch_routes):
@@ -247,7 +340,7 @@ class ThermalComparisonApiTests(APITestCase):
             def read(self, _limit):
                 return self.body
 
-        def assert_routes_survive(urlopen_side_effect=None, urlopen_return=None):
+        def assert_routes_survive(notice, urlopen_side_effect=None, urlopen_return=None):
             RouteCache.objects.all().delete()
             with (
                 patch("routing.service.compute_routes", return_value=three_routes()) as fetch_routes,
@@ -263,9 +356,9 @@ class ThermalComparisonApiTests(APITestCase):
             self.assertEqual(len(response.data["routes"]), 3)
             self.assertTrue(all(route["thermal"] is None for route in response.data["routes"]))
             self.assertIsNone(response.data["thermal"]["highlighted_route_id"])
-            self.assertIn("faltam previsões", response.data["thermal"]["comparison_notice"])
+            self.assertEqual(response.data["thermal"]["comparison_notice"], notice)
             fetch_routes.assert_called_once()
-            fetch_weather.assert_called_once()
+            self.assertEqual(fetch_weather.call_count, 3)
 
             # A falha meteorológica não impede consulta nem listagem de entregas.
             self.assertEqual(
@@ -281,7 +374,7 @@ class ThermalComparisonApiTests(APITestCase):
         ]
         for name, failure in failures:
             with self.subTest(scenario=name):
-                assert_routes_survive(urlopen_side_effect=failure)
+                assert_routes_survive(FORECAST_UNAVAILABLE_NOTICE, urlopen_side_effect=failure)
 
         for code in (500, 503, 429, 403):
             with self.subTest(scenario=f"http_{code}"):
@@ -289,7 +382,7 @@ class ThermalComparisonApiTests(APITestCase):
                     "https://open-meteo.test/v1/forecast", code,
                     "Provider error", {}, None,
                 )
-                assert_routes_survive(urlopen_side_effect=error)
+                assert_routes_survive(FORECAST_UNAVAILABLE_NOTICE, urlopen_side_effect=error)
 
         for name, response in (
             ("non_200_status", Response(b'{"hourly": {}}', status_code=204)),
@@ -307,9 +400,11 @@ class ThermalComparisonApiTests(APITestCase):
                         query = parse_qs(urlsplit(request.full_url).query)
                         point_count = len(query["latitude"][0].split(","))
                         return Response(json.dumps([{} for _ in range(point_count)]).encode())
-                    assert_routes_survive(urlopen_side_effect=missing_hourly)
+                    assert_routes_survive(INCOMPLETE_NOTICE, urlopen_side_effect=missing_hourly)
                 else:
-                    assert_routes_survive(urlopen_return=response)
+                    notice = (FORECAST_UNAVAILABLE_NOTICE if name == "non_200_status"
+                              else INCOMPLETE_NOTICE)
+                    assert_routes_survive(notice, urlopen_return=response)
 
         # Uma temperatura null é uma resposta JSON válida: não gera exceção,
         # mas invalida os indicadores e impede o destaque da rota.

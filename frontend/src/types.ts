@@ -111,6 +111,8 @@ export interface AutomaticRoute {
   encoded_polyline: string;
   /** FT-57: nulo quando a previsão necessária não está disponível. */
   thermal: RouteThermal | null;
+  /** Motivo da ausência de indicadores nesta rota; vazio quando não se aplica. */
+  thermal_notice?: string;
 }
 
 export interface RouteThermal {

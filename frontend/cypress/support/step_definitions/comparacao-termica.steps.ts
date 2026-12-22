@@ -61,6 +61,28 @@ Given("que a comparação térmica está incompleta", () => {
   }).as("automaticRoutes");
 });
 
+Given("que a previsão do tempo falhou somente na rota 2", () => {
+  cy.intercept("POST", "**/api/deliveries/*/automatic-routes/", {
+    statusCode: 200,
+    body: {
+      routes: ROUTES.map((route, index) => ({
+        ...route,
+        thermal: route.id === 2 ? null : THERMAL[index],
+        thermal_notice: route.id === 2 ? "Previsão do tempo indisponível no momento." : "",
+      })),
+      notice: "",
+      cached: false,
+      thermal: {
+        limit_c: 23,
+        source: "Open-Meteo",
+        notice: "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
+        comparison_notice: "Não foi possível indicar a melhor rota: o serviço de previsão do tempo está indisponível no momento. Tente gerar as rotas novamente em alguns minutos.",
+        highlighted_route_id: null,
+      },
+    },
+  }).as("automaticRoutes");
+});
+
 Given("que a comparação térmica não tem tipo de carga ou horário de saída", () => {
   cy.intercept("POST", "**/api/deliveries/*/automatic-routes/", {
     statusCode: 200,
@@ -111,6 +133,22 @@ Then("a rota 2 recebe o selo de menor exposição ao calor", () => {
     .should("contain.text", "Menor exposição ao calor");
   panel().find("[data-cy=automatic-route-item][data-route-id=1]")
     .should("not.contain.text", "Menor exposição ao calor");
+});
+
+Then("as rotas 1 e 3 exibem seus indicadores térmicos", () => {
+  [1, 3].forEach((id) => {
+    panel().find(`[data-cy=automatic-route-item][data-route-id=${id}]`)
+      .find("[data-cy=route-thermal-metrics]").should("be.visible");
+  });
+  panel().find("[data-cy=route-thermal-missing]").should("have.length", 1);
+});
+
+Then("a rota 2 informa que a previsão do tempo está indisponível", () => {
+  panel().find("[data-cy=automatic-route-item][data-route-id=2]")
+    .should("contain.text", "Previsão do tempo indisponível no momento.")
+    .find("[data-cy=route-thermal-metrics]").should("not.exist");
+  panel().find("[data-cy=thermal-comparison-notice]")
+    .should("be.visible").and("contain.text", "indisponível");
 });
 
 Then("o painel informa que a comparação térmica está incompleta", () => {

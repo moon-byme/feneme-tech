@@ -16,7 +16,8 @@
             "average_c": 21.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -50,7 +51,8 @@
             "average_c": 21.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -63,7 +65,8 @@
             "average_c": 19.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 3,
@@ -76,7 +79,8 @@
             "average_c": 22.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -110,7 +114,8 @@
             "average_c": 21.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -123,7 +128,8 @@
             "average_c": 21.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -157,7 +163,8 @@
             "average_c": 21.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -170,7 +177,8 @@
             "average_c": 21.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -204,7 +212,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 2.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -217,7 +226,8 @@
             "average_c": 24.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 1.0
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -251,7 +261,8 @@
             "average_c": 23.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 1.5
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -285,7 +296,8 @@
             "average_c": 23.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 1.5
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -319,7 +331,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 2.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -332,7 +345,8 @@
             "average_c": 23.6,
             "minutes_above_limit": 180.0,
             "degree_hours": 1.8
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -366,7 +380,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 2.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -379,7 +394,8 @@
             "average_c": 24.0,
             "minutes_above_limit": 90.0,
             "degree_hours": 1.5
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -413,7 +429,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 1.99
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -426,7 +443,8 @@
             "average_c": 24.0,
             "minutes_above_limit": 90.0,
             "degree_hours": 1.5
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -460,7 +478,8 @@
             "average_c": 22.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -473,7 +492,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 2.0
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -507,7 +527,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 90.0,
             "degree_hours": 3.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -520,7 +541,8 @@
             "average_c": 23.0,
             "minutes_above_limit": 30.0,
             "degree_hours": 0.25
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 3,
@@ -533,7 +555,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 120.0,
             "degree_hours": 4.0
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -567,7 +590,8 @@
             "average_c": 30.0,
             "minutes_above_limit": 30.0,
             "degree_hours": 0.5
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -580,7 +604,8 @@
             "average_c": 29.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -614,7 +639,8 @@
             "average_c": 24.5,
             "minutes_above_limit": 120.0,
             "degree_hours": 2.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -627,7 +653,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 1.5
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -661,7 +688,8 @@
             "average_c": 23.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 1.5
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -695,7 +723,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 2.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -703,7 +732,8 @@
           "duration_minutes": 120,
           "description": "Rota simulada 2",
           "encoded_polyline": "nbck@~x~yE?_pR",
-          "thermal": null
+          "thermal": null,
+          "thermal_notice": "Previsão de temperatura incompleta para esta rota."
         },
         {
           "id": 3,
@@ -716,7 +746,8 @@
             "average_c": 22.0,
             "minutes_above_limit": 0.0,
             "degree_hours": 0.0
-          }
+          },
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -750,7 +781,8 @@
             "average_c": 25.0,
             "minutes_above_limit": 60.0,
             "degree_hours": 2.0
-          }
+          },
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -758,7 +790,8 @@
           "duration_minutes": 600,
           "description": "Rota simulada 2",
           "encoded_polyline": "nbck@~x~yE?_pR",
-          "thermal": null
+          "thermal": null,
+          "thermal_notice": "Previsão de temperatura incompleta para esta rota."
         }
       ],
       "notice": "",
@@ -787,7 +820,8 @@
           "duration_minutes": 60,
           "description": "Rota simulada 1",
           "encoded_polyline": "nbck@~x~yE?_pR",
-          "thermal": null
+          "thermal": null,
+          "thermal_notice": "Previsão do tempo indisponível no momento."
         },
         {
           "id": 2,
@@ -795,7 +829,8 @@
           "duration_minutes": 90,
           "description": "Rota simulada 2",
           "encoded_polyline": "nbck@~x~yE?_pR",
-          "thermal": null
+          "thermal": null,
+          "thermal_notice": "Previsão do tempo indisponível no momento."
         }
       ],
       "notice": "",
@@ -807,7 +842,7 @@
         "limit_reference": "Referência simulada do limite",
         "limit_is_derived": false,
         "notice": "Temperatura prevista do ambiente (Open-Meteo), não temperatura medida da carga.",
-        "comparison_notice": "Não foi possível indicar a melhor rota: faltam previsões de temperatura para uma ou mais rotas.",
+        "comparison_notice": "Não foi possível indicar a melhor rota: o serviço de previsão do tempo está indisponível no momento. Tente gerar as rotas novamente em alguns minutos.",
         "highlighted_route_id": null
       }
     }
@@ -824,7 +859,8 @@
           "duration_minutes": 60,
           "description": "Rota simulada 1",
           "encoded_polyline": "nbck@~x~yE?_pR",
-          "thermal": null
+          "thermal": null,
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -832,7 +868,8 @@
           "duration_minutes": 90,
           "description": "Rota simulada 2",
           "encoded_polyline": "nbck@~x~yE?_pR",
-          "thermal": null
+          "thermal": null,
+          "thermal_notice": ""
         }
       ],
       "notice": "",
@@ -861,7 +898,8 @@
           "duration_minutes": 60,
           "description": "Rota simulada 1",
           "encoded_polyline": "nbck@~x~yE?_pR",
-          "thermal": null
+          "thermal": null,
+          "thermal_notice": ""
         },
         {
           "id": 2,
@@ -869,7 +907,8 @@
           "duration_minutes": 90,
           "description": "Rota simulada 2",
           "encoded_polyline": "nbck@~x~yE?_pR",
-          "thermal": null
+          "thermal": null,
+          "thermal_notice": ""
         }
       ],
       "notice": "",
