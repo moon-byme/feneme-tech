@@ -2,7 +2,7 @@
 
 Sistema web para gestão de entregas no transporte de alimentos, desenvolvido como projeto acadêmico. O Feneme busca apoiar a organização das operações logísticas, reunindo informações sobre entregas, responsáveis e, nas próximas etapas, dados climáticos e informações de trajetos.
 
-> **Estado desta documentação:** Release 3 em desenvolvimento. Este README descreve o código integrado e distingue as funcionalidades já implementadas daquelas ainda previstas.
+> **Estado desta documentação:** Release 3 em homologação. Este README descreve o código integrado e distingue as funcionalidades já implementadas daquelas ainda previstas.
 
 ## Sumário
 
@@ -45,7 +45,7 @@ Na versão analisada, o fluxo funcional implementado permite:
 6. permitir que cada Motorista consulte somente as entregas atribuídas à própria conta;
 7. atualizar manualmente o status dessas entregas e persistir cada alteração no histórico (FT-48; pendente de QA e aceite do PO).
 
-A equipe está desenvolvendo a **Release 3**, que incorpora rotas automáticas e visualização em mapa, mantendo as entregas anteriores e seus históricos.
+A equipe está validando a **Release 3**, que incorpora rotas automáticas e visualização em mapa, mantendo as entregas anteriores e seus históricos.
 
 ## Funcionalidades implementadas
 
@@ -132,6 +132,12 @@ Execução, decisões e evidências da FT-48: [PR #41](https://github.com/moon-b
 - O Gestor solicita até três rotas distintas para as cidades da entrega; distância, duração, rodovias e polilinha são retornadas pelo backend.
 - Configuração e testes: [rotas automáticas (FT-118)](docs/devops/rotas-automaticas.md). O isolamento de transporte, cache e falhas está descrito na [matriz da FT-121](docs/devops/ft-121-confiabilidade-routes.md). O mapa das rotas foi integrado pela FT-120. O fluxo manual foi retirado na FT-119; os registros históricos permanecem arquivados no banco e acessíveis pela administração.
 
+### Comparação térmica e acessibilidade
+
+A US-09 (FT-57) compara a exposição ao calor e destaca a rota de menor exposição. A FT-101 inclui melhorias de acessibilidade no login, cadastro, mapa e comparação.
+
+Consulte o [relatório do pipeline da R3](docs/releases/release-3/relatorio-pipeline.md) e o [guia de homologação](docs/devops/homologacao.md).
+
 ## Funcionalidades previstas ou ainda não disponíveis
 
 > **Mudança de escopo em 16/11/2026.** Após a Sprint Review da Sprint 2, a equipe aprovou uma nova linha do produto: o Feneme passa a comparar até 3 rotas reais entre cidades de uma lista fechada e a indicar qual delas expõe menos a carga ao calor, conforme o tipo de carga e o horário de saída. O Gestor decide. Detalhes completos em [`docs/produto/escopo-r3-r4.md`](docs/produto/escopo-r3-r4.md) e no Jira ([FT-112](https://feneme.atlassian.net/browse/FT-112)).
@@ -140,11 +146,9 @@ As funcionalidades abaixo permanecem **planejadas, não implementadas**:
 
 | Funcionalidade | Jira | Sprint |
 | --- | --- | --- |
-| Comparação da exposição ao calor por rota, com destaque da menor | FT-57 (US-09) | 5 |
 | Registro da rota escolhida pelo Gestor | FT-122 (US-19) | 6 |
 | Comparação de horários de saída | FT-123 (US-20) | 6 |
 | Resumo completo da entrega, após o registro da escolha | FT-100 | 6 |
-| Acessibilidade de login, cadastro, mapa e comparação térmica | FT-101 | 5 |
 | Extensão de acessibilidade à escolha, resumo e horários | FT-130 | 6 |
 | Automação da cobertura do backend no CI | FT-127 | 6 |
 
@@ -446,7 +450,7 @@ O histórico do pipeline da Release 1 está em [`docs/releases/release-1/relator
 
 ### Critérios de qualidade
 
-A equipe deve acompanhar os critérios definidos no Plano de Qualidade, Plano de Testes e Definition of Done (DoD). Uma issue não deve ser considerada concluída apenas porque o código foi implementado: os critérios de aceitação, evidências, testes e validação do responsável devem ser conferidos conforme o processo da equipe.
+A equipe deve acompanhar os critérios definidos no Plano de Qualidade, [Plano de Testes](docs/qa/planos-de-teste/) e Definition of Done (DoD). Uma issue não deve ser considerada concluída apenas porque o código foi implementado: os critérios de aceitação, evidências, testes e validação do responsável devem ser conferidos conforme o processo da equipe.
 
 ## Processo de desenvolvimento
 
@@ -539,4 +543,4 @@ As atas de 09/10 e os dois registros da reunião de 19/10 foram **elaborados ret
 
 ---
 
-**Feneme — Release 3 em desenvolvimento.**
+**Feneme — Release 3 em homologação.**
