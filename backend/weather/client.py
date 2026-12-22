@@ -10,7 +10,7 @@ import logging
 import math
 import socket
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -26,6 +26,7 @@ FORECAST_TIMEZONE = "America/Fortaleza"
 MAX_RESPONSE_BYTES = 64 * 1024
 MAX_HOURLY_RESPONSE_BYTES = 2 * 1024 * 1024
 HOURLY_FORECAST_TIMEZONE = "America/Sao_Paulo"
+HOURLY_FORECAST_DAYS = 7
 
 
 class ForecastUnavailable(Exception):
@@ -118,6 +119,14 @@ def fetch_daily_forecast(location: ReferenceLocation) -> DailyForecast:
     return DailyForecast(location, forecast_date, temperature_max, temperature_min)
 
 
+def hourly_forecast_window(now: datetime) -> tuple[datetime, datetime]:
+    """Primeira e última hora que a série horária cobre quando consultada em ``now``."""
+    start = now.astimezone(ZoneInfo(HOURLY_FORECAST_TIMEZONE)).replace(
+        hour=0, minute=0, second=0, microsecond=0,
+    )
+    return start, start + timedelta(days=HOURLY_FORECAST_DAYS, hours=-1)
+
+
 def _parse_hourly_time(value: str) -> datetime:
     parsed = datetime.fromisoformat(value)
     if parsed.tzinfo is None:
@@ -163,7 +172,7 @@ def fetch_hourly_forecasts(points: list[tuple[float, float]]) -> list[HourlyFore
             "longitude": ",".join(f"{longitude:.5f}" for _, longitude in points),
             "hourly": "temperature_2m",
             "timezone": HOURLY_FORECAST_TIMEZONE,
-            "forecast_days": 7,
+            "forecast_days": HOURLY_FORECAST_DAYS,
         }
     )
     request = Request(

@@ -136,6 +136,7 @@ h2 { font-size: 1.35rem; margin-bottom: 0; }
 .route-flag { border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: .66rem; font-weight: 800; padding: 2px 7px; text-transform: uppercase; letter-spacing: .04em; }
 .thermal-flag { background: #dcefe4; }
 .route-roads { color: var(--muted); font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere; }
+.route-thermal-missing { color: #56655f; font-size: .78rem; line-height: 1.45; }
 .route-thermal-metrics { color: var(--green-dark); font-size: .78rem; line-height: 1.45; }
 .forecast { border-top: 1px solid #edf1ee; padding: 13px 0; }
 .section-label { display: block; color: #56655f; font-size: .64rem; letter-spacing: .1em; font-weight: 800; margin-bottom: 8px; }

@@ -26,6 +26,14 @@ Funcionalidade: Comparar a exposição térmica das rotas
     E nenhuma rota recebe o selo de menor exposição ao calor
 
   @US-09 @excecao
+  Cenário: Preservar os indicadores das rotas com previsão disponível
+    Dado que a previsão do tempo falhou somente na rota 2
+    Quando o Gestor abre a comparação
+    Então as rotas 1 e 3 exibem seus indicadores térmicos
+    E a rota 2 informa que a previsão do tempo está indisponível
+    E nenhuma rota recebe o selo de menor exposição ao calor
+
+  @US-09 @excecao
   Cenário: Informar ausência de dados para comparação térmica
     Dado que a comparação térmica não tem tipo de carga ou horário de saída
     Quando o Gestor abre a comparação

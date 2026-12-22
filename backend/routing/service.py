@@ -14,14 +14,23 @@ from routing.client import RoutesUnavailable, compute_routes
 from routing.geometry import decode_polyline, overlap, sample, waypoints
 from routing.models import RouteCache
 from routing.thermal import (
-    INCOMPLETE_NOTICE,
+    FAILURE_NOTICES,
+    INCOMPLETE,
     MISSING_INPUT_NOTICE,
+    OUT_OF_WINDOW,
     THERMAL_NOTICE,
+    UNAVAILABLE,
     calculate_route_thermal,
+    comparison_notice,
     highlight_route,
     sample_route_points,
+    within_forecast_window,
 )
-from weather.client import ForecastUnavailable, fetch_hourly_forecasts
+from weather.client import (
+    ForecastUnavailable,
+    fetch_hourly_forecasts,
+    hourly_forecast_window,
+)
 
 SINGLE_ROUTE_NOTICE = "Foi encontrada apenas 1 rota significativamente diferente."
 SHORT_NOTICE = "Trajeto curto: condições térmicas equivalentes."
@@ -172,6 +181,27 @@ def generate(origin, destination):
     return {**payload, "cached": False}
 
 
+def _route_thermal(route, departure_at, limit_c, window):
+    """Indicadores de uma rota: ``(indicadores, None)`` ou ``(None, motivo)``."""
+    try:
+        # Fora da janela a consulta não teria os dados: evita a chamada externa.
+        if not within_forecast_window(route, departure_at, window):
+            return None, OUT_OF_WINDOW
+        samples = sample_route_points(
+            decode_polyline(route["encoded_polyline"]),
+            step_km=settings.THERMAL_RULES["sample_step_km"],
+            max_points=settings.THERMAL_RULES["max_sample_points"],
+        )
+        series = fetch_hourly_forecasts([(latitude, longitude) for latitude, longitude, _ in samples])
+        thermal = calculate_route_thermal(route, samples, series, departure_at, limit_c)
+    except ForecastUnavailable as exc:
+        # Resposta recebida, mas sem dados utilizáveis, não é queda do serviço.
+        return None, INCOMPLETE if exc.reason == "dados_ausentes_ou_invalidos" else UNAVAILABLE
+    except (KeyError, TypeError, ValueError):
+        return None, INCOMPLETE
+    return thermal, None if thermal is not None else INCOMPLETE
+
+
 def add_thermal_comparison(payload, departure_at, cargo_type):
     """Anexa a comparação térmica sem contaminar o cache de rotas.
 
@@ -185,7 +215,7 @@ def add_thermal_comparison(payload, departure_at, cargo_type):
     if departure_at is None or limit_c is None:
         return {
             **payload,
-            "routes": [{**route, "thermal": None} for route in routes],
+            "routes": [{**route, "thermal": None, "thermal_notice": ""} for route in routes],
             "thermal": {
                 "limit_c": None,
                 "source": "Open-Meteo",
@@ -199,29 +229,21 @@ def add_thermal_comparison(payload, departure_at, cargo_type):
             },
         }
 
-    decorated = []
-    try:
-        for route in routes:
-            points = decode_polyline(route["encoded_polyline"])
-            samples = sample_route_points(
-                points, step_km=settings.THERMAL_RULES["sample_step_km"],
-                max_points=settings.THERMAL_RULES["max_sample_points"],
-            )
-            coordinates = [(latitude, longitude) for latitude, longitude, _ in samples]
-            series = fetch_hourly_forecasts(coordinates)
-            thermal = calculate_route_thermal(
-                route, samples, series, departure_at, float(limit_c),
-            )
-            decorated.append({**route, "thermal": thermal})
-    except (ForecastUnavailable, KeyError, TypeError, ValueError):
-        # A falha meteorológica não derruba as rotas nem impede o Gestor de
-        # continuar a operação; apenas remove a indicação térmica global.
-        decorated = [{**route, "thermal": None} for route in routes]
+    # Cada rota é tratada isoladamente: a falha de uma não apaga os indicadores
+    # das demais nem impede o Gestor de continuar a operação.
+    window = hourly_forecast_window(timezone.now())
+    decorated, failures = [], []
+    for route in routes:
+        thermal, failure = _route_thermal(route, departure_at, float(limit_c), window)
+        if failure:
+            failures.append(failure)
+        decorated.append({
+            **route, "thermal": thermal,
+            "thermal_notice": FAILURE_NOTICES[failure][1] if failure else "",
+        })
 
-    comparison_notice = INCOMPLETE_NOTICE if any(
-        route["thermal"] is None for route in decorated
-    ) else ""
-    highlighted = highlight_route(decorated, settings.THERMAL_RULES["tie_degree_hours"]) if not comparison_notice else None
+    # RN-10: só há indicação quando todas as rotas podem ser comparadas.
+    highlighted = highlight_route(decorated, settings.THERMAL_RULES["tie_degree_hours"])
     return {
         **payload,
         "routes": decorated,
@@ -233,7 +255,7 @@ def add_thermal_comparison(payload, departure_at, cargo_type):
             "limit_reference": cargo.reference if cargo is not None else None,
             "limit_is_derived": cargo.is_derived if cargo is not None else None,
             "notice": THERMAL_NOTICE,
-            "comparison_notice": comparison_notice,
+            "comparison_notice": comparison_notice(failures),
             "highlighted_route_id": highlighted,
         },
     }

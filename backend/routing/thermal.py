@@ -15,6 +15,25 @@ INCOMPLETE_NOTICE = (
     "Não foi possível indicar a melhor rota: faltam previsões de temperatura "
     "para uma ou mais rotas."
 )
+OUT_OF_WINDOW_NOTICE = (
+    "Não foi possível indicar a melhor rota: a saída ou a chegada prevista está fora do "
+    "período coberto pela previsão do tempo (hoje e os próximos 6 dias)."
+)
+FORECAST_UNAVAILABLE_NOTICE = (
+    "Não foi possível indicar a melhor rota: o serviço de previsão do tempo está "
+    "indisponível no momento. Tente gerar as rotas novamente em alguns minutos."
+)
+
+# Motivo da ausência de indicadores em uma rota: (aviso geral, aviso da rota),
+# em ordem de prioridade para o aviso geral quando as rotas têm motivos diferentes.
+UNAVAILABLE = "forecast_unavailable"
+OUT_OF_WINDOW = "out_of_forecast_window"
+INCOMPLETE = "incomplete_forecast"
+FAILURE_NOTICES = {
+    UNAVAILABLE: (FORECAST_UNAVAILABLE_NOTICE, "Previsão do tempo indisponível no momento."),
+    OUT_OF_WINDOW: (OUT_OF_WINDOW_NOTICE, "Viagem fora do período da previsão do tempo."),
+    INCOMPLETE: (INCOMPLETE_NOTICE, "Previsão de temperatura incompleta para esta rota."),
+}
 MISSING_INPUT_NOTICE = "Informe o tipo de carga e o horário de saída para comparar a exposição térmica."
 SAMPLE_STEP_KM = 10.0
 MAX_SAMPLE_POINTS = 60
@@ -160,6 +179,23 @@ def calculate_route_thermal(
         "minutes_above_limit": round(minutes_above, 1),
         "degree_hours": round(degree_hours, 2),
     }
+
+
+def within_forecast_window(
+    route: dict, departure_at: datetime, window: tuple[datetime, datetime],
+) -> bool:
+    """Indica se toda a viagem, da saída à chegada, cabe na janela da previsão."""
+    if departure_at.tzinfo is None:
+        departure_at = departure_at.replace(tzinfo=TIMEZONE)
+    arrival_at = departure_at + timedelta(minutes=float(route["duration_minutes"]))
+    return window[0] <= departure_at and arrival_at <= window[1]
+
+
+def comparison_notice(failures: Iterable[str]) -> str:
+    """Aviso geral da comparação; vazio quando todas as rotas têm indicadores."""
+    failures = set(failures)
+    return next((general for reason, (general, _) in FAILURE_NOTICES.items()
+                 if reason in failures), "")
 
 
 def highlight_route(routes: Iterable[dict], tie_degree_hours: float = 0.5) -> int | None:

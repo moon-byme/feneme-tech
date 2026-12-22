@@ -19,7 +19,7 @@ PR integrado na main
 - **Provedor:** [Render](https://render.com), plano gratuito: um *Web Service* Python e um PostgreSQL gratuito, descritos em [`render.yaml`](../../render.yaml).
 - **Deploy automático do Render desligado** (`autoDeployTrigger: "off"`): quem dispara é o GitHub Actions, e só depois do CI verde. Se algum job falhar, o deploy é pulado e a versão anterior continua no ar.
 - **Build:** compila o frontend (Vite), instala o backend e roda `collectstatic`. O Django serve a API e o frontend; o WhiteNoise serve os arquivos estáticos.
-- **Partida:** `migrate`, `seed_homologacao` (contas de demonstração) e `gunicorn`. O plano gratuito não tem *pre-deploy command*, por isso a migração roda na partida.
+- **Partida:** `migrate`, `seed_homologacao` (contas de demonstração e renovação da saída vencida das entregas **pendentes**, para continuarem dentro da previsão do tempo) e `gunicorn`. O plano gratuito não tem *pre-deploy command*, por isso a migração roda na partida.
 - **Verificação:** `GET /api/health/` é público e devolve `{"status": "ok", "database": "ok", "commit": "<sha>"}`, sem dados de usuários nem segredos.
 
 ## Segredos
