@@ -6,13 +6,36 @@ Com uma senha fora da política (AUTH_PASSWORD_VALIDATORS), o comando falha ante
 de gravar qualquer conta (FT-138).
 """
 import os
+from datetime import timedelta
 
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.utils import timezone
 
 from accounts.models import UserProfile
 from accounts.password_policy import ensure_valid_password
+from catalog.models import CargoType
+from deliveries.models import Delivery
+
+
+@transaction.atomic
+def completar_entregas_demo():
+    tipos = {1: "Tomate (maduro-verde)", 2: "Bovinos zebuínos", 3: "Tomate (maduro-verde)"}
+    for entrega in Delivery.objects.select_for_update().filter(pk__in=tipos):
+        campos = {}
+        if entrega.cargo_type_id is None:
+            campos["cargo_type"] = CargoType.objects.get(name=tipos[entrega.pk])
+        if entrega.departure_at is None:
+            if entrega.status == Delivery.Status.PENDENTE:
+                saida = timezone.now() + timedelta(hours=2 + entrega.pk)
+            else:
+                inicio = entrega.status_history.filter(new_status=Delivery.Status.EM_TRANSPORTE).first()
+                saida = inicio.changed_at if inicio else entrega.created_at + (entrega.updated_at - entrega.created_at) / 2
+            campos["departure_at"] = saida
+        if campos:
+            Delivery.objects.filter(pk=entrega.pk).update(**campos)
+
 
 DEMO_ACCOUNTS = (
     ("gestor_demo", UserProfile.Role.GESTOR, "HOMOLOG_GESTOR_PASSWORD"),
@@ -45,3 +68,6 @@ class Command(BaseCommand):
                 profile.save(update_fields=["role"])
                 action = "criada" if created else "atualizada"
                 self.stdout.write(self.style.SUCCESS(f"Conta '{username}' {action} com perfil {role}."))
+
+        if accounts and os.getenv("RENDER_EXTERNAL_HOSTNAME") == "feneme-homologacao.onrender.com":
+            completar_entregas_demo()
