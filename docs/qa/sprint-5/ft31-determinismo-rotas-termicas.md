@@ -29,3 +29,21 @@ Os 20 casos térmicos reutilizam séries simuladas e oráculos calculados na FT-
 Instalar dependências de `backend/requirements-test.txt`; a partir da raiz, com `backend` no PYTHONPATH, executar `python -m pytest backend/qa_ft31_determinismo.py -v`. Saída real: [pytest.txt](ft31/pytest.txt). Regressão: `python manage.py test routing.test_r04_regras_rn01_rn10 routing.test_q11_consistencia_termica routing.test_ft57_thermal routing.tests --noinput`; [saída real](ft31/regressao.txt). Para esta execução foi usado módulo temporário de settings com banco SQLite em memória; PostgreSQL não respondeu. A primeira tentativa com SQLite falhou por ausência local de WhiteNoise, dependência já declarada, e passou após instalá-la.
 
 As respostas JSON brutas dos spikes não estão versionadas por risco de conter chave; foram usados os cenários sintéticos da FT-63 baseados nos mesmos pares de cidades. A fixture JSON da FT-79 contém respostas para interface e não é uma resposta bruta dos spikes. Portanto, a exigência literal de usar JSON dos spikes não foi demonstrada. A validação local não substitui CI, revisão de QA e aceite necessários ao fechamento.
+
+## Reteste na v3.0.0
+
+Realizado em 22/12/2026, após a integração pela [PR #111](https://github.com/moon-byme/feneme-tech/pull/111), no commit `d2fe999` (tag [v3.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v3.0.0)), que inclui também as PRs #113 e #114. Ambiente: Linux, Python 3.13 e PostgreSQL 16.
+
+| Verificação | Resultado | Evidência |
+|---|---|---|
+| Determinismo, `qa_ft31_determinismo.py` | 32/32 | [Saída](ft31/reteste-v3.txt) |
+| Regressão de rotas, `manage.py test routing` | 44/44, com R04 36/36 e Q-11 20/20 | [Saída](ft31/reteste-v3.txt) |
+| Limite de empate, diferenças de 0,49, 0,50 e 0,51 °C·h | 30.003 pares, nenhum erro | [Saída](ft31/reteste-v3.txt) e [script](ft31/reteste_limite_v3.py) |
+| Versão implantada na homologação | `/api/health/` respondeu `d2fe999`, o mesmo commit testado | [Deploy do CI 931](https://github.com/moon-byme/feneme-tech/actions/runs/51195377159/job/158129729807) |
+
+Com diferença de exatamente 0,50 °C·h, a versão anterior à PR #111 indicava a rota errada em 94 dos 10.001 pares, como 0,07 e 0,57. A v3.0.0 acertou todos.
+
+Limitações:
+
+- O par 1,10 e 1,60 usado em `test_rn10_empate_decimal_duas_execucoes` passa também na versão anterior à correção. Ele não detectaria a volta do defeito. Recomenda-se incluir o par 0,07 e 0,57 na suíte.
+- O reteste executou o código implantado fora do Render. O limite não foi retestado pela interface da homologação, porque a previsão real não permite fixar uma diferença de exatamente 0,50 °C·h.
