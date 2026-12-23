@@ -81,7 +81,7 @@ Este burndown complementar utiliza os pontos de integração das PRs na `main`, 
 ```mermaid
 xychart-beta
     title "Burndown da Sprint 5 — GitHub"
-    x-axis [15/12, 17/12, 19/12, 21/12, 22/12]
+    x-axis "Data" ["15/12", "17/12", "19/12", "21/12", "22/12"]
     y-axis "SP restantes" 0 --> 50
     line [50, 35.7, 21.4, 7.1, 0]
     line [50, 39, 31, 5, 0]
