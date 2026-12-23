@@ -14,7 +14,7 @@ Na Sprint 5, o Jira registrou cinco bugs e cinco conclusões. FT-138, FT-139, FT
 | Q-06 Logs | R2 sem exposições em 20 cenários. Revalidar o conjunto R3. |
 | Q-07 Cadastro | R2 5/5 sem cronômetro. R3 4/5 com gravação segundo [FT-67](https://feneme.atlassian.net/browse/FT-67), atingindo o mínimo. |
 | Q-08 Cobertura | Meta ≥70%. Faltam linhas cobertas e elegíveis da R3. A automação FT-127 está na S6. |
-| Q-09 CI | [367/435, 84,4%](relatorio-pipeline.md), abaixo de 90%. R2 236/259, 91,1%. Main 41/41 no corte do relatório. Priorizar validação de migrações antes do push. |
+| Q-09 CI | [404/472, 85,6%](relatorio-pipeline.md), abaixo de 90%. R2 236/259, 91,1%. Main 48/48 até a execução #931. Priorizar validação de migrações antes do push. |
 | Q-10 Sessões | [Revogação FT-98](../../qa/sprint-5/ft98-logout-refresh-token.md) e FT-99. Reconciliar os 20 casos do indicador. |
 | Q-11 Comparação | [20/20 simulados](../../qa/sprint-5/q11-ft79-consistencia-termica.md), meta atingida. |
 | Q-12 Status | Reconfirmar 20 transições persistidas na R3. |
