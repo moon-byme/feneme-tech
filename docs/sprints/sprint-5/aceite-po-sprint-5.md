@@ -13,3 +13,9 @@ A entrega atende à [meta da sprint](ata-planning-sprint-5.md). O Gestor consegu
 A [PR #93](https://github.com/moon-byme/feneme-tech/pull/93) reúne a implementação. Os casos parametrizados são evidência automatizada. O aceite da PO registra a avaliação funcional na Review. A conferência individual de QA segue a [DoD](https://feneme.atlassian.net/browse/FT-124).
 
 A escolha persistida pertence à FT-122. A [ordem proposta à Planning](backlog-po-review.md) começa por esse registro para que o resumo e o acesso do Motorista usem a mesma decisão.
+
+## Validação complementar da PO · registro de 22/12/2026
+
+Lethycia confirmou a validação em homologação após a Review. A versão publicada [v3.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v3.0.0) incorpora os [ajustes posteriores à apresentação](../../releases/release-3/release-notes.md#ajustes-posteriores-à-review). O [registro de implantação](../../releases/release-3/relatorio-pipeline.md) identifica o commit `d2fe999` no Render.
+
+O aceite da Review permanece associado à candidata `3bb4a3b`. Os resultados por cenário e a regressão técnica ficam no [relatório de QA](../../releases/release-3/relatorio-qualidade.md).

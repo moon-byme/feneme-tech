@@ -2,7 +2,7 @@
 
 Sistema web para gestão de entregas no transporte de alimentos, desenvolvido como projeto acadêmico. O Feneme busca apoiar a organização das operações logísticas, reunindo informações sobre entregas, responsáveis e, nas próximas etapas, dados climáticos e informações de trajetos.
 
-> **Estado desta documentação:** Release 3 em homologação. Este README descreve o código integrado e distingue as funcionalidades já implementadas daquelas ainda previstas.
+> **Release 3 publicada · [v3.0.0](https://github.com/moon-byme/feneme-tech/releases/tag/v3.0.0)** · [Homologação](https://feneme-homologacao.onrender.com/) · [Notas da versão](docs/releases/release-3/release-notes.md)
 
 ## Sumário
 
@@ -45,7 +45,10 @@ Na versão analisada, o fluxo funcional implementado permite:
 6. permitir que cada Motorista consulte somente as entregas atribuídas à própria conta;
 7. atualizar manualmente o status dessas entregas e persistir cada alteração no histórico (FT-48; pendente de QA e aceite do PO).
 
-A equipe está validando a **Release 3**, que incorpora rotas automáticas e visualização em mapa, mantendo as entregas anteriores e seus históricos.
+Na Release 3, o Gestor pode visualizar até três rotas no mapa e comparar a exposição térmica estimada da carga. A proposta para a Release 4 inclui salvar a escolha e disponibilizar a rota ao Motorista.
+
+- **Sprint 5** · [Review](docs/sprints/sprint-5/ata-review-sprint-5.md) · [Aceite e homologação](docs/sprints/sprint-5/aceite-po-sprint-5.md) · [Prioridades da Sprint 6](docs/sprints/sprint-5/backlog-po-review.md)
+- **Fechamento da R3** · [Métricas](docs/releases/release-3/relatorio-metricas.md) · [Qualidade e riscos](docs/releases/release-3/relatorio-qualidade.md) · [Pipeline e implantação](docs/releases/release-3/relatorio-pipeline.md) · [Transição para a R4](docs/releases/release-3/passagem-bastao-po-devops.md)
 
 ## Funcionalidades implementadas
 
@@ -543,4 +546,4 @@ As atas de 09/10 e os dois registros da reunião de 19/10 foram **elaborados ret
 
 ---
 
-**Feneme — Release 3 em homologação.**
+**Feneme — Release 3 · v3.0.0**

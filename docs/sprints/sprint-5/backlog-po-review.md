@@ -12,6 +12,14 @@ A [Planning 5](ata-planning-sprint-5.md) selecionou 14 itens e 50 SP. O Jira reg
 
 As sete estimativas indicativas das dez primeiras posições somam 25 SP. Estimar FT-100, FT-123 e FT-130 antes de fechar o total. Se a capacidade apertar, preservar a validação do fluxo principal e negociar o corte dos itens de prioridade média antes de incluir os desejáveis.
 
+## Por que priorizar o fluxo até o Motorista
+
+A [Review](ata-review-sprint-5.md) confirmou o aceite da comparação térmica. Com a FT-122, o Gestor poderá salvar a decisão antes que a previsão mude. A FT-100 depende desse registro para mostrar ao Motorista a rota correta. A FT-123 amplia a comparação para horários de saída com base na FT-57 e na saída informada na US-16.
+
+A [velocity passou de 46 para 50 SP](../../releases/release-3/relatorio-metricas.md), mas 26 SP entraram na main entre 20 e 21/12. Para reduzir o risco de testar o fluxo inteiro perto do Demo Day, a proposta é revisar escolha e resumo assim que estiverem disponíveis e reservar capacidade para regressão antes de ampliar o escopo.
+
+Na conferência do Jira em 22/12, FT-100 e FT-123 tinham prioridade máxima, critérios de aceite e estimativa prevista para a Planning 6. A FT-130, de prioridade alta, aplica os critérios de acessibilidade às novas telas dessas duas tarefas e da FT-122. Dimensionar somente o trabalho adicional, sem repetir os 3 SP da FT-101.
+
 ## Ordem no Jira e critérios para a Planning
 
 SP reproduz as sugestões das descrições. O traço indica estimativa a definir. Os critérios resumem o que demonstrar e complementam as issues.
